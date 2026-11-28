@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JMS Express - Export Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f8fafc;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+      .step-inactive {
+        opacity: 0.35;
+        pointer-events: none;
+      }
+      .selected-card {
+        border-color: #ff6b35;
+        background-color: #fff7ed;
+        box-shadow: 0 10px 25px -5px rgba(255, 107, 53, 0.12);
+      }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="min-h-screen max-w-6xl mx-auto bg-white shadow-2xl overflow-hidden"
+    >
+      <header class="bg-[#1E3A5F] text-white px-6 py-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 bg-[#FF6B35] rounded-lg flex items-center justify-center"
+            >
+              <iconify-icon icon="lucide:ship" class="text-2xl"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-white/70">
+                JMS Express
+              </p>
+              <h1 class="text-2xl font-extrabold tracking-tight">
+                Export Calculator
+              </h1>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 text-[10px] font-bold uppercase">
+            <span class="bg-white/10 px-3 py-1 rounded-full">Step 1</span>
+            <span class="text-white/30">→</span>
+            <span class="bg-white/10 px-3 py-1 rounded-full">Step 2</span>
+            <span class="text-white/30">→</span>
+            <span class="bg-white/10 px-3 py-1 rounded-full">Step 3</span>
+            <span class="text-white/30">→</span>
+            <span class="bg-white/10 px-3 py-1 rounded-full">Step 4</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr]">
+        <main class="px-6 py-8 space-y-8 custom-scrollbar">
+          <section class="space-y-6">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-slate-400">
+                Step 1
+              </p>
+              <h2 class="text-2xl font-bold text-[#1E3A5F]">
+                Quick Start
+              </h2>
+              <p class="text-sm text-slate-500">
+                Choose your route and cargo category to get started.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="space-y-2 md:col-span-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >Category</span
+                >
+                <div class="grid grid-cols-2 md:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-category="passenger_car"
+                    class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
+                  >
+                    <iconify-icon
+                      icon="lucide:car"
+                      class="text-[#FF6B35]"
+                    ></iconify-icon>
+                    Passenger Car
+                  </button>
+                  <button
+                    type="button"
+                    data-category="truck_van"
+                    class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
+                  >
+                    <iconify-icon
+                      icon="lucide:truck"
+                      class="text-[#FF6B35]"
+                    ></iconify-icon>
+                    Truck / Van
+                  </button>
+                  <button
+                    type="button"
+                    data-category="bus_coach"
+                    class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
+                  >
+                    <iconify-icon
+                      icon="lucide:bus"
+                      class="text-[#FF6B35]"
+                    ></iconify-icon>
+                    Bus / Coach
+                  </button>
+                  <button
+                    type="button"
+                    data-category="high_heavy"
+                    class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
+                  >
+                    <iconify-icon
+                      icon="lucide:construction"
+                      class="text-[#FF6B35]"
+                    ></iconify-icon>
+                    High and Heavy
+                  </button>
+                </div>
+              </label>
+
+              <label class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >Origin Port</span
+                >
+                <div class="flex items-center border-2 border-slate-100 rounded-xl px-4 py-3">
+                  <iconify-icon
+                    icon="lucide:map-pin"
+                    class="text-slate-400 mr-3"
+                  ></iconify-icon>
+                  <select
+                    id="origin-port"
+                    class="w-full bg-transparent text-sm font-semibold text-slate-700"
+                  ></select>
+                </div>
+              </label>
+
+              <label class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >Destination Country</span
+                >
+                <div class="flex items-center border-2 border-slate-100 rounded-xl px-4 py-3">
+                  <iconify-icon
+                    icon="lucide:globe"
+                    class="text-slate-400 mr-3"
+                  ></iconify-icon>
+                  <select
+                    id="destination-country"
+                    class="w-full bg-transparent text-sm font-semibold text-slate-700"
+                  ></select>
+                </div>
+              </label>
+
+              <label class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >Destination Port</span
+                >
+                <div class="flex items-center border-2 border-slate-100 rounded-xl px-4 py-3">
+                  <iconify-icon
+                    icon="lucide:anchor"
+                    class="text-slate-400 mr-3"
+                  ></iconify-icon>
+                  <select
+                    id="destination-port"
+                    class="w-full bg-transparent text-sm font-semibold text-slate-700"
+                  ></select>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <section id="step-2" class="space-y-6 step-inactive">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-slate-400">
+                Step 2
+              </p>
+              <h2 class="text-2xl font-bold text-[#1E3A5F]">
+                Cargo Details
+              </h2>
+              <p class="text-sm text-slate-500">
+                Provide the details we need to unlock accurate pricing.
+              </p>
+            </div>
+
+            <div id="vehicle-details" class="hidden space-y-4">
+              <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 space-y-4">
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                    >Vehicle VIN</label
+                  >
+                  <div class="flex items-center border-2 border-slate-100 rounded-xl px-4 py-3 bg-white mt-2">
+                    <iconify-icon
+                      icon="lucide:barcode"
+                      class="text-[#FF6B35] mr-3 text-lg"
+                    ></iconify-icon>
+                    <input
+                      type="text"
+                      id="vin-input"
+                      maxlength="17"
+                      class="w-full bg-transparent text-sm font-semibold uppercase text-slate-700 placeholder:text-slate-300"
+                      placeholder="Enter 17-character VIN"
+                    />
+                  </div>
+                  <p id="vin-status" class="text-xs text-slate-400 mt-2">
+                    Enter a full VIN to auto-fill details.
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                  <div class="bg-white border border-slate-100 rounded-xl p-3">
+                    <p class="text-[10px] uppercase font-bold text-slate-400">Year</p>
+                    <p id="vin-year" class="text-sm font-semibold text-slate-700">-</p>
+                  </div>
+                  <div class="bg-white border border-slate-100 rounded-xl p-3">
+                    <p class="text-[10px] uppercase font-bold text-slate-400">Make</p>
+                    <p id="vin-make" class="text-sm font-semibold text-slate-700">-</p>
+                  </div>
+                  <div class="bg-white border border-slate-100 rounded-xl p-3">
+                    <p class="text-[10px] uppercase font-bold text-slate-400">Model</p>
+                    <p id="vin-model" class="text-sm font-semibold text-slate-700">-</p>
+                  </div>
+                  <div class="bg-white border border-slate-100 rounded-xl p-3">
+                    <p class="text-[10px] uppercase font-bold text-slate-400">Fuel</p>
+                    <p id="vin-fuel" class="text-sm font-semibold text-slate-700">-</p>
+                  </div>
+                </div>
+                <div
+                  id="vin-alert"
+                  class="hidden text-xs font-semibold text-orange-600 bg-orange-50 border border-orange-100 rounded-xl px-3 py-2"
+                ></div>
+                <div
+                  id="vehicle-dimension-alert"
+                  class="hidden text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2"
+                >
+                  This is not a passenger vehicle. Please enter dimensions to
+                  continue.
+                </div>
+              </div>
+              <div
+                id="vehicle-dimensions"
+                class="hidden bg-slate-50 border border-slate-100 rounded-2xl p-4 space-y-4"
+              >
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Dimensions Unit
+                  </p>
+                  <div class="flex bg-slate-100 rounded-xl p-1 text-[11px] font-bold">
+                    <button
+                      type="button"
+                      id="vehicle-unit-inches"
+                      class="px-3 py-1.5 rounded-lg selected-card"
+                    >
+                      Inches
+                    </button>
+                    <button
+                      type="button"
+                      id="vehicle-unit-feet"
+                      class="px-3 py-1.5 rounded-lg"
+                    >
+                      Feet
+                    </button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <label class="space-y-2">
+                    <span
+                      class="vehicle-dimension-label text-xs font-bold uppercase tracking-wider text-slate-500"
+                      data-label="Length"
+                      >Length (in)</span
+                    >
+                    <input
+                      type="number"
+                      min="0"
+                      id="vehicle-length-input"
+                      class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                      placeholder="0"
+                    />
+                  </label>
+                  <label class="space-y-2">
+                    <span
+                      class="vehicle-dimension-label text-xs font-bold uppercase tracking-wider text-slate-500"
+                      data-label="Width"
+                      >Width (in)</span
+                    >
+                    <input
+                      type="number"
+                      min="0"
+                      id="vehicle-width-input"
+                      class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                      placeholder="0"
+                    />
+                  </label>
+                  <label class="space-y-2">
+                    <span
+                      class="vehicle-dimension-label text-xs font-bold uppercase tracking-wider text-slate-500"
+                      data-label="Height"
+                      >Height (in)</span
+                    >
+                    <input
+                      type="number"
+                      min="0"
+                      id="vehicle-height-input"
+                      class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                      placeholder="0"
+                    />
+                  </label>
+                  <label class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                      >Weight (lbs)</span
+                    >
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="vehicle-weight-lbs"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="0"
+                  />
+                  </label>
+                </div>
+                <div class="bg-white border border-slate-100 rounded-2xl p-4">
+                  <p class="text-xs uppercase font-bold text-slate-400">
+                  Estimated Cubic Meters
+                  </p>
+                  <p class="text-2xl font-bold text-[#1E3A5F]">
+                    <span id="vehicle-cubic-feet-output">0.00</span>
+                  <span class="text-sm font-medium text-slate-500">m³</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="machinery-details" class="hidden space-y-4">
+              <label class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >Cargo Type</span
+                >
+                <select
+                  id="machinery-type"
+                  class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 bg-white"
+                >
+                  <option value="">Select cargo type</option>
+                  <optgroup label="Commercial & Transport (Hybrid Logic)">
+                    <option value="box_truck_14_26">Box Truck (14ft - 26ft)</option>
+                    <option value="step_van">Step Van (Delivery)</option>
+                    <option value="cargo_van_sprinter">Cargo Van / Sprinter</option>
+                    <option value="school_bus_short">School Bus (Short)</option>
+                    <option value="school_bus_full">School Bus (Full Size)</option>
+                    <option value="semi_day_cab">Semi-Tractor (Day Cab)</option>
+                    <option value="semi_sleeper">Semi-Tractor (Sleeper)</option>
+                    <option value="dump_truck">Dump Truck</option>
+                  </optgroup>
+                  <optgroup label="Construction Machinery (CBM Logic)">
+                    <option value="excavator_mini">Excavator (Mini/Compact)</option>
+                    <option value="excavator_full">Excavator (Full Size/Standard)</option>
+                    <option value="bulldozer_crawler">Bulldozer (Crawler)</option>
+                    <option value="wheel_loader">Wheel Loader</option>
+                    <option value="backhoe_loader">Backhoe Loader</option>
+                    <option value="skid_steer">Skid Steer (Bobcat style)</option>
+                    <option value="motor_grader">Motor Grader</option>
+                    <option value="road_roller">Road Roller / Compactor</option>
+                    <option value="telehandler">Telehandler (Reach Forklift)</option>
+                    <option value="forklift_standard">Forklift (Standard Industrial)</option>
+                  </optgroup>
+                  <optgroup label="Special Equipment (Manual Review)">
+                    <option value="crane_mobile">Crane (Mobile/All-Terrain)</option>
+                    <option value="drilling_rig">Drilling Rig</option>
+                    <option value="concrete_pump_truck">Concrete Pump Truck</option>
+                    <option value="ag_tractor_attachments">
+                      Agriculture Tractor (With Attachments)
+                    </option>
+                  </optgroup>
+                  <option value="other">Other (Describe)</option>
+                </select>
+              </label>
+              <label id="cargo-description-field" class="hidden space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                  >Cargo Description</span
+                >
+                <input
+                  type="text"
+                  id="cargo-description-input"
+                  class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                  placeholder="Describe the cargo"
+                />
+              </label>
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Dimensions Unit
+                </p>
+                <div class="flex bg-slate-100 rounded-xl p-1 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    id="unit-inches"
+                    class="px-3 py-1.5 rounded-lg selected-card"
+                  >
+                    Inches
+                  </button>
+                  <button
+                    type="button"
+                    id="unit-feet"
+                    class="px-3 py-1.5 rounded-lg"
+                  >
+                    Feet
+                  </button>
+                </div>
+              </div>
+              <div
+                id="machinery-manual-review"
+                class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-3 py-2"
+              >
+                Contact for quote. This equipment requires flat rack or breakbulk
+                handling.
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <label class="space-y-2">
+                  <span
+                    class="dimension-label text-xs font-bold uppercase tracking-wider text-slate-500"
+                    data-label="Length"
+                    >Length (in)</span
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    id="length-input"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="0"
+                  />
+                </label>
+                <label class="space-y-2">
+                  <span
+                    class="dimension-label text-xs font-bold uppercase tracking-wider text-slate-500"
+                    data-label="Width"
+                    >Width (in)</span
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    id="width-input"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="0"
+                  />
+                </label>
+                <label class="space-y-2">
+                  <span
+                    class="dimension-label text-xs font-bold uppercase tracking-wider text-slate-500"
+                    data-label="Height"
+                    >Height (in)</span
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    id="height-input"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="0"
+                  />
+                </label>
+                <label class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                    >Weight (lbs)</span
+                  >
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="weight-lbs"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="0"
+                  />
+                </label>
+              </div>
+              <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                <p class="text-xs uppercase font-bold text-slate-400">
+                  Estimated Cubic Meters
+                </p>
+                <p class="text-2xl font-bold text-[#1E3A5F]">
+                  <span id="cubic-feet-output">0.00</span>
+                  <span class="text-sm font-medium text-slate-500">m³</span>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="step-3" class="space-y-6 step-inactive">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-slate-400">
+                Step 3
+              </p>
+              <h2 class="text-2xl font-bold text-[#1E3A5F]">
+                Service Options
+              </h2>
+              <p class="text-sm text-slate-500">
+                Tell us about the condition and declared value.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="border-2 border-slate-100 rounded-2xl p-4">
+                <p class="text-xs uppercase font-bold text-slate-400 mb-3">
+                  Is it Running?
+                </p>
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    data-running="true"
+                    class="running-toggle flex-1 py-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-600"
+                  >
+                    Yes
+                  </button>
+                  <button
+                    type="button"
+                    data-running="false"
+                    class="running-toggle flex-1 py-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-600"
+                  >
+                    No
+                  </button>
+                </div>
+              </div>
+              <label class="border-2 border-slate-100 rounded-2xl p-4 space-y-2">
+                <span class="text-xs uppercase font-bold text-slate-400"
+                  >Declared Value</span
+                >
+                <div class="flex items-center gap-2">
+                  <span class="text-lg font-bold text-slate-400">$</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="declared-value"
+                    class="w-full bg-transparent text-sm font-semibold text-slate-700"
+                    placeholder="0"
+                  />
+                </div>
+                <p class="text-[11px] text-slate-400">
+                  Insurance billed at 2% of declared value.
+                </p>
+              </label>
+            </div>
+
+            <div
+              id="title-fields"
+              class="hidden border-2 border-slate-100 rounded-2xl p-4 space-y-3"
+            >
+              <p class="text-xs uppercase font-bold text-slate-400">
+                Title Information Required
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <label class="space-y-2">
+                  <span class="text-xs uppercase font-bold text-slate-400"
+                    >Title Number</span
+                  >
+                  <input
+                    type="text"
+                    id="title-number"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="Enter title number"
+                  />
+                </label>
+                <label class="space-y-2">
+                  <span class="text-xs uppercase font-bold text-slate-400"
+                    >Title State</span
+                  >
+                  <input
+                    type="text"
+                    id="title-state"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="Enter title state"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <button
+              id="calculate-button"
+              class="w-full md:w-auto bg-[#FF6B35] text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-orange-500/30 hover:bg-[#e85a2a] transition"
+            >
+              Calculate Quote
+            </button>
+          </section>
+        </main>
+
+        <aside class="bg-slate-50 border-l border-slate-100 px-6 py-8 space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-slate-400 font-bold">
+              Step 4
+            </p>
+            <h2 class="text-2xl font-bold text-[#1E3A5F]">Your Quote</h2>
+            <p class="text-sm text-slate-500">
+              A clean breakdown of your all-in pricing.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-100 rounded-2xl p-5 space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-sm font-semibold text-slate-600">
+                <button
+                  id="ocean-details-toggle"
+                  type="button"
+                  class="flex items-center gap-1 text-left"
+                >
+                  <span>Ocean Freight</span>
+                  <iconify-icon
+                    id="ocean-details-icon"
+                    icon="lucide:chevron-down"
+                    class="text-base text-slate-400"
+                  ></iconify-icon>
+                </button>
+                <span id="summary-ocean">$0.00</span>
+              </div>
+              <div id="ocean-details" class="hidden text-xs text-slate-500 pl-4">
+                <div id="ocean-details-lines" class="space-y-1">-</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-sm font-semibold text-slate-600">
+                <button
+                  id="surcharge-details-toggle"
+                  type="button"
+                  class="flex items-center gap-1 text-left"
+                >
+                  <span>Surcharges</span>
+                  <iconify-icon
+                    id="surcharge-details-icon"
+                    icon="lucide:chevron-down"
+                    class="text-base text-slate-400"
+                  ></iconify-icon>
+                </button>
+                <span id="summary-surcharges">$0.00</span>
+              </div>
+              <div id="surcharge-details" class="hidden text-xs text-slate-500 pl-4">
+                <div id="surcharge-details-lines" class="space-y-1">-</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-sm font-semibold text-slate-600">
+              <span>Insurance</span>
+              <span id="summary-insurance">$0.00</span>
+            </div>
+            <div class="border-t border-dashed border-slate-200 pt-4 flex items-center justify-between text-lg font-bold text-[#1E3A5F]">
+              <span>Total All-In</span>
+              <span id="summary-total">$0.00</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-100 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-[#1E3A5F] mb-3">Details</h3>
+            <div class="space-y-2 text-xs text-slate-500">
+              <p id="detail-route">Route: -</p>
+              <p id="detail-category">Category: -</p>
+              <p id="detail-machinery-type">Cargo Type: -</p>
+              <p id="detail-bodyclass">Body Class: -</p>
+              <p id="detail-rate">Rate Tier: -</p>
+              <p id="detail-model-year">Model Year: -</p>
+              <p id="detail-make-model">Make / Model: -</p>
+              <p id="detail-vehicle-type">Vehicle Type: -</p>
+              <p id="detail-fuel-type">Fuel Type: -</p>
+              <p id="detail-displacement">Displacement: -</p>
+              <p id="detail-gvwr">GVWR: -</p>
+              <p id="detail-gvwr-class">GVWR Class: -</p>
+              <p id="detail-plant-country">Plant Country: -</p>
+              <p id="detail-scheduleb-code">Schedule B Code: -</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="jms-data.js"></script>
+    <script>
+      const {
+        originPorts,
+        destinationPorts,
+        countries,
+        complianceTable,
+        shippingRates,
+        portRateAdjustments,
+        routeLookupByOriginPort,
+      } = window.JMS_DATA;
+
+      const categoryDisplayNames = {
+        passenger_car: "Passenger Car",
+        truck_van: "Truck / Van",
+        bus_coach: "Bus / Coach",
+        high_heavy: "High and Heavy",
+      };
+
+      const isVehicleCategory = (categoryValue) =>
+        ["passenger_car", "truck_van", "bus_coach"].includes(categoryValue);
+
+      const isMachineryCategory = (categoryValue) => categoryValue === "high_heavy";
+
+      const categoryButtons = document.querySelectorAll(".category-card");
+      const step2Section = document.getElementById("step-2");
+      const step3Section = document.getElementById("step-3");
+      const vehicleDetailsSection = document.getElementById("vehicle-details");
+      const machineryDetailsSection = document.getElementById("machinery-details");
+      const vinInputField = document.getElementById("vin-input");
+      const vinStatusText = document.getElementById("vin-status");
+      const vinYearText = document.getElementById("vin-year");
+      const vinMakeText = document.getElementById("vin-make");
+      const vinModelText = document.getElementById("vin-model");
+      const vinFuelText = document.getElementById("vin-fuel");
+      const vinAlertBox = document.getElementById("vin-alert");
+      const vehicleDimensionAlert = document.getElementById(
+        "vehicle-dimension-alert"
+      );
+      const vehicleDimensionsSection = document.getElementById(
+        "vehicle-dimensions"
+      );
+      const vehicleLengthInputField = document.getElementById(
+        "vehicle-length-input"
+      );
+      const vehicleWidthInputField = document.getElementById(
+        "vehicle-width-input"
+      );
+      const vehicleHeightInputField = document.getElementById(
+        "vehicle-height-input"
+      );
+      const vehicleWeightInputField = document.getElementById(
+        "vehicle-weight-lbs"
+      );
+      const vehicleCubicFeetOutputValue = document.getElementById(
+        "vehicle-cubic-feet-output"
+      );
+      const vehicleUnitInchesButton = document.getElementById(
+        "vehicle-unit-inches"
+      );
+      const vehicleUnitFeetButton = document.getElementById("vehicle-unit-feet");
+      const vehicleDimensionLabels = document.querySelectorAll(
+        ".vehicle-dimension-label"
+      );
+      const lengthInputField = document.getElementById("length-input");
+      const widthInputField = document.getElementById("width-input");
+      const heightInputField = document.getElementById("height-input");
+      const weightInputField = document.getElementById("weight-lbs");
+      const cubicFeetOutputValue = document.getElementById("cubic-feet-output");
+      const unitInchesButton = document.getElementById("unit-inches");
+      const unitFeetButton = document.getElementById("unit-feet");
+      const dimensionLabels = document.querySelectorAll(".dimension-label");
+      const runningToggleButtons = document.querySelectorAll(".running-toggle");
+      const declaredValueInput = document.getElementById("declared-value");
+      const calculateButton = document.getElementById("calculate-button");
+      const summaryOcean = document.getElementById("summary-ocean");
+      const summarySurcharges = document.getElementById("summary-surcharges");
+      const summaryInsurance = document.getElementById("summary-insurance");
+      const summaryTotal = document.getElementById("summary-total");
+      const oceanDetailsToggle = document.getElementById("ocean-details-toggle");
+      const oceanDetailsIcon = document.getElementById("ocean-details-icon");
+      const oceanDetailsSection = document.getElementById("ocean-details");
+      const oceanDetailsLines = document.getElementById("ocean-details-lines");
+      const surchargeDetailsToggle = document.getElementById(
+        "surcharge-details-toggle"
+      );
+      const surchargeDetailsIcon = document.getElementById(
+        "surcharge-details-icon"
+      );
+      const surchargeDetailsSection = document.getElementById("surcharge-details");
+      const surchargeDetailsLines = document.getElementById(
+        "surcharge-details-lines"
+      );
+      const detailRoute = document.getElementById("detail-route");
+      const detailCategory = document.getElementById("detail-category");
+      const detailMachineryType = document.getElementById("detail-machinery-type");
+      const detailBodyClass = document.getElementById("detail-bodyclass");
+      const detailRate = document.getElementById("detail-rate");
+      const detailModelYear = document.getElementById("detail-model-year");
+      const detailMakeModel = document.getElementById("detail-make-model");
+      const detailVehicleType = document.getElementById("detail-vehicle-type");
+      const detailFuelType = document.getElementById("detail-fuel-type");
+      const detailDisplacement = document.getElementById("detail-displacement");
+      const detailGvwr = document.getElementById("detail-gvwr");
+      const detailGvwrClass = document.getElementById("detail-gvwr-class");
+      const detailPlantCountry = document.getElementById("detail-plant-country");
+      const detailScheduleBCode = document.getElementById("detail-scheduleb-code");
+      const originSelect = document.getElementById("origin-port");
+      const destinationCountrySelect = document.getElementById(
+        "destination-country"
+      );
+      const destinationSelect = document.getElementById("destination-port");
+      const titleFieldsSection = document.getElementById("title-fields");
+      const titleNumberInput = document.getElementById("title-number");
+      const titleStateInput = document.getElementById("title-state");
+      const machineryTypeSelect = document.getElementById("machinery-type");
+      const cargoDescriptionField = document.getElementById(
+        "cargo-description-field"
+      );
+      const cargoDescriptionInput = document.getElementById(
+        "cargo-description-input"
+      );
+      const machineryManualReviewAlert = document.getElementById(
+        "machinery-manual-review"
+      );
+
+      let selectedCategory = "";
+      let selectedBodyClass = "";
+      let selectedRateTier = "";
+      let isRunningValue = null;
+      let decodedVehicleData = null;
+      let scheduleBCodeValue = "";
+      let isAgeRestricted = false;
+      let selectedMachineryType = "";
+      let isManualReviewRequired = false;
+      let isVehicleDimensionsRequired = false;
+      let dimensionUnit = "in";
+      let vehicleDimensionUnit = "in";
+      let lastQuoteBreakdown = null;
+
+      const DEBUG_PRICING = true;
+
+      const formatCurrency = (amountValue) =>
+        amountValue.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+
+      const logPricingDebug = (title, data) => {
+        if (!DEBUG_PRICING) {
+          return;
+        }
+        console.groupCollapsed(`[Pricing Debug] ${title}`);
+        Object.entries(data).forEach(([key, value]) => {
+          console.log(`${key}:`, value);
+        });
+        console.groupEnd();
+      };
+
+      const formatWholeNumberWithCommas = (numberValue) =>
+        numberValue.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+      const parseWholeNumberFromInput = (textValue) => {
+        const sanitizedValue = String(textValue || "").replace(/[^\d]/g, "");
+        return sanitizedValue ? Number(sanitizedValue) : 0;
+      };
+
+      const ensureDestinationPortsLoaded = () => {
+        if (
+          destinationCountrySelect.value &&
+          destinationSelect.options.length <= 1
+        ) {
+          populateDestinationPorts();
+        }
+      };
+
+      const updateStepAccess = () => {
+        ensureDestinationPortsLoaded();
+        const isStep1Valid =
+          originSelect.value &&
+          destinationCountrySelect.value &&
+          destinationSelect.value &&
+          selectedCategory;
+
+        step2Section.classList.toggle("step-inactive", !isStep1Valid);
+        if (!isStep1Valid) {
+          step3Section.classList.add("step-inactive");
+        }
+      };
+
+      const createOptionElement = (value, labelText, dataAttributes = {}) => {
+        const optionElement = document.createElement("option");
+        optionElement.value = value;
+        optionElement.textContent = labelText;
+        Object.entries(dataAttributes).forEach(([key, value]) => {
+          if (value !== undefined && value !== null) {
+            optionElement.dataset[key] = String(value);
+          }
+        });
+        return optionElement;
+      };
+
+      const normalizeScheduleKCode = (scheduleKCode) => {
+        const sanitizedValue = String(scheduleKCode || "").replace(/\D/g, "");
+        return sanitizedValue.length === 5 ? sanitizedValue : "";
+      };
+
+      const populatePortSelects = () => {
+        originSelect.innerHTML = "";
+        originSelect.appendChild(
+          createOptionElement("", "Select origin")
+        );
+        originPorts.forEach((port) => {
+          originSelect.appendChild(
+            createOptionElement(port.id, port.label, {
+              portNumber: port.cbpPortCode,
+              portNotes: port.notes,
+            })
+          );
+        });
+
+        destinationCountrySelect.innerHTML = "";
+        destinationCountrySelect.appendChild(
+          createOptionElement("", "Select country")
+        );
+        const countryKeys = Array.from(
+          new Set(destinationPorts.map((port) => port.countryKey))
+        ).sort((aKey, bKey) =>
+          (countries[aKey] || aKey).localeCompare(countries[bKey] || bKey)
+        );
+        countryKeys.forEach((countryKey) => {
+          destinationCountrySelect.appendChild(
+            createOptionElement(countryKey, countries[countryKey] || countryKey)
+          );
+        });
+
+        destinationSelect.innerHTML = "";
+        destinationSelect.appendChild(
+          createOptionElement("", "Select port")
+        );
+      };
+
+      const populateDestinationPorts = () => {
+        const selectedCountryKey = destinationCountrySelect.value;
+        destinationSelect.innerHTML = "";
+        destinationSelect.appendChild(createOptionElement("", "Select port"));
+        if (!selectedCountryKey) {
+          return;
+        }
+        const countryPorts = destinationPorts.filter(
+          (port) => port.countryKey === selectedCountryKey
+        );
+        const portsWithSide = countryPorts.filter((port) => port.side);
+        if (portsWithSide.length) {
+          const sideOrder = ["Pacific", "Atlantic"];
+          sideOrder.forEach((sideLabel) => {
+            const sidePorts = countryPorts.filter((port) => port.side === sideLabel);
+            if (!sidePorts.length) {
+              return;
+            }
+            const sideGroup = document.createElement("optgroup");
+            sideGroup.label = `${sideLabel} Side`;
+            sidePorts.forEach((port) => {
+              sideGroup.appendChild(
+                createOptionElement(port.id, port.label, {
+                  portNumber: normalizeScheduleKCode(port.scheduleKCode),
+                  unLocode: port.unLocode,
+                  countryKey: port.countryKey,
+                  side: port.side,
+                })
+              );
+            });
+            destinationSelect.appendChild(sideGroup);
+          });
+        } else {
+          countryPorts.forEach((port) => {
+            destinationSelect.appendChild(
+              createOptionElement(port.id, port.label, {
+                portNumber: normalizeScheduleKCode(port.scheduleKCode),
+                unLocode: port.unLocode,
+                countryKey: port.countryKey,
+              })
+            );
+          });
+        }
+      };
+
+      const toggleDetailsSection = (sectionElement, iconElement) => {
+        const isHidden = sectionElement.classList.toggle("hidden");
+        iconElement.setAttribute(
+          "icon",
+          isHidden ? "lucide:chevron-down" : "lucide:chevron-up"
+        );
+      };
+
+      const isQuoteReady = () => {
+        const vehicleDimensionsReady =
+          !isVehicleDimensionsRequired ||
+          (Number(vehicleLengthInputField.value) > 0 &&
+            Number(vehicleWidthInputField.value) > 0 &&
+            Number(vehicleHeightInputField.value) > 0);
+        return (
+          (isVehicleCategory(selectedCategory) &&
+            vinInputField.value.trim().length === 17 &&
+            decodedVehicleData &&
+            !isAgeRestricted &&
+            vehicleDimensionsReady) ||
+          (isMachineryCategory(selectedCategory) &&
+            machineryTypeSelect.value &&
+            Number(lengthInputField.value) > 0 &&
+            Number(widthInputField.value) > 0 &&
+            Number(heightInputField.value) > 0)
+        );
+      };
+
+      const resetQuoteSummary = () => {
+        updateSummary({
+          oceanFreight: 0,
+          surcharges: 0,
+          insurance: 0,
+          total: 0,
+        });
+      };
+
+      const updateStep3Access = () => {
+        const isStep2Valid = isQuoteReady();
+        step3Section.classList.toggle("step-inactive", !isStep2Valid);
+        if (isStep2Valid) {
+          calculateQuote();
+        } else {
+          resetQuoteSummary();
+        }
+      };
+
+      const recalculateQuoteForRouteChange = () => {
+        if (isQuoteReady()) {
+          calculateQuote();
+        } else {
+          resetQuoteSummary();
+        }
+      };
+
+      const getSelectedDestinationPort = () =>
+        destinationPorts.find((port) => port.id === destinationSelect.value) ||
+        null;
+
+      const getSelectedOriginPort = () =>
+        originPorts.find((port) => port.id === originSelect.value) || null;
+
+      const getComplianceCategoryKey = (categoryValue) => {
+        if (categoryValue === "passenger_car") {
+          return "passenger";
+        }
+        if (categoryValue === "bus_coach") {
+          return "bus";
+        }
+        if (categoryValue === "high_heavy") {
+          return "truckHeavy";
+        }
+        return "passenger";
+      };
+
+      const updateDetailRoute = () => {
+        const originPort = getSelectedOriginPort();
+        const destinationPort = getSelectedDestinationPort();
+        const originPortName = originPort ? originPort.label : "-";
+        const originPortNumber = originPort ? originPort.cbpPortCode : "-";
+        const selectedDestinationCountryLabel = destinationCountrySelect.value
+          ? countries[destinationCountrySelect.value] || destinationCountrySelect.value
+          : "";
+        const destinationPortName = destinationPort ? destinationPort.label : "-";
+        const destinationPortNumber = destinationPort
+          ? normalizeScheduleKCode(destinationPort.scheduleKCode) ||
+            destinationSelect.options[destinationSelect.selectedIndex]?.dataset
+              ?.portNumber ||
+            "-"
+          : "-";
+        const destinationLabel = selectedDestinationCountryLabel
+          ? destinationPort
+            ? `${destinationPortName}, ${selectedDestinationCountryLabel}`
+            : selectedDestinationCountryLabel
+          : destinationPortName;
+        detailRoute.textContent = `Route: ${originPortName} (Port ${originPortNumber}) → ${destinationLabel} (Port ${destinationPortNumber})`;
+      };
+
+      const setToggleSelection = (toggleButtons, selectedValue, attributeName) => {
+        toggleButtons.forEach((buttonElement) => {
+          const isSelected =
+            String(buttonElement.getAttribute(attributeName)) ===
+            String(selectedValue);
+          buttonElement.classList.toggle("selected-card", isSelected);
+        });
+      };
+
+      const normalizeTextValue = (textValue) =>
+        String(textValue || "").trim().toLowerCase();
+
+      const parseNumericValuesFromText = (textValue) => {
+        const numericMatches = String(textValue || "").match(/[\d,.]+/g) || [];
+        return numericMatches
+          .map((matchValue) => Number(matchValue.replace(/,/g, "")))
+          .filter((numberValue) => Number.isFinite(numberValue));
+      };
+
+      const getApproxWeightLbsFromText = (textValue) => {
+        const numericValues = parseNumericValuesFromText(textValue);
+        if (!numericValues.length) {
+          return null;
+        }
+        const maxValue = Math.max(...numericValues);
+        if (normalizeTextValue(textValue).includes("kg")) {
+          return maxValue * 2.20462;
+        }
+        return maxValue;
+      };
+
+      const getGrossVehicleWeightLbs = (decodedData) => {
+        const weightFromGvwr = getApproxWeightLbsFromText(decodedData.GVWR);
+        const weightFromClass = getApproxWeightLbsFromText(decodedData.GVWRClass);
+        return weightFromGvwr || weightFromClass || null;
+      };
+
+      const getDisplacementCcValue = (decodedData) => {
+        const displacementCcValue = Number(decodedData.DisplacementCC);
+        if (Number.isFinite(displacementCcValue) && displacementCcValue > 0) {
+          return displacementCcValue;
+        }
+        const displacementLiterValue = Number(decodedData.DisplacementL);
+        if (Number.isFinite(displacementLiterValue) && displacementLiterValue > 0) {
+          return displacementLiterValue * 1000;
+        }
+        return null;
+      };
+
+      const formatDisplacementValue = (decodedData) => {
+        const displacementCcValue = getDisplacementCcValue(decodedData);
+        if (!displacementCcValue) {
+          return "-";
+        }
+        const displacementLiterValue = displacementCcValue / 1000;
+        return `${Math.round(displacementCcValue).toLocaleString()} cc (${displacementLiterValue.toFixed(
+          1
+        )} L)`;
+      };
+
+      const updateTitleFieldsVisibility = (scheduleBCode) => {
+        titleFieldsSection.classList.add("hidden");
+        titleNumberInput.value = "";
+        titleStateInput.value = "";
+      };
+
+      const specialMachineryTypes = new Set([
+        "crane_mobile",
+        "drilling_rig",
+        "concrete_pump_truck",
+        "ag_tractor_attachments",
+      ]);
+
+      const updateMachinerySelectionState = () => {
+        if (!isMachineryCategory(selectedCategory)) {
+          selectedMachineryType = "";
+          isManualReviewRequired = false;
+          machineryTypeSelect.value = "";
+          cargoDescriptionField.classList.add("hidden");
+          cargoDescriptionInput.value = "";
+          machineryManualReviewAlert.classList.add("hidden");
+          calculateButton.disabled = false;
+          calculateButton.classList.remove("opacity-50", "cursor-not-allowed");
+          detailMachineryType.textContent = "Cargo Type: -";
+          return;
+        }
+
+        selectedMachineryType = machineryTypeSelect.value;
+        const selectedMachineryLabel =
+          machineryTypeSelect.options[machineryTypeSelect.selectedIndex]
+            ?.textContent || "-";
+        const isOtherCargoType = selectedMachineryType === "other";
+        cargoDescriptionField.classList.toggle("hidden", !isOtherCargoType);
+        if (!isOtherCargoType) {
+          cargoDescriptionInput.value = "";
+        }
+        detailMachineryType.textContent = `Cargo Type: ${
+          selectedMachineryType
+            ? isOtherCargoType
+              ? `Other - ${cargoDescriptionInput.value || "Description required"}`
+              : selectedMachineryLabel
+            : "-"
+        }`;
+        isManualReviewRequired = specialMachineryTypes.has(selectedMachineryType);
+        machineryManualReviewAlert.classList.toggle(
+          "hidden",
+          !isManualReviewRequired
+        );
+        calculateButton.disabled = isManualReviewRequired;
+        calculateButton.classList.toggle("opacity-50", isManualReviewRequired);
+        calculateButton.classList.toggle("cursor-not-allowed", isManualReviewRequired);
+      };
+
+      const resetVehicleDimensions = () => {
+        vehicleLengthInputField.value = "";
+        vehicleWidthInputField.value = "";
+        vehicleHeightInputField.value = "";
+        vehicleWeightInputField.value = "";
+        vehicleCubicFeetOutputValue.textContent = "0.00";
+        vehicleDimensionUnit = "in";
+        vehicleUnitInchesButton.classList.add("selected-card");
+        vehicleUnitFeetButton.classList.remove("selected-card");
+        vehicleDimensionLabels.forEach((labelElement) => {
+          const labelText = labelElement.dataset.label || "";
+          labelElement.textContent = `${labelText} (in)`;
+        });
+      };
+
+      const determineScheduleBCode = (decodedData) => {
+        if (!decodedData) {
+          return null;
+        }
+        const normalizedBodyClass = normalizeTextValue(decodedData.BodyClass);
+        const normalizedVehicleType = normalizeTextValue(decodedData.VehicleType);
+        const normalizedFuelType = normalizeTextValue(decodedData.FuelTypePrimary);
+        const displacementCcValue = getDisplacementCcValue(decodedData);
+        const grossVehicleWeightLbs = getGrossVehicleWeightLbs(decodedData);
+
+        const isPickupBody = normalizedBodyClass.includes("pickup");
+        const isTruckVehicleType = normalizedVehicleType.includes("truck");
+        const isSemiTractorBody =
+          normalizedBodyClass.includes("tractor") ||
+          normalizedBodyClass.includes("truck-tractor");
+        const isPlugInHybridFuel =
+          normalizedFuelType.includes("plug-in") ||
+          normalizedFuelType.includes("phev");
+        const isHybridFuel = normalizedFuelType.includes("hybrid");
+        const isElectricFuel = normalizedFuelType.includes("electric");
+        const isDieselFuel = normalizedFuelType.includes("diesel");
+        const isGasolineFuel = normalizedFuelType.includes("gasoline");
+        const isLightTruckByWeight =
+          Number.isFinite(grossVehicleWeightLbs) && grossVehicleWeightLbs < 11023;
+
+        if (isElectricFuel) {
+          if (isPickupBody || isTruckVehicleType || normalizedBodyClass.includes("truck")) {
+            return {
+              code: "8704.60.0000",
+              description: "Used Electric Truck",
+            };
+          }
+          return { code: "8703.80.0000", description: "Electric Only (EV)" };
+        }
+
+        if (isSemiTractorBody) {
+          return { code: "8701.21.0080", description: "Used Semi-Tractor" };
+        }
+
+        if (isPickupBody || isTruckVehicleType) {
+          if (isDieselFuel) {
+            return { code: "8704.21.0100", description: "Used Diesel Pickup" };
+          }
+          if (isGasolineFuel && isLightTruckByWeight) {
+            return { code: "8704.31.0100", description: "Used Gas Pickup (Light)" };
+          }
+        }
+
+        if (isPlugInHybridFuel) {
+          return { code: "8703.60.0000", description: "Used Plug-in Hybrid" };
+        }
+
+        if (isHybridFuel) {
+          return { code: "8703.40.0000", description: "Used Gas-Hybrid" };
+        }
+
+        if (
+          isDieselFuel &&
+          displacementCcValue &&
+          displacementCcValue >= 1500 &&
+          displacementCcValue <= 2500
+        ) {
+          return {
+            code: "8703.32.0050",
+            description: "Used Diesel Car (1.5L-2.5L)",
+          };
+        }
+
+        if (isGasolineFuel && displacementCcValue) {
+          if (displacementCcValue > 3000) {
+            return { code: "8703.24.0090", description: "Used Gas Car (> 3.0L)" };
+          }
+          if (displacementCcValue >= 1500 && displacementCcValue <= 3000) {
+            return { code: "8703.23.0090", description: "Used Gas Car (1.5L-3.0L)" };
+          }
+        }
+
+        return null;
+      };
+
+      const resetVinDetailsSummary = () => {
+        detailBodyClass.textContent = "Body Class: -";
+        detailRate.textContent = "Rate Tier: -";
+        detailModelYear.textContent = "Model Year: -";
+        detailMakeModel.textContent = "Make / Model: -";
+        detailVehicleType.textContent = "Vehicle Type: -";
+        detailFuelType.textContent = "Fuel Type: -";
+        detailDisplacement.textContent = "Displacement: -";
+        detailGvwr.textContent = "GVWR: -";
+        detailGvwrClass.textContent = "GVWR Class: -";
+        detailPlantCountry.textContent = "Plant Country: -";
+        detailScheduleBCode.textContent = "Schedule B Code: -";
+        scheduleBCodeValue = "";
+        isAgeRestricted = false;
+        isVehicleDimensionsRequired = false;
+        vehicleDimensionAlert.classList.add("hidden");
+        vehicleDimensionsSection.classList.add("hidden");
+        resetVehicleDimensions();
+        updateTitleFieldsVisibility("");
+      };
+
+      const resetMachineryDetailsSummary = () => {
+        detailMachineryType.textContent = "Cargo Type: -";
+      };
+
+      categoryButtons.forEach((buttonElement) => {
+        buttonElement.addEventListener("click", () => {
+          selectedCategory = buttonElement.dataset.category;
+          categoryButtons.forEach((buttonItem) => {
+            buttonItem.classList.toggle(
+              "selected-card",
+              buttonItem.dataset.category === selectedCategory
+            );
+          });
+          vehicleDetailsSection.classList.toggle(
+            "hidden",
+            !isVehicleCategory(selectedCategory)
+          );
+          machineryDetailsSection.classList.toggle(
+            "hidden",
+            !isMachineryCategory(selectedCategory)
+          );
+          if (!isVehicleCategory(selectedCategory)) {
+            resetVinDetailsSummary();
+          }
+          if (!isMachineryCategory(selectedCategory)) {
+            resetMachineryDetailsSummary();
+          }
+          updateMachinerySelectionState();
+          updateStepAccess();
+          updateStep3Access();
+        });
+      });
+
+      const updateCubicFeetValue = () => {
+        const lengthValue = Number(lengthInputField.value) || 0;
+        const widthValue = Number(widthInputField.value) || 0;
+        const heightValue = Number(heightInputField.value) || 0;
+        const unitToMeters = dimensionUnit === "in" ? 0.0254 : 0.3048;
+        const lengthMeters = lengthValue * unitToMeters;
+        const widthMeters = widthValue * unitToMeters;
+        const heightMeters = heightValue * unitToMeters;
+        const cubicMeterValue = lengthMeters * widthMeters * heightMeters;
+        cubicFeetOutputValue.textContent = cubicMeterValue.toFixed(3);
+      };
+
+      const updateVehicleCubicFeetValue = () => {
+        const lengthValue = Number(vehicleLengthInputField.value) || 0;
+        const widthValue = Number(vehicleWidthInputField.value) || 0;
+        const heightValue = Number(vehicleHeightInputField.value) || 0;
+        const unitToMeters = vehicleDimensionUnit === "in" ? 0.0254 : 0.3048;
+        const lengthMeters = lengthValue * unitToMeters;
+        const widthMeters = widthValue * unitToMeters;
+        const heightMeters = heightValue * unitToMeters;
+        const cubicMeterValue = lengthMeters * widthMeters * heightMeters;
+        vehicleCubicFeetOutputValue.textContent = cubicMeterValue.toFixed(3);
+      };
+
+      [lengthInputField, widthInputField, heightInputField, weightInputField].forEach(
+        (inputElement) => {
+          inputElement.addEventListener("input", () => {
+            updateCubicFeetValue();
+            updateStep3Access();
+          });
+        }
+      );
+
+      const updateWeightInputValue = (inputElement) => {
+        const weightNumber = parseWholeNumberFromInput(inputElement.value);
+        inputElement.value = weightNumber
+          ? formatWholeNumberWithCommas(weightNumber)
+          : "";
+      };
+
+      weightInputField.addEventListener("input", () => {
+        updateWeightInputValue(weightInputField);
+        updateStep3Access();
+      });
+
+      [
+        vehicleLengthInputField,
+        vehicleWidthInputField,
+        vehicleHeightInputField,
+        vehicleWeightInputField,
+      ].forEach((inputElement) => {
+        inputElement.addEventListener("input", () => {
+          updateVehicleCubicFeetValue();
+          updateStep3Access();
+        });
+      });
+
+      vehicleWeightInputField.addEventListener("input", () => {
+        updateWeightInputValue(vehicleWeightInputField);
+        updateStep3Access();
+      });
+
+      machineryTypeSelect.addEventListener("change", () => {
+        updateMachinerySelectionState();
+        updateStep3Access();
+      });
+
+      cargoDescriptionInput.addEventListener("input", () => {
+        updateMachinerySelectionState();
+        updateStep3Access();
+      });
+
+      populatePortSelects();
+      populateDestinationPorts();
+      updateDetailRoute();
+
+      const updateDimensionLabels = () => {
+        const unitLabel = dimensionUnit === "in" ? "in" : "ft";
+        dimensionLabels.forEach((labelElement) => {
+          const labelText = labelElement.dataset.label || "";
+          labelElement.textContent = `${labelText} (${unitLabel})`;
+        });
+      };
+
+      const updateVehicleDimensionLabels = () => {
+        const unitLabel = vehicleDimensionUnit === "in" ? "in" : "ft";
+        vehicleDimensionLabels.forEach((labelElement) => {
+          const labelText = labelElement.dataset.label || "";
+          labelElement.textContent = `${labelText} (${unitLabel})`;
+        });
+      };
+
+      const setDimensionUnit = (unitValue) => {
+        dimensionUnit = unitValue;
+        unitInchesButton.classList.toggle("selected-card", dimensionUnit === "in");
+        unitFeetButton.classList.toggle("selected-card", dimensionUnit === "ft");
+        updateDimensionLabels();
+        updateCubicFeetValue();
+        updateStep3Access();
+      };
+
+      const setVehicleDimensionUnit = (unitValue) => {
+        vehicleDimensionUnit = unitValue;
+        vehicleUnitInchesButton.classList.toggle(
+          "selected-card",
+          vehicleDimensionUnit === "in"
+        );
+        vehicleUnitFeetButton.classList.toggle(
+          "selected-card",
+          vehicleDimensionUnit === "ft"
+        );
+        updateVehicleDimensionLabels();
+        updateVehicleCubicFeetValue();
+        updateStep3Access();
+      };
+
+      unitInchesButton.addEventListener("click", () => setDimensionUnit("in"));
+      unitFeetButton.addEventListener("click", () => setDimensionUnit("ft"));
+      setDimensionUnit("in");
+
+      vehicleUnitInchesButton.addEventListener("click", () =>
+        setVehicleDimensionUnit("in")
+      );
+      vehicleUnitFeetButton.addEventListener("click", () =>
+        setVehicleDimensionUnit("ft")
+      );
+      setVehicleDimensionUnit("in");
+
+      const updateVinFields = (decodedData) => {
+        vinYearText.textContent = decodedData.ModelYear || "-";
+        vinMakeText.textContent = decodedData.Make || "-";
+        vinModelText.textContent = decodedData.Model || "-";
+        vinFuelText.textContent = decodedData.FuelTypePrimary || "-";
+        selectedBodyClass = decodedData.BodyClass || "";
+        detailBodyClass.textContent = `Body Class: ${
+          decodedData.BodyClass || "Unknown"
+        }`;
+        detailModelYear.textContent = `Model Year: ${
+          decodedData.ModelYear || "Unknown"
+        }`;
+        detailMakeModel.textContent = `Make / Model: ${
+          decodedData.Make || "Unknown"
+        } ${decodedData.Model || ""}`.trim();
+        detailVehicleType.textContent = `Vehicle Type: ${
+          decodedData.VehicleType || "Unknown"
+        }`;
+        detailFuelType.textContent = `Fuel Type: ${
+          decodedData.FuelTypePrimary || "Unknown"
+        }`;
+        detailDisplacement.textContent = `Displacement: ${formatDisplacementValue(
+          decodedData
+        )}`;
+        detailGvwr.textContent = `GVWR: ${decodedData.GVWR || "Unknown"}`;
+        detailGvwrClass.textContent = `GVWR Class: ${
+          decodedData.GVWRClass || "Unknown"
+        }`;
+        detailPlantCountry.textContent = `Plant Country: ${
+          decodedData.PlantCountry || "Unknown"
+        }`;
+      };
+
+      const applyVinLogic = (decodedData) => {
+        const modelYearNumber = Number(decodedData.ModelYear);
+        const destinationPort = getSelectedDestinationPort();
+        const complianceKey = getComplianceCategoryKey(selectedCategory);
+        const destinationYearLimit =
+          destinationPort &&
+          complianceTable[destinationPort.countryKey] &&
+          complianceTable[destinationPort.countryKey][complianceKey];
+        if (destinationYearLimit && modelYearNumber) {
+          const vehicleAge = new Date().getFullYear() - modelYearNumber;
+          if (
+            vehicleAge > destinationYearLimit
+          ) {
+            const countryName =
+              destinationPort && countries[destinationPort.countryKey];
+            vinAlertBox.textContent = `${
+              countryName || "This destination"
+            } prohibits vehicles older than ${destinationYearLimit} years.`;
+            vinAlertBox.classList.remove("hidden");
+            isAgeRestricted = true;
+          } else {
+            vinAlertBox.classList.add("hidden");
+            isAgeRestricted = false;
+          }
+        } else {
+          vinAlertBox.classList.add("hidden");
+          isAgeRestricted = false;
+        }
+
+        const bodyClassValue = (decodedData.BodyClass || "").toLowerCase();
+        const vehicleTypeValue = (decodedData.VehicleType || "").toLowerCase();
+        const isTruckVehicleType = vehicleTypeValue.includes("truck");
+        const isIncompleteVehicleType = vehicleTypeValue.includes("incomplete");
+        const isTruckBodyClass =
+          bodyClassValue.includes("truck") || bodyClassValue.includes("pickup");
+        isVehicleDimensionsRequired =
+          isTruckVehicleType || isIncompleteVehicleType || isTruckBodyClass;
+        vehicleDimensionsSection.classList.toggle(
+          "hidden",
+          !isVehicleDimensionsRequired
+        );
+        vehicleDimensionAlert.classList.toggle(
+          "hidden",
+          !isVehicleDimensionsRequired
+        );
+        if (!isVehicleDimensionsRequired) {
+          resetVehicleDimensions();
+        }
+        selectedRateTier =
+          bodyClassValue.includes("sport utility") ||
+          bodyClassValue.includes("suv") ||
+          vehicleTypeValue.includes("multipurpose passenger vehicle") ||
+          vehicleTypeValue.includes("mpv")
+            ? "suv"
+            : "sedan";
+        detailRate.textContent = `Rate Tier: ${selectedRateTier.toUpperCase()}`;
+
+        const scheduleBResult = determineScheduleBCode(decodedData);
+        scheduleBCodeValue = scheduleBResult ? scheduleBResult.code : "";
+        detailScheduleBCode.textContent = `Schedule B Code: ${
+          scheduleBResult ? scheduleBResult.code : "Unknown"
+        }`;
+        updateTitleFieldsVisibility(scheduleBCodeValue);
+      };
+
+      const fetchVinData = async (vinValue) => {
+        vinStatusText.textContent = "Looking up VIN details...";
+        try {
+          const response = await fetch(
+            `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vinValue}?format=json`
+          );
+          const vinData = await response.json();
+          const decodedData = vinData.Results && vinData.Results[0];
+          if (!decodedData) {
+            throw new Error("VIN lookup failed.");
+          }
+          decodedVehicleData = decodedData;
+          updateVinFields(decodedData);
+          applyVinLogic(decodedData);
+          vinStatusText.textContent = "VIN decoded successfully.";
+        } catch (error) {
+          decodedVehicleData = null;
+          vinStatusText.textContent = "Could not decode VIN. Check and try again.";
+          vinYearText.textContent = "-";
+          vinMakeText.textContent = "-";
+          vinModelText.textContent = "-";
+          vinFuelText.textContent = "-";
+          vinAlertBox.classList.add("hidden");
+          resetVinDetailsSummary();
+        }
+        updateStep3Access();
+      };
+
+      vinInputField.addEventListener("input", () => {
+        const vinValue = vinInputField.value.trim().toUpperCase();
+        vinInputField.value = vinValue;
+        decodedVehicleData = null;
+        scheduleBCodeValue = "";
+        detailScheduleBCode.textContent = "Schedule B Code: -";
+        updateTitleFieldsVisibility("");
+        vehicleDimensionAlert.classList.add("hidden");
+        vehicleDimensionsSection.classList.add("hidden");
+        isVehicleDimensionsRequired = false;
+        if (vinValue.length === 17) {
+          fetchVinData(vinValue);
+        } else {
+          vinStatusText.textContent = "Enter a full VIN to auto-fill details.";
+          vinYearText.textContent = "-";
+          vinMakeText.textContent = "-";
+          vinModelText.textContent = "-";
+          vinFuelText.textContent = "-";
+          vinAlertBox.classList.add("hidden");
+          resetVinDetailsSummary();
+          updateStep3Access();
+        }
+      });
+
+      runningToggleButtons.forEach((buttonElement) => {
+        buttonElement.addEventListener("click", () => {
+          isRunningValue = buttonElement.dataset.running === "true";
+          setToggleSelection(runningToggleButtons, isRunningValue, "data-running");
+          updateStep3Access();
+        });
+      });
+
+      declaredValueInput.addEventListener("input", () => {
+        const declaredValueNumber = parseWholeNumberFromInput(
+          declaredValueInput.value
+        );
+        declaredValueInput.value = declaredValueNumber
+          ? formatWholeNumberWithCommas(declaredValueNumber)
+          : "";
+        updateStep3Access();
+      });
+
+      const getRateConfig = () => {
+        const destinationPort = getSelectedDestinationPort();
+        const portLookup =
+          routeLookupByOriginPort &&
+          routeLookupByOriginPort[originSelect.value];
+        const portRouteKey =
+          portLookup && destinationPort ? portLookup[destinationPort.id] : null;
+        const routeKey = portRouteKey;
+        const baseRateConfig = routeKey ? shippingRates[routeKey] : null;
+        const rateConfig = baseRateConfig
+          ? portRateAdjustments.getAdjustedRateConfig(
+              baseRateConfig,
+              originSelect.value,
+              destinationPort && destinationPort.id
+            )
+          : null;
+        logPricingDebug("Route lookup", {
+          origin: originSelect.value || "-",
+          destinationCountry: destinationPort ? destinationPort.countryKey : "-",
+          destinationPort: destinationPort ? destinationPort.id : "-",
+          portRouteKey: portRouteKey || "-",
+          adjustmentFactor: destinationPort
+            ? portRateAdjustments.getAdjustmentFactor(
+                originSelect.value,
+                destinationPort.id
+              )
+            : "-",
+          routeKey: routeKey || "-",
+          rateConfigFound: Boolean(rateConfig),
+        });
+        return rateConfig;
+      };
+
+      const calculateVehiclePricing = (rateConfig) => {
+        const rateTier = selectedRateTier || "sedan";
+        const routeRate = rateConfig[rateTier];
+        const oceanFreight = routeRate.base + routeRate.baf + routeRate.lsf;
+
+        return {
+          oceanFreight,
+          surcharges: 0,
+          rateTier,
+        };
+      };
+
+      const calculatePassengerCarPricing = (rateConfig) => {
+        const oceanFreight = Number(rateConfig.passenger_car_flat) || 0;
+
+        return {
+          oceanFreight,
+          surcharges: 0,
+          rateTier: "FLAT",
+        };
+      };
+
+      const calculateDimensionalVehiclePricing = (rateConfig) => {
+        const cubicMeterValue =
+          Number(vehicleCubicFeetOutputValue.textContent) || 0;
+        const oceanFreight =
+          cubicMeterValue * rateConfig.dimensions_base_cubic_meter_rate;
+        const bafCharge =
+          cubicMeterValue * rateConfig.dimensions_baf_cubic_meter_rate;
+        const srcCharge =
+          cubicMeterValue * rateConfig.dimensions_src_cubic_meter_rate;
+        const thcCharge = rateConfig.dimensions_thc_fee;
+        const fedexCharge = rateConfig.dimensions_fedex_fee;
+        const surcharges = bafCharge + srcCharge + thcCharge + fedexCharge;
+
+        return {
+          oceanFreight,
+          surcharges,
+          rateTier: "CBM",
+        };
+      };
+
+      const calculateMachineryPricing = (rateConfig) => {
+        const cubicMeterValue = Number(cubicFeetOutputValue.textContent) || 0;
+        logPricingDebug("High & Heavy dimensions", {
+          cubicMeters: cubicMeterValue.toFixed(3),
+          basePerCbm: rateConfig.dimensions_base_cubic_meter_rate,
+          bafPerCbm: rateConfig.dimensions_baf_cubic_meter_rate,
+          srcPerCbm: rateConfig.dimensions_src_cubic_meter_rate,
+          thcFee: rateConfig.dimensions_thc_fee,
+          fedexFee: rateConfig.dimensions_fedex_fee,
+        });
+        const oceanFreight =
+          cubicMeterValue * rateConfig.dimensions_base_cubic_meter_rate;
+        const bafCharge =
+          cubicMeterValue * rateConfig.dimensions_baf_cubic_meter_rate;
+        const srcCharge =
+          cubicMeterValue * rateConfig.dimensions_src_cubic_meter_rate;
+        const thcCharge = rateConfig.dimensions_thc_fee;
+        const fedexCharge = rateConfig.dimensions_fedex_fee;
+        const surcharges = bafCharge + srcCharge + thcCharge + fedexCharge;
+
+        return {
+          oceanFreight,
+          surcharges,
+          rateTier: "W/M",
+        };
+      };
+
+      function updateSummary({ oceanFreight, surcharges, insurance, total }) {
+        summaryOcean.textContent = formatCurrency(oceanFreight);
+        summarySurcharges.textContent = formatCurrency(surcharges);
+        summaryInsurance.textContent = formatCurrency(insurance);
+        summaryTotal.textContent = formatCurrency(total);
+      }
+
+      function calculateQuote() {
+        if (isMachineryCategory(selectedCategory) && isManualReviewRequired) {
+          updateSummary({ oceanFreight: 0, surcharges: 0, insurance: 0, total: 0 });
+          return;
+        }
+        const rateConfig = getRateConfig();
+        if (!rateConfig) {
+          updateSummary({ oceanFreight: 0, surcharges: 0, insurance: 0, total: 0 });
+          return;
+        }
+
+        let pricingResult = null;
+        let oceanDetailLines = [];
+        let surchargeDetailLines = [];
+        logPricingDebug("Quote inputs", {
+          category: selectedCategory,
+          origin: originSelect.value || "-",
+          destinationCountry: destinationCountrySelect.value || "-",
+          destinationPort: destinationSelect.value || "-",
+          vehicleDimensionsRequired: isVehicleDimensionsRequired,
+          cargoType: machineryTypeSelect.value || "-",
+          declaredValue: declaredValueInput.value || "-",
+        });
+
+        if (selectedCategory === "passenger_car") {
+          pricingResult = calculatePassengerCarPricing(rateConfig);
+          oceanDetailLines = [
+            {
+              label: "Flat rate",
+              value: formatCurrency(pricingResult.oceanFreight),
+              info: "All-in ocean freight for passenger cars on this route.",
+            },
+          ];
+          surchargeDetailLines = [
+            {
+              label: "None",
+              value: formatCurrency(0),
+              info: "No surcharges apply to passenger cars.",
+            },
+          ];
+        } else if (selectedCategory === "truck_van" || selectedCategory === "bus_coach") {
+          pricingResult = isVehicleDimensionsRequired
+            ? calculateDimensionalVehiclePricing(rateConfig)
+            : calculateVehiclePricing(rateConfig);
+          if (isVehicleDimensionsRequired) {
+            const cubicMeters = Number(vehicleCubicFeetOutputValue.textContent) || 0;
+            oceanDetailLines = [
+              {
+                label: "Cubic meters",
+                value: `${cubicMeters.toFixed(3)} m³`,
+                info: "Volume calculated from length x width x height.",
+              },
+              {
+                label: "Ocean Freight",
+                value: formatCurrency(
+                  cubicMeters * rateConfig.dimensions_base_cubic_meter_rate
+                ),
+                info: `${formatCurrency(
+                  rateConfig.dimensions_base_cubic_meter_rate
+                )} per cubic meter.`,
+              },
+            ];
+            surchargeDetailLines = [
+              {
+                label: "BAF",
+                value: formatCurrency(
+                  cubicMeters * rateConfig.dimensions_baf_cubic_meter_rate
+                ),
+                info: `Bunker Adjustment Factor, ${formatCurrency(
+                  rateConfig.dimensions_baf_cubic_meter_rate
+                )} per cubic meter.`,
+              },
+              {
+                label: "SRC",
+                value: formatCurrency(
+                  cubicMeters * rateConfig.dimensions_src_cubic_meter_rate
+                ),
+                info: `Security Related Charges, ${formatCurrency(
+                  rateConfig.dimensions_src_cubic_meter_rate
+                )} per cubic meter.`,
+              },
+              {
+                label: "THC/Wheeled",
+                value: formatCurrency(rateConfig.dimensions_thc_fee),
+                info: "Terminal Handling Charge for wheeled units.",
+              },
+              {
+                label: "FedEx",
+                value: formatCurrency(rateConfig.dimensions_fedex_fee),
+                info: "Document courier fee per unit.",
+              },
+            ];
+          } else {
+            const routeRate = rateConfig[selectedRateTier || "sedan"];
+            oceanDetailLines = [
+              {
+                label: "Base",
+                value: formatCurrency(routeRate.base),
+                info: "Base ocean freight for this route.",
+              },
+              {
+                label: "BAF",
+                value: formatCurrency(routeRate.baf),
+                info: "Bunker Adjustment Factor.",
+              },
+              {
+                label: "LSF",
+                value: formatCurrency(routeRate.lsf),
+                info: "Low Sulfur Fuel surcharge.",
+              },
+            ];
+            surchargeDetailLines = [
+              {
+                label: "None",
+                value: formatCurrency(0),
+                info: "No surcharges apply to this rate tier.",
+              },
+            ];
+          }
+        } else if (isMachineryCategory(selectedCategory)) {
+          pricingResult = calculateMachineryPricing(rateConfig);
+          const cubicMeters = Number(cubicFeetOutputValue.textContent) || 0;
+          oceanDetailLines = [
+            {
+              label: "Cubic meters",
+              value: `${cubicMeters.toFixed(3)} m³`,
+              info: "Volume calculated from length x width x height.",
+            },
+            {
+              label: "Ocean Freight",
+              value: formatCurrency(
+                cubicMeters * rateConfig.dimensions_base_cubic_meter_rate
+              ),
+              info: `${formatCurrency(
+                rateConfig.dimensions_base_cubic_meter_rate
+              )} per cubic meter.`,
+            },
+          ];
+          surchargeDetailLines = [
+            {
+              label: "BAF",
+              value: formatCurrency(
+                cubicMeters * rateConfig.dimensions_baf_cubic_meter_rate
+              ),
+              info: `Bunker Adjustment Factor, ${formatCurrency(
+                rateConfig.dimensions_baf_cubic_meter_rate
+              )} per cubic meter.`,
+            },
+            {
+              label: "SRC",
+              value: formatCurrency(
+                cubicMeters * rateConfig.dimensions_src_cubic_meter_rate
+              ),
+              info: `Security Related Charges, ${formatCurrency(
+                rateConfig.dimensions_src_cubic_meter_rate
+              )} per cubic meter.`,
+            },
+            {
+              label: "THC/Wheeled",
+              value: formatCurrency(rateConfig.dimensions_thc_fee),
+              info: "Terminal Handling Charge for wheeled units.",
+            },
+            {
+              label: "FedEx",
+              value: formatCurrency(rateConfig.dimensions_fedex_fee),
+              info: "Document courier fee per unit.",
+            },
+          ];
+        } else if (isVehicleCategory(selectedCategory)) {
+          pricingResult = calculateVehiclePricing(rateConfig);
+          const routeRate = rateConfig[selectedRateTier || "sedan"];
+          oceanDetailLines = [
+            {
+              label: "Base",
+              value: formatCurrency(routeRate.base),
+              info: "Base ocean freight for this route.",
+            },
+            {
+              label: "BAF",
+              value: formatCurrency(routeRate.baf),
+              info: "Bunker Adjustment Factor.",
+            },
+            {
+              label: "LSF",
+              value: formatCurrency(routeRate.lsf),
+              info: "Low Sulfur Fuel surcharge.",
+            },
+          ];
+          surchargeDetailLines = [
+            {
+              label: "None",
+              value: formatCurrency(0),
+              info: "No surcharges apply to this rate tier.",
+            },
+          ];
+        }
+
+        if (!pricingResult) {
+          return;
+        }
+
+        const declaredValue = parseWholeNumberFromInput(declaredValueInput.value);
+        const insuranceAmount = declaredValue * 0.02;
+        const totalAmount =
+          pricingResult.oceanFreight + pricingResult.surcharges + insuranceAmount;
+
+        updateSummary({
+          oceanFreight: pricingResult.oceanFreight,
+          surcharges: pricingResult.surcharges,
+          insurance: insuranceAmount,
+          total: totalAmount,
+        });
+
+        logPricingDebug("Quote output", {
+          oceanFreight: pricingResult.oceanFreight,
+          surcharges: pricingResult.surcharges,
+          insurance: insuranceAmount,
+          total: totalAmount,
+          rateTier: pricingResult.rateTier,
+        });
+
+        const renderLineItems = (lineItems) =>
+          lineItems
+            .map(
+              (lineItem) => `
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span>${lineItem.label}</span>
+                  <span class="relative group inline-flex items-center">
+                    <iconify-icon
+                      icon="lucide:info"
+                      class="text-slate-400 text-sm"
+                    ></iconify-icon>
+                    <span class="absolute left-1/2 top-full z-10 hidden w-56 -translate-x-1/2 mt-2 rounded-lg bg-slate-800 px-3 py-2 text-[11px] text-white shadow-lg group-hover:block">
+                      ${lineItem.info}
+                    </span>
+                  </span>
+                </div>
+                <span class="font-semibold text-slate-600">${lineItem.value}</span>
+              </div>
+            `
+            )
+            .join("");
+
+        oceanDetailsLines.innerHTML = renderLineItems(oceanDetailLines);
+        surchargeDetailsLines.innerHTML = renderLineItems(surchargeDetailLines);
+
+        updateDetailRoute();
+        detailCategory.textContent = `Category: ${
+          categoryDisplayNames[selectedCategory] || "-"
+        }`;
+        detailRate.textContent = `Rate Tier: ${
+          pricingResult.rateTier.toUpperCase()
+        }`;
+      }
+
+      calculateButton.addEventListener("click", calculateQuote);
+
+      oceanDetailsToggle.addEventListener("click", () =>
+        toggleDetailsSection(oceanDetailsSection, oceanDetailsIcon)
+      );
+      surchargeDetailsToggle.addEventListener("click", () =>
+        toggleDetailsSection(surchargeDetailsSection, surchargeDetailsIcon)
+      );
+
+      originSelect.addEventListener("change", () => {
+        updateStepAccess();
+        updateDetailRoute();
+        recalculateQuoteForRouteChange();
+        updateStep3Access();
+      });
+      destinationSelect.addEventListener("change", () => {
+        updateStepAccess();
+        updateDetailRoute();
+        if (decodedVehicleData) {
+          applyVinLogic(decodedVehicleData);
+        }
+        recalculateQuoteForRouteChange();
+        updateStep3Access();
+      });
+
+      destinationCountrySelect.addEventListener("change", () => {
+        populateDestinationPorts();
+        updateStepAccess();
+        updateDetailRoute();
+        if (decodedVehicleData) {
+          applyVinLogic(decodedVehicleData);
+        }
+        recalculateQuoteForRouteChange();
+        updateStep3Access();
+      });
+
+      destinationCountrySelect.addEventListener("input", () => {
+        populateDestinationPorts();
+        updateStepAccess();
+        updateDetailRoute();
+        if (decodedVehicleData) {
+          applyVinLogic(decodedVehicleData);
+        }
+        recalculateQuoteForRouteChange();
+        updateStep3Access();
+      });
+    </script>
+  </body>
+</html>
