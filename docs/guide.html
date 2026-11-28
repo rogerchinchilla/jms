@@ -1,0 +1,1518 @@
+<title>JMS Calculator Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bilingual reference document; sticky language bar on top, sticky table of contents beside the text on desktop, single column on phones. JMS brand colors (navy + orange). */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --fg: #1b2433;
+  --muted: #5b6678;
+  --line: #e1e5ec;
+  --navy: #1e3a5f;
+  --accent: #d24d17;
+  --accent-soft: #fff1ea;
+  --ok: #1d7a4f;
+  --ok-soft: #e7f5ee;
+  --warn: #8a5200;
+  --warn-soft: #fdf3e1;
+  --bad: #b42335;
+  --bad-soft: #fcebee;
+  --code-bg: #eef1f6;
+  --bar-bg: #1e3a5f;
+  --bar-fg: #ffffff;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1520; --surface: #161e2c; --fg: #e4e9f1; --muted: #9aa6b8; --line: #2a3546;
+    --navy: #9cc0ec; --accent: #ff8a5c; --accent-soft: #3a2218;
+    --ok: #6fd3a0; --ok-soft: #14301f; --warn: #f2c15e; --warn-soft: #33270f;
+    --bad: #ff8d9b; --bad-soft: #3a1820; --code-bg: #1f2938; --bar-bg: #0b1a2e; --bar-fg: #e4e9f1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1520; --surface: #161e2c; --fg: #e4e9f1; --muted: #9aa6b8; --line: #2a3546;
+  --navy: #9cc0ec; --accent: #ff8a5c; --accent-soft: #3a2218;
+  --ok: #6fd3a0; --ok-soft: #14301f; --warn: #f2c15e; --warn-soft: #33270f;
+  --bad: #ff8d9b; --bad-soft: #3a1820; --code-bg: #1f2938; --bar-bg: #0b1a2e; --bar-fg: #e4e9f1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar-bg); }
+
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--bar-bg); color: var(--bar-fg); }
+.topbar-inner { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.brand span { opacity: .7; font-weight: 600; }
+.lang-toggle { display: inline-flex; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang-toggle button { font: 600 13px var(--body); color: var(--bar-fg); background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.lang-toggle button[aria-pressed="true"] { background: #ff6b35; color: #ffffff; }
+.lang-toggle button:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
+
+.langs { position: relative; }
+.lang-block.is-off { position: absolute; inset: 0 0 auto 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 80px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.toc { position: static !important; } }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); align-self: start; font-size: 14px; }
+nav.toc p { font-family: var(--display); font-weight: 700; color: var(--navy); margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+nav.toc ol { margin: 0; padding-left: 22px; display: grid; gap: 5px; color: var(--muted); }
+nav.toc a { color: var(--fg); text-decoration: none; }
+nav.toc a .h-en { display: block; font-size: 12px; color: var(--muted); }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+main { min-width: 0; }
+header.doc { border-bottom: 2px solid var(--navy); padding-bottom: 24px; margin-bottom: 28px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 6px; }
+h1, h2, h3, h4 { font-family: var(--display); color: var(--navy); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 12px; font-weight: 800; }
+h2 { font-size: 26px; margin: 56px 0 12px; padding-top: 8px; font-weight: 700; scroll-margin-top: 80px; }
+h2 .h-en { display: block; font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+h3 { font-size: 19px; margin: 32px 0 8px; font-weight: 600; }
+h4 { font-size: 16px; margin: 22px 0 6px; font-weight: 600; }
+section { scroll-margin-top: 80px; }
+p, li { max-width: 74ch; }
+.lead { font-size: 18px; color: var(--muted); margin: 0; }
+.meta { font-size: 13px; color: var(--muted); margin-top: 14px; }
+code, .mono { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.ui { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.ui::before { content: "‹"; color: var(--muted); font-weight: 400; margin-right: 1px; }
+.ui::after { content: "›"; color: var(--muted); font-weight: 400; margin-left: 1px; }
+.msg { font-style: italic; }
+.tr { color: var(--muted); font-size: .94em; }
+pre.code { font-family: var(--mono); font-size: 13px; background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.55; }
+.tbl { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-weight: 600; color: var(--navy); font-size: 13px; background: var(--code-bg); }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 700; color: var(--navy); }
+.callout { border-left: 4px solid var(--navy); background: var(--surface); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+.callout.bad { border-color: var(--bad); background: var(--bad-soft); }
+.callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+.callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+.callout p, .callout ul { margin: 6px 0; }
+.callout strong.t { display: block; font-family: var(--display); color: var(--fg); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.high { background: var(--bad-soft); color: var(--bad); }
+.pill.med { background: var(--warn-soft); color: var(--warn); }
+.pill.low { background: var(--ok-soft); color: var(--ok); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.step b { font-family: var(--display); color: var(--accent); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.step h4 { margin: 4px 0 6px; }
+.step p { margin: 0; font-size: 14.5px; color: var(--muted); }
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+ul.check { list-style: none; padding-left: 0; }
+ul.check li { padding-left: 28px; position: relative; margin: 6px 0; }
+ul.check li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 13px; height: 13px; border: 2px solid var(--accent); border-radius: 3px; }
+.gloss-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.gloss-tools input { font: 15px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; width: min(100%, 360px); }
+.gloss-tools input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gloss-count { font-size: 13px; color: var(--muted); }
+.gloss td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.gloss td:nth-child(2) { white-space: nowrap; color: var(--muted); }
+.gloss tr.grp td { background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; white-space: normal; }
+@media (max-width: 640px) { .gloss td:first-child, .gloss td:nth-child(2) { white-space: normal; } }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">JMS Express <span>· Calculator Guide / Guía de la Calculadora</span></div>
+    <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" id="btn-es" data-lang="es" aria-pressed="true">Español</button>
+    </div>
+  </div>
+</div>
+
+<div class="langs">
+
+<!-- ===================================================================== -->
+<!-- ESPAÑOL                                                               -->
+<!-- ===================================================================== -->
+<div class="lang-block" id="block-es" lang="es">
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <p>Contenido</p>
+  <ol>
+    <li><a href="#es-summary">Resumen<span class="h-en">Summary</span></a></li>
+    <li><a href="#es-flow">Cómo funciona<span class="h-en">How It Works</span></a></li>
+    <li><a href="#es-validation">Validación existente<span class="h-en">Existing Validation</span></a></li>
+    <li><a href="#es-pricing">Lógica de precios<span class="h-en">Pricing Logic</span></a></li>
+    <li><a href="#es-vin">Decodificador VIN<span class="h-en">VIN Lookup (NHTSA vPIC)</span></a></li>
+    <li><a href="#es-gaps">Brechas y errores<span class="h-en">Gaps and Bugs</span></a></li>
+    <li><a href="#es-improvements">Mejoras recomendadas<span class="h-en">Recommended Improvements</span></a></li>
+    <li><a href="#es-filemaker">Contratos en FileMaker Pro<span class="h-en">Service Contracts in FileMaker Pro</span></a></li>
+    <li><a href="#es-confirm">Pendiente de confirmar<span class="h-en">Items to Confirm</span></a></li>
+    <li><a href="#es-glossary">Glosario<span class="h-en">Glossary</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="doc">
+  <p class="eyebrow">JMS Express · Documentación técnica</p>
+  <h1>Guía de la Calculadora de Exportación JMS</h1>
+  <p class="lead">Cómo funciona la calculadora hoy, qué valida antes de cotizar, cómo calcula cada precio, el papel del decodificador VIN de NHTSA, qué conviene mejorar y cómo diseñar la tabla de contratos de servicio en FileMaker Pro.</p>
+  <p class="meta">Basado en la revisión del código de <code>index.html</code> y <code>jms-data.js</code> · 28 de noviembre de 2026</p>
+</header>
+
+<div class="callout">
+  <strong class="t">Cómo leer esta guía</strong>
+  <p>La calculadora está en inglés. Cada vez que esta guía menciona algo que el usuario ve en pantalla, aparece con su nombre exacto en inglés y la traducción entre paréntesis, por ejemplo <span class="ui">Origin Port</span> <span class="tr">(Puerto de origen)</span>. Los mensajes de la pantalla aparecen en cursiva y los nombres de campos y código en <code>este formato</code>. Los nombres de campos de FileMaker se dejan en inglés para que coincidan con la base de datos. Con el botón <b>English / Español</b> de arriba se cambia de idioma sin perder la sección.</p>
+</div>
+
+<!-- 1 -->
+<section id="es-summary" data-key="summary">
+<h2>1. Resumen<span class="h-en">Summary</span></h2>
+<p>La calculadora es una sola página web (<code>index.html</code>) que corre completamente en el navegador. No tiene servidor ni base de datos. Todas las tarifas, puertos y reglas por país están escritas a mano en el archivo <code>jms-data.js</code>. La única conexión externa es la consulta del VIN a la API pública de NHTSA (vPIC).</p>
+<p>Los datos actuales cubren 4 puertos de origen en EE. UU. (Newark, Providence, Baltimore y Miami), 6 países de destino (República Dominicana, Costa Rica, Honduras, El Salvador, Guatemala y Panamá) y 23 puertos de destino. Las 92 combinaciones origen-puerto tienen una tarifa asignada, a partir de 38 bloques de tarifas.</p>
+<div class="tbl"><table>
+<thead><tr><th>Archivo</th><th>Qué es</th><th>¿Se usa?</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>La calculadora en funcionamiento (interfaz y toda la lógica).</td><td>Sí</td></tr>
+<tr><td><code>JMS Express - Single Page Calculator.html</code></td><td>Copia idéntica de <code>index.html</code>, byte por byte.</td><td>Duplicado</td></tr>
+<tr><td><code>jms-data.js</code></td><td>Datos: <code>originPorts</code>, <code>destinationPorts</code>, <code>countries</code>, <code>complianceTable</code> (edad máxima), <code>shippingRates</code> (tarifas), <code>routeLookupByOriginPort</code> (rutas), <code>portRateAdjustments</code> y <code>portRateOverrides</code>.</td><td>Sí</td></tr>
+<tr><td><code>JMS Express - Step 1…4 …html</code></td><td>Maquetas de diseño del encabezado. No tienen código.</td><td>No</td></tr>
+<tr><td><code>jms-rates.xlsx</code></td><td>Hoja de tarifas. Ningún archivo la lee.</td><td>No</td></tr>
+</tbody></table></div>
+<div class="callout bad">
+  <strong class="t">El hallazgo más importante</strong>
+  <p>La calculadora acepta como válido cualquier VIN de 17 caracteres, aunque NHTSA indique que es inválido. Probamos el VIN falso <code>ABCDEFGHIJKLMNOPQ</code>: NHTSA devuelve tres errores (dígito verificador incorrecto, fabricante no registrado, caracteres inválidos) y ningún año modelo. Aun así la calculadora muestra <span class="msg">"VIN decoded successfully."</span> <span class="tr">(VIN decodificado con éxito)</span>, salta la revisión de edad y genera una cotización. La sección <a href="#es-vin">5</a> explica el porqué y la corrección.</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="es-flow" data-key="flow">
+<h2>2. Cómo funciona, paso a paso<span class="h-en">How It Works</span></h2>
+<p>El usuario avanza por cuatro pasos. Cada paso queda gris y bloqueado hasta que el anterior está completo. El precio se recalcula solo cada vez que cambia un dato; el botón <span class="ui">Calculate Quote</span> <span class="tr">(Calcular cotización)</span> solo repite el cálculo.</p>
+<div class="steps">
+  <div class="step"><b>Step 1 · Paso 1</b><h4>Quick Start <span class="tr">(Inicio rápido)</span></h4><p><span class="ui">Category</span> (Categoría), <span class="ui">Origin Port</span> (Puerto de origen), <span class="ui">Destination Country</span> (País de destino) y <span class="ui">Destination Port</span> (Puerto de destino).</p></div>
+  <div class="step"><b>Step 2 · Paso 2</b><h4>Cargo Details <span class="tr">(Detalles de la carga)</span></h4><p>Vehículos: <span class="ui">Vehicle VIN</span> y, si es camión, dimensiones. Maquinaria: <span class="ui">Cargo Type</span> (Tipo de carga) y medidas.</p></div>
+  <div class="step"><b>Step 3 · Paso 3</b><h4>Service Options <span class="tr">(Opciones de servicio)</span></h4><p><span class="ui">Is it Running?</span> (¿Funciona?) y <span class="ui">Declared Value</span> (Valor declarado), que define el seguro.</p></div>
+  <div class="step"><b>Step 4 · Paso 4</b><h4>Your Quote <span class="tr">(Su cotización)</span></h4><p><span class="ui">Ocean Freight</span>, <span class="ui">Surcharges</span>, <span class="ui">Insurance</span> y <span class="ui">Total All-In</span>, más el panel <span class="ui">Details</span>.</p></div>
+</div>
+
+<h3>Categorías disponibles</h3>
+<div class="tbl"><table>
+<thead><tr><th>En pantalla</th><th>Traducción</th><th>Valor interno</th><th>Qué pide en el Step 2</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Passenger Car</span></td><td>Auto de pasajeros</td><td><code>passenger_car</code></td><td>VIN</td></tr>
+<tr><td><span class="ui">Truck / Van</span></td><td>Camión / Furgoneta</td><td><code>truck_van</code></td><td>VIN (y dimensiones si NHTSA dice camión)</td></tr>
+<tr><td><span class="ui">Bus / Coach</span></td><td>Autobús / Autocar</td><td><code>bus_coach</code></td><td>VIN (y dimensiones si NHTSA dice camión)</td></tr>
+<tr><td><span class="ui">High and Heavy</span></td><td>Maquinaria pesada y de gran tamaño</td><td><code>high_heavy</code></td><td><span class="ui">Cargo Type</span> y dimensiones</td></tr>
+</tbody></table></div>
+
+<pre class="mermaid">
+flowchart TD
+  A["Step 1: Category + Origin Port + Destination Country + Destination Port"] -->|todo elegido| B{"¿Category?"}
+  B -->|"Passenger Car / Truck-Van / Bus-Coach"| C["Vehicle VIN: 17 caracteres"]
+  C --> D["Consulta a NHTSA vPIC"]
+  D --> E{"¿Edad dentro del límite del país?"}
+  E -->|No| X["Bloqueado: 'prohibits vehicles older than N years'"]
+  E -->|Sí| F{"¿NHTSA dice truck, pickup o incomplete?"}
+  F -->|Sí| G["Pedir Length, Width, Height"]
+  F -->|No| H["Listo para cotizar"]
+  G -->|las tres mayores a 0| H
+  B -->|High and Heavy| I["Elegir Cargo Type"]
+  I --> J{"¿Special Equipment?"}
+  J -->|Sí| Y["'Contact for quote': total $0"]
+  J -->|No| K["Length, Width, Height mayores a 0"]
+  K --> H
+  H --> L["Buscar tarifa de la ruta + ajuste por puerto"]
+  L --> M["Ocean Freight + Surcharges + Insurance 2% = Total All-In"]
+</pre>
+</section>
+
+<!-- 3 -->
+<section id="es-validation" data-key="validation">
+<h2>3. Validación previa que ya existe<span class="h-en">Existing Validation</span></h2>
+<p>"Validación previa" son los controles que la página hace antes de mostrar un precio. Hay tres tipos: bloqueo por pasos, controles por campo y reglas de negocio.</p>
+
+<h3>3.1 Bloqueo por pasos <span class="tr">(Step Gating)</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>Se desbloquea</th><th>Condición exacta en el código</th></tr></thead>
+<tbody>
+<tr><td>Step 2 · Cargo Details</td><td>Hay <span class="ui">Origin Port</span>, <span class="ui">Destination Country</span>, <span class="ui">Destination Port</span> y <span class="ui">Category</span> seleccionados (función <code>updateStepAccess</code>).</td></tr>
+<tr><td>Step 3 y la cotización, vehículos</td><td>El VIN tiene exactamente 17 caracteres, NHTSA respondió, el vehículo no supera la edad máxima y, si se pidieron dimensiones, las tres son mayores a 0 (función <code>isQuoteReady</code>).</td></tr>
+<tr><td>Step 3 y la cotización, maquinaria</td><td>Hay <span class="ui">Cargo Type</span> elegido y <span class="ui">Length</span>, <span class="ui">Width</span> y <span class="ui">Height</span> mayores a 0.</td></tr>
+<tr><td>Si se borra algo del Step 1</td><td>El Step 2 se bloquea y la cotización vuelve a $0 porque ya no hay ruta. El Step 3 puede quedar abierto, porque su revisión no mira el Step 1 (ver <a href="#es-gaps">sección 6</a>).</td></tr>
+</tbody></table></div>
+<p>La cotización aparece en cuanto el Step 2 está completo. Los datos del Step 3 son opcionales: si no se llenan, el seguro queda en $0.</p>
+
+<h3>3.2 Controles por campo</h3>
+<div class="tbl"><table>
+<thead><tr><th>Campo en pantalla</th><th>Qué se controla</th><th>Qué NO se controla</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Vehicle VIN</span></td><td>Máximo 17 caracteres; se pasa a mayúsculas y se quitan espacios. Solo se consulta a NHTSA al llegar a 17. Mensajes: <span class="msg">"Enter a full VIN to auto-fill details."</span> (Ingrese el VIN completo para llenar los datos), <span class="msg">"Looking up VIN details..."</span> (Buscando datos del VIN), <span class="msg">"Could not decode VIN. Check and try again."</span> (No se pudo decodificar; revise e intente de nuevo).</td><td>Letras prohibidas (I, O, Q), dígito verificador, código de error de NHTSA.</td></tr>
+<tr><td><span class="ui">Length</span> / <span class="ui">Width</span> / <span class="ui">Height</span> <span class="tr">(Largo / Ancho / Alto)</span></td><td>Campo numérico con mínimo 0; cada medida debe ser mayor a 0. Unidad elegida en <span class="ui">Dimensions Unit</span> (Unidad de medida): <span class="ui">Inches</span> (pulgadas) o <span class="ui">Feet</span> (pies). Resultado en <span class="ui">Estimated Cubic Meters</span> (Metros cúbicos estimados).</td><td>Máximos razonables: un largo de 99,999 pulgadas se acepta.</td></tr>
+<tr><td><span class="ui">Weight (lbs)</span> <span class="tr">(Peso en libras)</span></td><td>Solo dígitos; se formatea con comas.</td><td>No es obligatorio y no se usa en el precio.</td></tr>
+<tr><td><span class="ui">Declared Value</span> <span class="tr">(Valor declarado)</span></td><td>Solo dígitos enteros; se formatea con comas. Texto de ayuda: <span class="msg">"Insurance billed at 2% of declared value."</span> (Seguro cobrado al 2 % del valor declarado).</td><td>No es obligatorio; $0 se acepta.</td></tr>
+<tr><td><span class="ui">Destination Port</span></td><td>Solo muestra puertos del país elegido. Guatemala y Panamá se agrupan en <span class="ui">Pacific Side</span> (Costa Pacífica) y <span class="ui">Atlantic Side</span> (Costa Atlántica).</td><td>—</td></tr>
+<tr><td>Código Schedule K del puerto</td><td>Se limpia y solo se acepta si tiene 5 dígitos.</td><td>—</td></tr>
+<tr><td><span class="ui">Is it Running?</span> <span class="tr">(¿Funciona?)</span></td><td>Se guarda <span class="ui">Yes</span> / <span class="ui">No</span>.</td><td>No es obligatorio y no cambia el precio.</td></tr>
+<tr><td><span class="ui">Cargo Description</span> <span class="tr">(Descripción de la carga)</span></td><td>Aparece al elegir <span class="ui">Other (Describe)</span> (Otro).</td><td>No es obligatoria, aunque el panel diga <span class="msg">"Description required"</span>.</td></tr>
+<tr><td>Title Number / Title State <span class="tr">(Número y estado del título)</span></td><td>Los campos existen en el código.</td><td>Siempre están ocultos y vacíos; la función que los mostraría está incompleta.</td></tr>
+</tbody></table></div>
+
+<h3>3.3 Reglas de negocio</h3>
+<h4>Edad máxima del vehículo por país <span class="tr">(<code>complianceTable</code>)</span></h4>
+<p>Edad = año actual − <span class="ui">Model Year</span> que devuelve NHTSA. Si la edad supera el límite aparece el mensaje <span class="msg">"[Country] prohibits vehicles older than N years."</span> <span class="tr">([País] prohíbe vehículos de más de N años)</span> y no se cotiza.</p>
+<div class="tbl"><table>
+<thead><tr><th>País</th><th class="num">Passenger <span class="tr">(auto)</span></th><th class="num">Bus <span class="tr">(autobús)</span></th><th class="num">Truck / Heavy <span class="tr">(camión / pesado)</span></th></tr></thead>
+<tbody>
+<tr><td>República Dominicana (DR)</td><td class="num">5</td><td class="num">5</td><td class="num">15</td></tr>
+<tr><td>Honduras (HN)</td><td class="num">10</td><td class="num">13</td><td class="num">10</td></tr>
+<tr><td>El Salvador (SV)</td><td class="num">8</td><td class="num">10</td><td class="num">15</td></tr>
+<tr><td>Guatemala (GT)</td><td class="num">8</td><td class="num">sin límite</td><td class="num">10</td></tr>
+<tr><td>Panamá (PA)</td><td class="num">10</td><td class="num">10</td><td class="num">sin límite</td></tr>
+<tr><td>Costa Rica (CR)</td><td class="num" colspan="3">No está en la tabla: no se aplica ningún límite</td></tr>
+</tbody></table></div>
+<p>Cómo se asigna la columna: <span class="ui">Passenger Car</span> → Passenger; <span class="ui">Bus / Coach</span> → Bus; <span class="ui">High and Heavy</span> → Truck / Heavy; <span class="ui">Truck / Van</span> → <strong>Passenger</strong> (es un error, ver <a href="#es-gaps">sección 6</a>). En la práctica, la regla solo actúa sobre vehículos con VIN; la maquinaria no tiene año que revisar.</p>
+<div class="callout warn"><p>Estos límites están escritos a mano en el código y no indican su fuente legal ni la fecha en que se verificaron. Deben confirmarse con un agente aduanal de cada país antes de usarse como regla oficial.</p></div>
+
+<h4>Camiones requieren dimensiones</h4>
+<p>Si NHTSA indica en <code>VehicleType</code> o <code>BodyClass</code> las palabras "truck", "pickup" o "incomplete", la página muestra <span class="msg">"This is not a passenger vehicle. Please enter dimensions to continue."</span> <span class="tr">(Este no es un vehículo de pasajeros; ingrese las dimensiones para continuar)</span> y exige largo, ancho y alto. El precio pasa a calcularse por metro cúbico, salvo en <span class="ui">Passenger Car</span> (ver sección 6).</p>
+
+<h4>Equipo que requiere revisión manual</h4>
+<p>El menú <span class="ui">Cargo Type</span> tiene tres grupos: <span class="ui">Commercial &amp; Transport (Hybrid Logic)</span> (Comercial y transporte), <span class="ui">Construction Machinery (CBM Logic)</span> (Maquinaria de construcción, por metro cúbico) y <span class="ui">Special Equipment (Manual Review)</span> (Equipo especial, revisión manual). Los cuatro del último grupo, <span class="ui">Crane (Mobile/All-Terrain)</span> (grúa), <span class="ui">Drilling Rig</span> (equipo de perforación), <span class="ui">Concrete Pump Truck</span> (camión bomba de concreto) y <span class="ui">Agriculture Tractor (With Attachments)</span> (tractor con implementos), muestran <span class="msg">"Contact for quote. This equipment requires flat rack or breakbulk handling."</span> <span class="tr">(Contáctenos para cotizar; requiere flat rack o carga suelta)</span>, desactivan el botón y dejan el total en $0.</p>
+<p>Nota: los nombres "Hybrid Logic" y "CBM Logic" son solo etiquetas del menú. Hoy los dos grupos se cotizan con la misma fórmula por metro cúbico.</p>
+
+<h4>Ruta sin tarifa</h4>
+<p>Si la combinación origen + puerto no existe en <code>routeLookupByOriginPort</code>, la cotización queda en $0 sin ningún mensaje. Hoy no ocurre porque las 92 combinaciones tienen tarifa, pero ocurrirá en cuanto se agregue un puerto sin su tarifa.</p>
+</section>
+
+<!-- 4 -->
+<section id="es-pricing" data-key="pricing">
+<h2>4. Lógica de precios<span class="h-en">Pricing Logic</span></h2>
+
+<h3>4.1 Cómo se elige la tarifa</h3>
+<ol>
+  <li><strong>Ruta:</strong> con el origen y el puerto de destino se busca una clave de ruta (<em>route key</em>) en <code>routeLookupByOriginPort</code>. Ejemplo: Newark + Río Haina → <code>NJ_TO_DR</code>.</li>
+  <li><strong>Tarifa base:</strong> con esa clave se toma el bloque de <code>shippingRates</code>. Casi todos los puertos de un país comparten la misma clave.</li>
+  <li><strong>Factor de ajuste</strong> <span class="tr">(Adjustment Factor)</span>: se calcula un número entre 0.1 y 0.9 sumando los códigos de las letras de los identificadores del origen y del puerto. Ese factor se suma a cada tarifa para que cada puerto tenga un precio ligeramente distinto. <strong>No es una tarifa real de la naviera</strong>; es un ajuste artificial (función <code>getAdjustmentFactor</code>).</li>
+  <li><strong>Excepciones</strong> <span class="tr">(Rate Overrides)</span>: <code>portRateOverrides</code> reemplaza valores exactos. Hoy solo hay dos: Newark → Puerto Limón ($53/m³) y Newark → Puerto Caldera ($54/m³).</li>
+</ol>
+
+<h3>4.2 Fórmulas por categoría</h3>
+<div class="tbl"><table>
+<thead><tr><th>Caso</th><th><span class="ui">Ocean Freight</span> <span class="tr">(Flete marítimo)</span></th><th><span class="ui">Surcharges</span> <span class="tr">(Recargos)</span></th><th><span class="ui">Rate Tier</span></th></tr></thead>
+<tbody>
+<tr><td>Passenger Car</td><td>Tarifa plana <code>passenger_car_flat</code></td><td>$0</td><td>FLAT</td></tr>
+<tr><td>Truck / Van o Bus / Coach sin dimensiones</td><td><code>base + baf + lsf</code> de la tarifa <code>suv</code> o <code>sedan</code></td><td>$0</td><td>SEDAN o SUV</td></tr>
+<tr><td>Truck / Van o Bus / Coach con dimensiones</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>m³ × BAF por m³ + m³ × SRC por m³ + THC fijo + FedEx fijo</td><td>CBM</td></tr>
+<tr><td>High and Heavy</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>Igual que la fila anterior</td><td>W/M</td></tr>
+</tbody></table></div>
+<p><strong>SUV o sedán:</strong> se usa la tarifa SUV si <code>BodyClass</code> contiene "sport utility" o "SUV", o si <code>VehicleType</code> contiene "multipurpose passenger vehicle" o "MPV". En cualquier otro caso, sedán.</p>
+<p><strong>Metros cúbicos:</strong> largo × ancho × alto, convertidos a metros (pulgadas × 0.0254, pies × 0.3048) y redondeados a 3 decimales.</p>
+<p><strong><span class="ui">Insurance</span> (Seguro):</strong> 2 % del valor declarado. <strong><span class="ui">Total All-In</span> (Total con todo incluido):</strong> flete + recargos + seguro.</p>
+
+<h3>4.3 Desglose en pantalla</h3>
+<p>Al tocar <span class="ui">Ocean Freight</span> o <span class="ui">Surcharges</span> se abre el detalle. Las líneas posibles son:</p>
+<div class="tbl"><table>
+<thead><tr><th>Línea</th><th>Traducción</th><th>Origen del valor</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Flat rate</span></td><td>Tarifa plana</td><td><code>passenger_car_flat</code></td></tr>
+<tr><td><span class="ui">Base</span> · <span class="ui">BAF</span> · <span class="ui">LSF</span></td><td>Flete base · recargo por combustible · recargo por combustible bajo en azufre</td><td><code>sedan</code> o <code>suv</code>: <code>base</code>, <code>baf</code>, <code>lsf</code></td></tr>
+<tr><td><span class="ui">Cubic meters</span></td><td>Metros cúbicos</td><td>Dimensiones ingresadas</td></tr>
+<tr><td><span class="ui">BAF</span> (por m³)</td><td>Recargo por combustible</td><td><code>dimensions_baf_cubic_meter_rate</code></td></tr>
+<tr><td><span class="ui">SRC</span></td><td>Cargos de seguridad</td><td><code>dimensions_src_cubic_meter_rate</code></td></tr>
+<tr><td><span class="ui">THC/Wheeled</span></td><td>Manejo en terminal para unidades rodantes</td><td><code>dimensions_thc_fee</code></td></tr>
+<tr><td><span class="ui">FedEx</span></td><td>Envío de documentos</td><td><code>dimensions_fedex_fee</code></td></tr>
+<tr><td><span class="ui">None</span></td><td>Ninguno</td><td>Cuando no hay recargos</td></tr>
+</tbody></table></div>
+
+<h3>4.4 Ejemplos calculados</h3>
+<p>Ruta Newark, NJ → Río Haina, RD. El factor de ajuste de este par es 0.2, así que la tarifa plana sube de $1,050 a $1,052, la tarifa por m³ de $45.00 a $45.20, el BAF por m³ de $10.50 a $10.54 y el THC de $320 a $322.</p>
+<h4>Passenger Car con Declared Value de $10,000</h4>
+<div class="tbl"><table><tbody>
+<tr><td><span class="ui">Ocean Freight</span>: <span class="ui">Flat rate</span> ajustada</td><td class="num">$1,052.00</td></tr>
+<tr><td><span class="ui">Surcharges</span></td><td class="num">$0.00</td></tr>
+<tr><td><span class="ui">Insurance</span>: 2 % de $10,000</td><td class="num">$200.00</td></tr>
+<tr class="total"><td><span class="ui">Total All-In</span></td><td class="num">$1,252.00</td></tr>
+</tbody></table></div>
+<h4>High and Heavy, <span class="ui">Excavator (Full Size/Standard)</span>, 240 × 96 × 120 in, Declared Value de $50,000</h4>
+<p>Volumen: 6.096 m × 2.438 m × 3.048 m = 45.307 m³.</p>
+<div class="tbl"><table><tbody>
+<tr><td><span class="ui">Ocean Freight</span>: 45.307 m³ × $45.20</td><td class="num">$2,047.88</td></tr>
+<tr><td><span class="ui">BAF</span>: 45.307 m³ × $10.54</td><td class="num">$477.54</td></tr>
+<tr><td><span class="ui">SRC</span>: 45.307 m³ × $0.41</td><td class="num">$18.58</td></tr>
+<tr><td><span class="ui">THC/Wheeled</span> (fijo)</td><td class="num">$322.00</td></tr>
+<tr><td><span class="ui">FedEx</span> (fijo)</td><td class="num">$35.00</td></tr>
+<tr><td><span class="ui">Insurance</span>: 2 % de $50,000</td><td class="num">$1,000.00</td></tr>
+<tr class="total"><td><span class="ui">Total All-In</span></td><td class="num">$3,900.99</td></tr>
+</tbody></table></div>
+<p class="tr">La suma de las líneas redondeadas da $3,901.00; la pantalla muestra $3,900.99 porque suma los valores sin redondear y redondea solo al final.</p>
+
+<h3>4.5 Otra lógica</h3>
+<ul>
+  <li><strong><span class="ui">Schedule B Code</span> (Código Schedule B):</strong> la página propone un código de exportación según combustible, carrocería, cilindrada y peso bruto (GVWR; menos de 11,023 lb se considera camión liviano). Ejemplos: eléctrico → <code>8703.80.0000</code>; pickup diésel → <code>8704.21.0100</code>; tracto camión → <code>8701.21.0080</code>. Es informativo y no cambia el precio. Si ninguna regla aplica muestra <span class="ui">Unknown</span> (Desconocido).</li>
+  <li><strong>Lectura del peso:</strong> extrae números del texto GVWR de NHTSA (por ejemplo "Class 2E: 6,001 - 7,000 lb (2,722 - 3,175 kg)") y convierte kg a lb.</li>
+  <li><strong>Panel <span class="ui">Details</span> (Detalles):</strong> muestra <span class="ui">Route</span> (Ruta, con código de puerto CBP y Schedule K), <span class="ui">Category</span>, <span class="ui">Cargo Type</span>, <span class="ui">Body Class</span> (Carrocería), <span class="ui">Rate Tier</span> (Nivel de tarifa), <span class="ui">Model Year</span> (Año modelo), <span class="ui">Make / Model</span> (Marca / Modelo), <span class="ui">Vehicle Type</span> (Tipo de vehículo), <span class="ui">Fuel Type</span> (Combustible), <span class="ui">Displacement</span> (Cilindrada), <span class="ui">GVWR</span>, <span class="ui">GVWR Class</span>, <span class="ui">Plant Country</span> (País de fabricación) y <span class="ui">Schedule B Code</span>.</li>
+  <li><strong>Registro de depuración:</strong> <code>DEBUG_PRICING = true</code> escribe cada cálculo en la consola del navegador.</li>
+  <li><strong>Datos sin usar:</strong> cada bloque de tarifa tiene <code>doc_fee</code> ($250), <code>broker_margin</code> ($300) y un <code>thc</code> dentro de <code>sedan</code> y <code>suv</code>, pero ninguno se suma. Además, 4 bloques (<code>NJ_TO_PA</code>, <code>PROVIDENCE_TO_PA</code>, <code>BALTIMORE_TO_PA</code>, <code>FL_TO_PA</code>) no están asignados a ningún puerto.</li>
+</ul>
+</section>
+
+<!-- 5 -->
+<section id="es-vin" data-key="vin">
+<h2>5. El decodificador VIN de NHTSA (vPIC)<span class="h-en">VIN Lookup Tool (NHTSA vPIC)</span></h2>
+
+<h3>5.1 Qué es</h3>
+<p>vPIC (<em>Product Information Catalog and Vehicle Listing</em>, Catálogo de información de productos) es el servicio oficial de la NHTSA, la agencia federal de seguridad vial de EE. UU. Es gratuito, público y no requiere clave. La calculadora llama a:</p>
+<pre class="code">https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{VIN}?format=json</pre>
+<p>Devuelve una sola fila (<code>Results[0]</code>) con más de 100 campos. La calculadora usa estos:</p>
+<div class="tbl"><table>
+<thead><tr><th>Campo de NHTSA</th><th>Traducción</th><th>Para qué lo usa la calculadora</th></tr></thead>
+<tbody>
+<tr><td><code>ModelYear</code></td><td>Año modelo</td><td>Calcular la edad y aplicar el límite del país.</td></tr>
+<tr><td><code>Make</code>, <code>Model</code></td><td>Marca, modelo</td><td>Mostrar marca y modelo.</td></tr>
+<tr><td><code>BodyClass</code></td><td>Tipo de carrocería</td><td>SUV o sedán, si requiere dimensiones y el Schedule B.</td></tr>
+<tr><td><code>VehicleType</code></td><td>Tipo de vehículo</td><td>Detectar camión, MPV o vehículo incompleto.</td></tr>
+<tr><td><code>FuelTypePrimary</code></td><td>Combustible principal</td><td>Eléctrico, híbrido, diésel o gasolina para el Schedule B.</td></tr>
+<tr><td><code>DisplacementCC</code>, <code>DisplacementL</code></td><td>Cilindrada en cc y en litros</td><td>Schedule B.</td></tr>
+<tr><td><code>GVWR</code>, <code>GVWRClass</code></td><td>Peso bruto vehicular y su clase</td><td>Distinguir camión liviano.</td></tr>
+<tr><td><code>PlantCountry</code></td><td>País de la planta</td><td>Mostrar dónde se fabricó.</td></tr>
+<tr><td><code>ErrorCode</code>, <code>ErrorText</code>, <code>SuggestedVIN</code></td><td>Código de error, texto del error, VIN sugerido</td><td><strong>No se usan hoy.</strong> Son los que indican si el VIN es válido.</td></tr>
+</tbody></table></div>
+
+<h3>5.2 Por qué es la autoridad</h3>
+<p>En EE. UU. la norma federal 49 CFR Parte 565 obliga a los fabricantes a asignar VIN con una estructura fija y a entregar a NHTSA cómo se decodifica cada posición. vPIC publica esa información. Por eso es la fuente oficial para responder <strong>qué vehículo es</strong>: año modelo, marca, modelo, carrocería, tipo, motor y combustible, según lo declaró el fabricante.</p>
+<p>Regla de trabajo: NHTSA manda sobre lo que diga el cliente. Si el cliente dice "es un sedán 2022" y NHTSA dice "pickup 2016", se cotiza como pickup 2016.</p>
+
+<h3>5.3 Lo que vPIC NO certifica</h3>
+<div class="tbl"><table>
+<thead><tr><th>Pregunta</th><th>¿vPIC la responde?</th><th>Dónde se verifica</th></tr></thead>
+<tbody>
+<tr><td>¿Qué vehículo es?</td><td>Sí</td><td>vPIC</td></tr>
+<tr><td>¿El VIN tiene la estructura correcta?</td><td>Sí, en <code>ErrorCode</code></td><td>vPIC (la calculadora hoy lo ignora)</td></tr>
+<tr><td>¿Quién es el dueño? ¿Tiene gravamen (lien)?</td><td>No</td><td>Título original; NMVTIS</td></tr>
+<tr><td>¿Es robado o pérdida total (salvage)?</td><td>No</td><td>NICB VINCheck, NMVTIS</td></tr>
+<tr><td>¿Puede salir de EE. UU.?</td><td>No</td><td>CBP (título y documentos presentados en el puerto antes de la salida) y registro EEI en AES</td></tr>
+<tr><td>¿El país de destino lo permite?</td><td>No</td><td>Normas de importación de cada país (tabla <code>COUNTRY_RULES</code>, sección 8)</td></tr>
+<tr><td>Vehículos anteriores a 1981 o de fabricantes no registrados en EE. UU.</td><td>Parcial o nada</td><td>Revisión manual</td></tr>
+</tbody></table></div>
+
+<h3>5.4 El problema actual: no se revisa <code>ErrorCode</code></h3>
+<p>vPIC <strong>siempre</strong> devuelve una fila, aunque el VIN sea inválido. El resultado real viene en <code>ErrorCode</code> (puede traer varios códigos separados por comas) y <code>ErrorText</code>. La calculadora solo revisa que exista una fila, así que todo VIN de 17 caracteres pasa. Resultados reales de prueba:</p>
+<div class="tbl"><table>
+<thead><tr><th>VIN probado</th><th><code>ErrorCode</code></th><th>Qué dice NHTSA</th><th>Qué hace la calculadora</th></tr></thead>
+<tbody>
+<tr><td><code>1HGCM82633A004352</code></td><td><code>0</code></td><td>Decodificado limpio; Honda Accord 2003</td><td>Correcto</td></tr>
+<tr><td><code>1HGCM82633A004353</code></td><td><code>1</code></td><td>El dígito verificador (posición 9) no cuadra: probable error de tipeo</td><td>Lo acepta como válido</td></tr>
+<tr><td><code>ABCDEFGHIJKLMNOPQ</code></td><td><code>1,7,400</code></td><td>Dígito verificador incorrecto; fabricante no registrado en EE. UU.; caracteres inválidos. Sin año ni marca</td><td>Muestra <span class="msg">"VIN decoded successfully."</span>; sin año no aplica límite de edad y cotiza</td></tr>
+</tbody></table></div>
+
+<h3>5.5 Cómo mejorar el uso del VIN</h3>
+<ol>
+  <li><strong>Validar antes de llamar:</strong> 17 caracteres, sin I, O ni Q, y calcular el dígito verificador (posición 9) en la página para avisar del error de tipeo al instante. El dígito verificador es obligatorio en vehículos fabricados para el mercado de EE. UU.; en VIN de otros mercados puede no cumplirse.</li>
+  <li><strong>Leer <code>ErrorCode</code>:</strong>
+    <ul>
+      <li><code>0</code> → aceptar.</li>
+      <li>Solo <code>1</code> (dígito verificador) → advertir "revise el VIN" y permitir continuar solo con confirmación o revisión interna.</li>
+      <li>Cualquier código que deje vacíos <code>ModelYear</code> o <code>Make</code> (como <code>400</code> o <code>7</code>) → bloquear y enviar a revisión manual.</li>
+      <li>Mostrar <code>SuggestedVIN</code> cuando venga.</li>
+    </ul>
+  </li>
+  <li><strong>Año modelo obligatorio:</strong> si <code>ModelYear</code> viene vacío, no cotizar automáticamente. Hoy un año vacío salta la regla de edad.</li>
+  <li><strong>Cruzar la categoría con NHTSA:</strong> si se eligió <span class="ui">Passenger Car</span> pero NHTSA dice pickup o autobús, corregir la categoría o pedir confirmación.</li>
+  <li><strong>Distinguir fallas de red:</strong> "NHTSA no respondió, intente de nuevo" no es lo mismo que "VIN inválido". Agregar tiempo de espera y un reintento.</li>
+  <li><strong>Guardar la respuesta:</strong> almacenar la respuesta completa de NHTSA con fecha y hora junto a la cotización (campo <code>NHTSAResponse</code> de la tabla <code>QUOTES</code>).</li>
+  <li><strong>Lotes:</strong> para varios vehículos vPIC ofrece <code>DecodeVINValuesBatch</code> (hasta 50 VIN por llamada). NHTSA limita el tráfico automatizado, así que conviene guardar en caché los VIN ya consultados.</li>
+  <li><strong>Agregar lo que vPIC no hace:</strong> historial de título y robo (NMVTIS por medio de un proveedor aprobado, o NICB VINCheck) y comparar el VIN del título con el decodificado.</li>
+</ol>
+</section>
+
+<!-- 6 -->
+<section id="es-gaps" data-key="gaps">
+<h2>6. Brechas y errores encontrados<span class="h-en">Gaps and Bugs</span></h2>
+<div class="tbl"><table>
+<thead><tr><th>Prioridad</th><th>Problema</th><th>Consecuencia</th></tr></thead>
+<tbody>
+<tr><td><span class="pill high">Alta</span></td><td>No se revisa <code>ErrorCode</code> de NHTSA.</td><td>VIN inválidos o mal escritos generan cotizaciones.</td></tr>
+<tr><td><span class="pill high">Alta</span></td><td><code>ModelYear</code> vacío salta la regla de edad.</td><td>Se puede cotizar un vehículo que el país prohíbe.</td></tr>
+<tr><td><span class="pill high">Alta</span></td><td>Un <span class="ui">Bus / Coach</span> se cotiza con tarifa SEDAN o SUV si NHTSA no dice "truck" (para un autobús NHTSA suele decir "BUS").</td><td>Un autobús se cobra como un auto: precio muy por debajo del real.</td></tr>
+<tr><td><span class="pill high">Alta</span></td><td><span class="ui">Passenger Car</span> siempre usa la tarifa plana, aunque NHTSA diga pickup y se pidan dimensiones.</td><td>Las dimensiones se piden pero no afectan el precio.</td></tr>
+<tr><td><span class="pill high">Alta</span></td><td>Las tarifas no tienen fecha de inicio ni de fin.</td><td>No hay forma de saber si una tarifa sigue vigente ni hasta cuándo vale una cotización.</td></tr>
+<tr><td><span class="pill med">Media</span></td><td><span class="ui">Truck / Van</span> usa el límite de edad de autos (Passenger).</td><td>En RD un camión de 8 años se rechaza (límite 5) aunque el límite para camiones es 15.</td></tr>
+<tr><td><span class="pill med">Media</span></td><td>Costa Rica no tiene reglas de edad.</td><td>Se acepta cualquier antigüedad.</td></tr>
+<tr><td><span class="pill med">Media</span></td><td>W/M (peso o medida) se calcula solo por medida.</td><td>Carga muy pesada y compacta queda subcotizada.</td></tr>
+<tr><td><span class="pill med">Media</span></td><td><code>doc_fee</code>, <code>broker_margin</code> y el <code>thc</code> de sedan/suv no se suman.</td><td>Si deberían cobrarse, faltan $550 o más por cotización.</td></tr>
+<tr><td><span class="pill med">Media</span></td><td>El factor de ajuste por puerto es artificial.</td><td>Los precios no salen de un contrato real.</td></tr>
+<tr><td><span class="pill med">Media</span></td><td>Ruta sin tarifa y equipo especial muestran $0 sin explicación en el resumen.</td><td>El cliente puede pensar que es gratis o que la página falló.</td></tr>
+<tr><td><span class="pill low">Baja</span></td><td><span class="ui">Is it Running?</span>, <span class="ui">Weight (lbs)</span>, <span class="ui">Declared Value</span> y <span class="ui">Cargo Description</span> no son obligatorios.</td><td>Faltan datos que la naviera suele pedir; un vehículo que no funciona cuesta más.</td></tr>
+<tr><td><span class="pill low">Baja</span></td><td>Sin máximos de dimensiones ni de peso.</td><td>Se aceptan medidas imposibles o fuera de lo que admite un barco RoRo.</td></tr>
+<tr><td><span class="pill low">Baja</span></td><td>Al borrar el Step 1, el Step 3 puede quedar abierto.</td><td>Confuso para el usuario; el total ya muestra $0.</td></tr>
+<tr><td><span class="pill low">Baja</span></td><td>Edad calculada solo por año calendario.</td><td>Casos límite según cómo cuente cada país (año modelo o fecha de fabricación).</td></tr>
+<tr><td><span class="pill low">Baja</span></td><td>El seguro de 2 % está fijo en el código.</td><td>Cambiarlo requiere editar el programa.</td></tr>
+<tr><td><span class="pill low">Baja</span></td><td>Depuración encendida; HTML duplicado; Excel sin conectar; 4 bloques de tarifa sin usar; campos de título ocultos.</td><td>Ruido en la consola y riesgo de editar el archivo o dato equivocado.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 7 -->
+<section id="es-improvements" data-key="improvements">
+<h2>7. Mejoras recomendadas<span class="h-en">Recommended Improvements</span></h2>
+<h3>Fase 1: corregir lo que puede dar precios equivocados</h3>
+<ul class="check">
+  <li>Validar el VIN en la página (caracteres y dígito verificador) y leer <code>ErrorCode</code> de NHTSA.</li>
+  <li>Exigir <code>ModelYear</code>; sin año, enviar a revisión manual.</li>
+  <li>Cruzar <span class="ui">Category</span> con <code>VehicleType</code> y <code>BodyClass</code>; los autobuses siempre por dimensiones.</li>
+  <li>Corregir la regla de edad de <span class="ui">Truck / Van</span> y agregar Costa Rica.</li>
+  <li>Reemplazar los $0 por mensajes claros: "Route not available" (Ruta no disponible) o "Manual quote required" (Se requiere cotización manual).</li>
+  <li>Decidir si <code>doc_fee</code>, <code>broker_margin</code> y THC se cobran, y sumarlos o eliminarlos.</li>
+</ul>
+<h3>Fase 2: datos reales y vigentes</h3>
+<ul class="check">
+  <li>Pasar tarifas, recargos y reglas por país a FileMaker (sección 8).</li>
+  <li>Eliminar el factor de ajuste artificial; cada puerto tendrá su tarifa de contrato.</li>
+  <li>Toda cotización muestra "Valid until" (Válida hasta) según la vigencia de la tarifa.</li>
+  <li>Calcular W/M real: el mayor entre metros cúbicos y toneladas métricas.</li>
+  <li>Recargo o regla para vehículos que no funcionan.</li>
+</ul>
+<h3>Fase 3: calidad y control</h3>
+<ul class="check">
+  <li>Máximos de dimensiones y peso por naviera o buque.</li>
+  <li>Guardar cada cotización con lo que se usó (tarifa, contrato, respuesta de NHTSA).</li>
+  <li>Verificar título y robo antes de confirmar la reserva.</li>
+  <li>Revisar el código Schedule B contra el buscador oficial del Census Bureau y guardar los códigos en una tabla.</li>
+  <li>Apagar la depuración en producción, eliminar el HTML duplicado y los bloques de tarifa sin usar.</li>
+</ul>
+</section>
+
+<!-- 8 -->
+<section id="es-filemaker" data-key="filemaker">
+<h2>8. Contratos de servicio en FileMaker Pro<span class="h-en">Service Contracts in FileMaker Pro</span></h2>
+<p>El objetivo es que FileMaker sea la única fuente de verdad para tres preguntas: <strong>¿a dónde podemos enviar?</strong>, <strong>¿qué podemos enviar?</strong> y <strong>¿desde cuándo y hasta cuándo vale cada tarifa?</strong> La calculadora consulta FileMaker en lugar de leer <code>jms-data.js</code>.</p>
+<p>Los nombres de tablas, campos y valores de listas están en inglés para que coincidan con la calculadora y con la base de datos. La traducción va al lado.</p>
+
+<h3>8.1 Qué revisar al leer un contrato de la naviera</h3>
+<p>Antes de cargar un contrato, confirme que tiene estos datos. Si falta alguno, pídalo a la naviera por escrito.</p>
+<div class="tbl"><table>
+<thead><tr><th>Tema</th><th>Qué buscar</th><th>Por qué importa</th></tr></thead>
+<tbody>
+<tr><td>Partes e identificación</td><td>Naviera (carrier), número de contrato, número de enmienda (amendment), firmantes.</td><td>Cada tarifa debe poder rastrearse a un documento.</td></tr>
+<tr><td>Vigencia</td><td>Fecha de inicio y de fin exactas, y si se cuentan por zarpe, recepción en terminal o reserva.</td><td>Define qué tarifa aplica a cada cotización.</td></tr>
+<tr><td>Alcance geográfico</td><td>Lista exacta de puertos de origen y destino, con su UN/LOCODE.</td><td>Responde "¿a dónde podemos enviar?".</td></tr>
+<tr><td>Carga cubierta</td><td>Tipos de carga, funcionando o no (running / non-running), exclusiones.</td><td>Responde "¿qué podemos enviar?".</td></tr>
+<tr><td>Base de cobro</td><td>Por unidad, por m³, W/M, por tonelada; cargo mínimo.</td><td>Define la fórmula de precio.</td></tr>
+<tr><td>Recargos</td><td>BAF, LSF, THC de origen y destino, SRC, documentación; si son fijos o variables (el BAF suele cambiar cada mes o trimestre).</td><td>Los recargos pueden vencer antes que el contrato.</td></tr>
+<tr><td>Límites físicos</td><td>Largo, ancho, alto y peso máximos; si el equipo va en flat rack o como carga suelta (breakbulk).</td><td>Evita cotizar lo que el barco no acepta.</td></tr>
+<tr><td>Mercancía peligrosa</td><td>Reglas para eléctricos e híbridos (baterías de litio) y combustible en el tanque.</td><td>Los eléctricos suelen tener recargo o requisitos adicionales.</td></tr>
+<tr><td>Compromiso de volumen</td><td>Cantidad mínima comprometida (MQC) y penalidad si no se cumple.</td><td>Afecta el margen.</td></tr>
+<tr><td>Responsabilidad y seguro</td><td>Límite de responsabilidad de la naviera y exclusiones.</td><td>Define qué cubre realmente el seguro que cobramos.</td></tr>
+<tr><td>Días libres</td><td>Almacenaje (demurrage) y tiempo libre en origen y destino.</td><td>Costos que el cliente puede terminar pagando.</td></tr>
+<tr><td>Moneda y pago</td><td>Moneda, plazo de pago, recargos por tipo de cambio.</td><td>Evita sorpresas en la factura.</td></tr>
+<tr><td>Registro regulatorio</td><td>Si JMS actúa como NVOCC, cómo se registra el acuerdo ante la FMC (Service Contract, NSA o tarifa publicada).</td><td>Cumplimiento; confírmelo con su asesor.</td></tr>
+</tbody></table></div>
+
+<h3>8.2 Estructura de tablas propuesta</h3>
+<p>Separar el contrato (el documento) de sus tarifas y de sus recargos permite que cada pieza tenga su propia vigencia.</p>
+<pre class="mermaid">
+erDiagram
+  CARRIERS ||--o{ CONTRACTS : "firma"
+  CONTRACTS ||--o{ RATES : "contiene"
+  CONTRACTS ||--o{ SURCHARGES : "aplica"
+  RATES ||--o{ SURCHARGES : "puede tener propios"
+  PORTS ||--o{ RATES : "origen y destino"
+  COUNTRIES ||--o{ PORTS : "tiene"
+  COUNTRIES ||--o{ COUNTRY_RULES : "define"
+  RATES ||--o{ QUOTES : "se usa en"
+</pre>
+<div class="tbl"><table>
+<thead><tr><th>Tabla</th><th>Traducción</th><th>Qué guarda</th></tr></thead>
+<tbody>
+<tr><td><code>CARRIERS</code></td><td>Navieras</td><td>Cada naviera con la que hay contrato.</td></tr>
+<tr><td><code>CONTRACTS</code></td><td>Contratos</td><td>El encabezado de cada contrato o enmienda, con su PDF.</td></tr>
+<tr><td><code>RATES</code></td><td>Tarifas</td><td>Una línea por ruta, categoría y condición.</td></tr>
+<tr><td><code>SURCHARGES</code></td><td>Recargos</td><td>Cada recargo con su propia vigencia.</td></tr>
+<tr><td><code>PORTS</code></td><td>Puertos</td><td>Puertos de origen y destino con sus códigos.</td></tr>
+<tr><td><code>COUNTRIES</code></td><td>Países</td><td>Países de destino.</td></tr>
+<tr><td><code>COUNTRY_RULES</code></td><td>Reglas por país</td><td>Edad máxima y requisitos de importación, con fuente y fecha.</td></tr>
+<tr><td><code>SCHEDULE_B_CODES</code></td><td>Códigos Schedule B</td><td>Códigos de exportación y la regla que los asigna.</td></tr>
+<tr><td><code>PRICING_SETTINGS</code></td><td>Parámetros de precio</td><td>Valores que hoy están fijos en el código: seguro 2 %, margen, días de validez.</td></tr>
+<tr><td><code>QUOTES</code></td><td>Cotizaciones</td><td>Cada cotización emitida y lo que se usó para calcularla.</td></tr>
+</tbody></table></div>
+
+<h4><code>CONTRACTS</code> <span class="tr">(Contratos)</span></h4>
+<div class="tbl"><table>
+<thead><tr><th>Campo</th><th>Traducción</th><th>Tipo</th><th>Validación en FileMaker</th></tr></thead>
+<tbody>
+<tr><td><code>ContractID</code></td><td>ID del contrato</td><td>Text</td><td>Auto-enter <code>Get(UUID)</code>; único; no modificable</td></tr>
+<tr><td><code>CarrierID</code></td><td>ID de la naviera</td><td>Text</td><td>No vacío; debe existir en <code>CARRIERS</code></td></tr>
+<tr><td><code>ContractNumber</code></td><td>Número de contrato</td><td>Text</td><td>No vacío; único junto con <code>AmendmentNumber</code></td></tr>
+<tr><td><code>AmendmentNumber</code></td><td>Número de enmienda</td><td>Number</td><td>0 para el original; ≥ 0</td></tr>
+<tr><td><code>ParentContractID</code></td><td>Contrato que modifica</td><td>Text</td><td>Vacío en el original; en una enmienda apunta al contrato anterior</td></tr>
+<tr><td><code>AgreementType</code></td><td>Tipo de acuerdo</td><td>Text</td><td>Value list: Service Contract (contrato de servicio) / NSA / Published Tariff (tarifa publicada) / Spot Quote (cotización puntual)</td></tr>
+<tr><td><code>StartDate</code></td><td>Fecha de inicio</td><td>Date</td><td>No vacía</td></tr>
+<tr><td><code>EndDate</code></td><td>Fecha de fin</td><td>Date</td><td>No vacía; cálculo <code>EndDate ≥ StartDate</code></td></tr>
+<tr><td><code>DateBasis</code></td><td>Fecha que se usa para la vigencia</td><td>Text</td><td>Value list: Sailing Date (zarpe) / Terminal Receipt (recepción en terminal) / Booking Date (reserva)</td></tr>
+<tr><td><code>Status</code></td><td>Estado</td><td>Text</td><td>Value list: Draft (borrador) / Active (activo) / Suspended (suspendido) / Expired (vencido) / Superseded (reemplazado)</td></tr>
+<tr><td><code>Currency</code></td><td>Moneda</td><td>Text</td><td>Value list: USD (y otras si aplica)</td></tr>
+<tr><td><code>ContractPDF</code></td><td>Documento firmado</td><td>Container</td><td>Obligatorio para pasar a Active</td></tr>
+<tr><td><code>ApprovedBy</code>, <code>ApprovedOn</code></td><td>Aprobado por, fecha de aprobación</td><td>Text, Date</td><td>Obligatorios para pasar a Active; no puede ser quien lo creó</td></tr>
+<tr><td><code>CreatedBy</code>, <code>CreatedOn</code>, <code>ModifiedBy</code>, <code>ModifiedOn</code></td><td>Creado por / el, modificado por / el</td><td>Auto-enter</td><td>Cuenta y marca de hora automáticas; no modificables</td></tr>
+<tr><td><code>Notes</code></td><td>Notas</td><td>Text</td><td>—</td></tr>
+</tbody></table></div>
+
+<h4><code>RATES</code> <span class="tr">(Tarifas; una línea por ruta, categoría y condición)</span></h4>
+<div class="tbl"><table>
+<thead><tr><th>Campo</th><th>Traducción</th><th>Tipo</th><th>Validación</th></tr></thead>
+<tbody>
+<tr><td><code>RateID</code></td><td>ID de la tarifa</td><td>Text</td><td><code>Get(UUID)</code>; único</td></tr>
+<tr><td><code>ContractID</code></td><td>Contrato</td><td>Text</td><td>No vacío; debe existir en <code>CONTRACTS</code></td></tr>
+<tr><td><code>OriginPortID</code>, <code>DestinationPortID</code></td><td>Puerto de origen, puerto de destino</td><td>Text</td><td>Miembros de <code>PORTS</code> activos; mismos ID que la calculadora (<code>NEWARK_NJ</code>, <code>DR_RIO_HAINA</code>…)</td></tr>
+<tr><td><code>Category</code></td><td>Categoría</td><td>Text</td><td>Value list con los valores de la calculadora: <code>passenger_car</code> / <code>truck_van</code> / <code>bus_coach</code> / <code>high_heavy</code></td></tr>
+<tr><td><code>VehicleTier</code></td><td>Nivel de vehículo</td><td>Text</td><td>Value list: Sedan / SUV / Any (cualquiera)</td></tr>
+<tr><td><code>Condition</code></td><td>Condición</td><td>Text</td><td>Value list: Running (funciona) / Non-Running (no funciona) / Either (ambos)</td></tr>
+<tr><td><code>RateBasis</code></td><td>Base de cobro</td><td>Text</td><td>Value list: Flat per Unit (plana por unidad) / Per CBM (por m³) / W/M / Per Metric Ton (por tonelada)</td></tr>
+<tr><td><code>BaseRate</code></td><td>Tarifa base</td><td>Number</td><td>&gt; 0</td></tr>
+<tr><td><code>MinimumCharge</code></td><td>Cargo mínimo</td><td>Number</td><td>≥ 0</td></tr>
+<tr><td><code>MaxLengthM</code>, <code>MaxWidthM</code>, <code>MaxHeightM</code>, <code>MaxWeightKg</code></td><td>Largo, ancho y alto máximos (m), peso máximo (kg)</td><td>Number</td><td>&gt; 0 cuando se indiquen</td></tr>
+<tr><td><code>StartDate</code>, <code>EndDate</code></td><td>Inicio y fin</td><td>Date</td><td>Dentro de las fechas del contrato; <code>EndDate ≥ StartDate</code></td></tr>
+<tr><td><code>TransitDays</code>, <code>SailingFrequency</code></td><td>Días de tránsito, frecuencia de zarpes</td><td>Number, Text</td><td>Informativo</td></tr>
+<tr><td><code>IsActive</code></td><td>Activa</td><td>Number (1/0)</td><td>Casilla</td></tr>
+</tbody></table></div>
+
+<h4><code>SURCHARGES</code> <span class="tr">(Recargos)</span></h4>
+<div class="tbl"><table>
+<thead><tr><th>Campo</th><th>Traducción</th><th>Tipo</th><th>Validación</th></tr></thead>
+<tbody>
+<tr><td><code>SurchargeID</code>, <code>ContractID</code></td><td>ID del recargo, contrato</td><td>Text</td><td>Único / debe existir</td></tr>
+<tr><td><code>RateID</code></td><td>Tarifa</td><td>Text</td><td>Opcional: si se llena, aplica solo a esa tarifa</td></tr>
+<tr><td><code>SurchargeCode</code></td><td>Código</td><td>Text</td><td>Value list: BAF / LSF / THC-ORIGIN / THC-DEST / SRC / DOC / COURIER / EV-BATTERY / NON-RUNNING / GRI / PSS</td></tr>
+<tr><td><code>Basis</code></td><td>Base</td><td>Text</td><td>Value list: Flat per Unit / Per CBM / Percent of Freight (porcentaje del flete)</td></tr>
+<tr><td><code>Amount</code></td><td>Monto</td><td>Number</td><td>≥ 0</td></tr>
+<tr><td><code>StartDate</code>, <code>EndDate</code></td><td>Inicio y fin</td><td>Date</td><td><code>EndDate ≥ StartDate</code>; los recargos cambian más seguido que el contrato</td></tr>
+<tr><td><code>IncludedInFreight</code></td><td>Incluido en el flete</td><td>Number (1/0)</td><td>Evita cobrarlo dos veces</td></tr>
+</tbody></table></div>
+
+<h4>Tablas de apoyo</h4>
+<div class="tbl"><table>
+<thead><tr><th>Tabla</th><th>Campos clave</th></tr></thead>
+<tbody>
+<tr><td><code>CARRIERS</code> <span class="tr">(Navieras)</span></td><td><code>CarrierID</code>, <code>CarrierName</code> (nombre), <code>SCAC</code>, <code>ContactEmail</code> (correo de contacto), <code>IsActive</code>.</td></tr>
+<tr><td><code>PORTS</code> <span class="tr">(Puertos)</span></td><td><code>PortID</code>, <code>PortName</code> (nombre), <code>CountryCode</code> (país), <code>PortRole</code> (US Origin / Foreign Destination: origen EE. UU. o destino extranjero), <code>CBPPortCode</code> (código CBP, origen), <code>ScheduleKCode</code> (destino), <code>UNLOCODE</code>, <code>CoastSide</code> (Pacific / Atlantic: costa), <code>IsActive</code>.</td></tr>
+<tr><td><code>COUNTRIES</code> <span class="tr">(Países)</span></td><td><code>CountryCode</code> (código ISO de 2 letras), <code>CountryName</code>.</td></tr>
+<tr><td><code>COUNTRY_RULES</code> <span class="tr">(Reglas por país)</span></td><td><code>RuleID</code>, <code>CountryCode</code>, <code>Category</code>, <code>MaxAgeYears</code> (edad máxima; vacío = sin límite), <code>AgeBasis</code> (Model Year / Manufacture Date: año modelo o fecha de fabricación), <code>AllowsNonRunning</code> (permite no funcionales), <code>Requirements</code> (requisitos), <code>LegalSource</code> (fuente legal), <code>StartDate</code>, <code>EndDate</code>, <code>LastVerifiedOn</code> (última verificación), <code>VerifiedBy</code> (verificado por).</td></tr>
+<tr><td><code>SCHEDULE_B_CODES</code></td><td><code>ScheduleBCode</code>, <code>Description</code>, <code>MatchRule</code> (regla: combustible, carrocería, cilindrada, peso), <code>StartDate</code>, <code>EndDate</code>.</td></tr>
+<tr><td><code>PRICING_SETTINGS</code> <span class="tr">(Parámetros de precio)</span></td><td><code>SettingName</code> (por ejemplo <code>InsuranceRatePct</code>, <code>BrokerMargin</code>, <code>QuoteValidityDays</code>), <code>SettingValue</code>, <code>StartDate</code>, <code>EndDate</code>.</td></tr>
+<tr><td><code>QUOTES</code> <span class="tr">(Cotizaciones)</span></td><td><code>QuoteID</code>, <code>QuoteDate</code>, <code>VIN</code>, <code>NHTSAResponse</code> (JSON completo), <code>RateID</code>, <code>SurchargeIDs</code>, <code>OceanFreight</code>, <code>Surcharges</code>, <code>Insurance</code>, <code>TotalAllIn</code>, <code>ValidUntil</code> (válida hasta), <code>Status</code>.</td></tr>
+</tbody></table></div>
+
+<h4>De dónde sale cada dato actual</h4>
+<p>Así se pasa cada valor de <code>jms-data.js</code> a FileMaker:</p>
+<div class="tbl"><table>
+<thead><tr><th>Hoy en <code>jms-data.js</code></th><th>En FileMaker</th></tr></thead>
+<tbody>
+<tr><td><code>originPorts</code>, <code>destinationPorts</code></td><td><code>PORTS</code></td></tr>
+<tr><td><code>countries</code></td><td><code>COUNTRIES</code></td></tr>
+<tr><td><code>complianceTable</code></td><td><code>COUNTRY_RULES.MaxAgeYears</code></td></tr>
+<tr><td><code>routeLookupByOriginPort</code></td><td>Desaparece: cada fila de <code>RATES</code> ya dice su origen y destino</td></tr>
+<tr><td><code>passenger_car_flat</code></td><td><code>RATES</code> con <code>Category = passenger_car</code>, <code>RateBasis = Flat per Unit</code></td></tr>
+<tr><td><code>sedan.base</code>, <code>suv.base</code></td><td><code>RATES.BaseRate</code> con <code>VehicleTier = Sedan</code> o <code>SUV</code></td></tr>
+<tr><td><code>sedan.baf</code> / <code>lsf</code> / <code>thc</code></td><td><code>SURCHARGES</code> con <code>SurchargeCode</code> BAF / LSF / THC-ORIGIN ligados a esa tarifa</td></tr>
+<tr><td><code>dimensions_base_cubic_meter_rate</code></td><td><code>RATES.BaseRate</code> con <code>RateBasis = Per CBM</code> o <code>W/M</code></td></tr>
+<tr><td><code>dimensions_baf_cubic_meter_rate</code>, <code>dimensions_src_cubic_meter_rate</code></td><td><code>SURCHARGES</code> BAF y SRC con <code>Basis = Per CBM</code></td></tr>
+<tr><td><code>dimensions_thc_fee</code>, <code>dimensions_fedex_fee</code>, <code>doc_fee</code></td><td><code>SURCHARGES</code> THC-ORIGIN, COURIER y DOC con <code>Basis = Flat per Unit</code></td></tr>
+<tr><td><code>broker_margin</code>, 2 % de seguro</td><td><code>PRICING_SETTINGS</code></td></tr>
+<tr><td><code>portRateAdjustments</code>, <code>portRateOverrides</code></td><td>Desaparecen: cada puerto tiene su tarifa real</td></tr>
+</tbody></table></div>
+
+<h3>8.3 Reglas de vigencia</h3>
+<ol>
+  <li><strong>Fechas inclusivas:</strong> una tarifa aplica si <code>StartDate ≤ fecha de referencia ≤ EndDate</code>.</li>
+  <li><strong>Fecha de referencia:</strong> la que indique <code>DateBasis</code>. Si es Sailing Date, la calculadora debe pedir o estimar el zarpe; la fecha de hoy sirve solo como aproximación.</li>
+  <li><strong>Sin traslapes:</strong> para una misma naviera, origen, destino, categoría, nivel y condición no puede haber dos tarifas activas con fechas que se crucen. Se valida con un script o con <code>ExecuteSQL</code> al guardar.</li>
+  <li><strong>Resultado de la búsqueda:</strong>
+    <ul>
+      <li>0 tarifas → "Route not available for this date" (no hay servicio en esa ruta para esa fecha).</li>
+      <li>1 tarifa → cotizar.</li>
+      <li>Más de 1 → error de datos; avisar a administración y no cotizar. Si hay varias navieras a propósito, la regla debe decir cuál se elige (por ejemplo, la más barata o la preferida).</li>
+    </ul>
+  </li>
+  <li><strong><code>ValidUntil</code> (válida hasta):</strong> la fecha más cercana entre el fin de la tarifa, el fin de cada recargo usado y el plazo comercial (<code>QuoteValidityDays</code>, por ejemplo 15 días).</li>
+  <li><strong>Enmiendas:</strong> nunca editar la tarifa vieja. Se crea un registro nuevo enlazado por <code>ParentContractID</code> y el anterior pasa a Superseded. Así se conserva el historial de lo cotizado.</li>
+  <li><strong>Nunca borrar:</strong> archivar con <code>Status</code>. Las cotizaciones viejas deben seguir apuntando a la tarifa que usaron.</li>
+  <li><strong>Alertas:</strong> un script programado en FileMaker Server avisa 60 y 30 días antes de que venza un contrato o un recargo.</li>
+</ol>
+
+<h3>8.4 Ejemplo de búsqueda</h3>
+<p>Para "Newark → Río Haina, Passenger Car, Running, zarpe estimado el 15 de enero de 2027":</p>
+<pre class="code">SELECT r.RateID, r.RateBasis, r.BaseRate, r.EndDate
+FROM RATES r JOIN CONTRACTS c ON c.ContractID = r.ContractID
+WHERE r.OriginPortID      = 'NEWARK_NJ'
+  AND r.DestinationPortID = 'DR_RIO_HAINA'
+  AND r.Category          = 'passenger_car'
+  AND r.Condition IN ('Running', 'Either')
+  AND r.IsActive = 1 AND c.Status = 'Active'
+  AND r.StartDate &lt;= DATE '2027-01-15'
+  AND r.EndDate   &gt;= DATE '2027-01-15'</pre>
+<p>Después se buscan los <code>SURCHARGES</code> del mismo contrato (y de esa tarifa) vigentes en la misma fecha, y las <code>COUNTRY_RULES</code> vigentes de RD para <code>passenger_car</code>.</p>
+
+<h3>8.5 Cómo conectar la calculadora con FileMaker</h3>
+<ul>
+  <li><strong>FileMaker Data API</strong>, incluida en FileMaker Server y FileMaker Cloud, permite consultar registros por REST con JSON.</li>
+  <li><strong>No poner usuario y contraseña de FileMaker en la página web.</strong> Cualquiera podría verlos en el navegador. Usar un pequeño servicio intermedio que guarde las credenciales, consulte FileMaker y devuelva solo las tarifas necesarias.</li>
+  <li>Crear una cuenta de FileMaker de <strong>solo lectura</strong> para la calculadora, con un Privilege Set (conjunto de privilegios) limitado a los layouts de tarifas, recargos, puertos y reglas.</li>
+  <li><strong>Alternativa simple</strong> mientras se construye la integración: un script de FileMaker exporta cada noche las tarifas vigentes a un archivo JSON que reemplaza a <code>jms-data.js</code>.</li>
+  <li>Al emitir la cotización, guardarla en <code>QUOTES</code> con los ID de tarifa y recargos usados.</li>
+</ul>
+
+<h3>8.6 Lista de control al cargar un contrato</h3>
+<ul class="check">
+  <li>El PDF firmado está adjunto en <code>ContractPDF</code>.</li>
+  <li><code>ContractNumber</code> y <code>AmendmentNumber</code> coinciden con el documento.</li>
+  <li><code>StartDate</code>, <code>EndDate</code> y <code>DateBasis</code> coinciden con el documento.</li>
+  <li>Cada puerto del contrato existe en <code>PORTS</code> con su <code>UNLOCODE</code>.</li>
+  <li>Cada combinación origen-destino-categoría tiene su fila en <code>RATES</code>.</li>
+  <li>Cada recargo tiene su propia vigencia y <code>IncludedInFreight</code> está bien marcado.</li>
+  <li>Límites de dimensiones, peso y reglas para eléctricos cargados.</li>
+  <li>El script de traslapes no reporta conflictos.</li>
+  <li>Una segunda persona revisó y aprobó (<code>ApprovedBy</code>) antes de pasar a Active.</li>
+  <li>Se probó una cotización en la calculadora y el total coincide con un cálculo a mano.</li>
+</ul>
+</section>
+
+<!-- 9 -->
+<section id="es-confirm" data-key="confirm">
+<h2>9. Pendiente de confirmar<span class="h-en">Items to Confirm</span></h2>
+<p>Esta guía describe lo que hace el código. Los puntos siguientes son reglas legales o comerciales que el código no puede probar y que deben confirmarse antes de presentarlas como oficiales:</p>
+<ul class="check">
+  <li>Edad máxima por país y categoría, y cómo cuenta cada país la edad (agente aduanal de cada país).</li>
+  <li>Requisitos de exportación de EE. UU. para vehículos usados: presentación del título y documentos a CBP con la anticipación que exige el puerto (generalmente 72 horas) y registro EEI en AES (agente de carga o asesor de aduanas).</li>
+  <li>Cómo registra JMS sus acuerdos ante la FMC, si actúa como NVOCC (asesor regulatorio).</li>
+  <li>Si <code>doc_fee</code>, <code>broker_margin</code> y THC deben cobrarse al cliente (administración).</li>
+  <li>Si el 2 % de seguro es el precio correcto y qué cubre (aseguradora).</li>
+  <li>Los códigos Schedule B propuestos por la calculadora (buscador oficial del Census Bureau).</li>
+</ul>
+</section>
+
+<!-- 10 -->
+<section id="es-glossary" data-key="glossary">
+<h2>10. Glosario<span class="h-en">Glossary</span></h2>
+<p>Términos en inglés tal como aparecen en la calculadora, en contratos o en FileMaker, con su traducción y su significado. Escriba para filtrar en cualquiera de los dos idiomas.</p>
+<div class="gloss-tools">
+  <input type="search" id="gloss-filter-es" placeholder="Buscar término… (ej. BAF, título, VIN)" aria-label="Filtrar glosario">
+  <span class="gloss-count" id="gloss-count-es" aria-live="polite"></span>
+</div>
+<div class="tbl"><table class="gloss" id="gloss-es">
+<thead><tr><th>Término (inglés)</th><th>Traducción</th><th>Significado</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</section>
+</main>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- ENGLISH                                                               -->
+<!-- ===================================================================== -->
+<div class="lang-block is-off" id="block-en" lang="en" aria-hidden="true">
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#en-summary">Summary</a></li>
+    <li><a href="#en-flow">How It Works</a></li>
+    <li><a href="#en-validation">Existing Validation</a></li>
+    <li><a href="#en-pricing">Pricing Logic</a></li>
+    <li><a href="#en-vin">VIN Lookup (NHTSA vPIC)</a></li>
+    <li><a href="#en-gaps">Gaps and Bugs</a></li>
+    <li><a href="#en-improvements">Recommended Improvements</a></li>
+    <li><a href="#en-filemaker">Service Contracts in FileMaker Pro</a></li>
+    <li><a href="#en-confirm">Items to Confirm</a></li>
+    <li><a href="#en-glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="doc">
+  <p class="eyebrow">JMS Express · Technical documentation</p>
+  <h1>JMS Export Calculator Guide</h1>
+  <p class="lead">How the calculator works today, what it validates before quoting, how it calculates each price, the role of the NHTSA VIN decoder, what should be improved, and how to design the service contract tables in FileMaker Pro.</p>
+  <p class="meta">Based on a review of the code in <code>index.html</code> and <code>jms-data.js</code> · November 28, 2026</p>
+</header>
+
+<div class="callout">
+  <strong class="t">How to read this guide</strong>
+  <p>Anything the user sees on screen is written with its exact on-screen label, for example <span class="ui">Origin Port</span>. On-screen messages are in italics, and field names and code are in <code>this format</code>. FileMaker table and field names match the proposed database exactly. Use the <b>English / Español</b> switch at the top to change language; you stay on the same section.</p>
+</div>
+
+<!-- 1 -->
+<section id="en-summary" data-key="summary">
+<h2>1. Summary</h2>
+<p>The calculator is a single web page (<code>index.html</code>) that runs entirely in the browser. It has no server and no database. Every rate, port and country rule is typed by hand into <code>jms-data.js</code>. The only outside connection is the VIN lookup against the public NHTSA API (vPIC).</p>
+<p>The current data covers 4 US origin ports (Newark, Providence, Baltimore and Miami), 6 destination countries (Dominican Republic, Costa Rica, Honduras, El Salvador, Guatemala and Panama) and 23 destination ports. All 92 origin–port combinations have a rate assigned, drawn from 38 rate blocks.</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What it is</th><th>Used?</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>The working calculator (interface and all the logic).</td><td>Yes</td></tr>
+<tr><td><code>JMS Express - Single Page Calculator.html</code></td><td>Byte-for-byte copy of <code>index.html</code>.</td><td>Duplicate</td></tr>
+<tr><td><code>jms-data.js</code></td><td>Data: <code>originPorts</code>, <code>destinationPorts</code>, <code>countries</code>, <code>complianceTable</code> (age limits), <code>shippingRates</code> (rates), <code>routeLookupByOriginPort</code> (routes), <code>portRateAdjustments</code> and <code>portRateOverrides</code>.</td><td>Yes</td></tr>
+<tr><td><code>JMS Express - Step 1…4 …html</code></td><td>Header design mockups. No code.</td><td>No</td></tr>
+<tr><td><code>jms-rates.xlsx</code></td><td>Rate spreadsheet. Nothing reads it.</td><td>No</td></tr>
+</tbody></table></div>
+<div class="callout bad">
+  <strong class="t">The most important finding</strong>
+  <p>The calculator accepts any 17-character VIN as valid, even when NHTSA says it is invalid. We tested the fake VIN <code>ABCDEFGHIJKLMNOPQ</code>: NHTSA returns three errors (wrong check digit, manufacturer not registered, invalid characters) and no model year. The calculator still shows <span class="msg">"VIN decoded successfully."</span>, skips the age check and produces a quote. Section <a href="#en-vin">5</a> explains why and how to fix it.</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="en-flow" data-key="flow">
+<h2>2. How It Works, Step by Step</h2>
+<p>The user moves through four steps. Each step stays grey and locked until the previous one is complete. The price recalculates on its own whenever an input changes; the <span class="ui">Calculate Quote</span> button only repeats the calculation.</p>
+<div class="steps">
+  <div class="step"><b>Step 1</b><h4>Quick Start</h4><p><span class="ui">Category</span>, <span class="ui">Origin Port</span>, <span class="ui">Destination Country</span> and <span class="ui">Destination Port</span>.</p></div>
+  <div class="step"><b>Step 2</b><h4>Cargo Details</h4><p>Vehicles: <span class="ui">Vehicle VIN</span> and, for trucks, dimensions. Machinery: <span class="ui">Cargo Type</span> and dimensions.</p></div>
+  <div class="step"><b>Step 3</b><h4>Service Options</h4><p><span class="ui">Is it Running?</span> and <span class="ui">Declared Value</span>, which sets the insurance.</p></div>
+  <div class="step"><b>Step 4</b><h4>Your Quote</h4><p><span class="ui">Ocean Freight</span>, <span class="ui">Surcharges</span>, <span class="ui">Insurance</span> and <span class="ui">Total All-In</span>, plus the <span class="ui">Details</span> panel.</p></div>
+</div>
+
+<h3>Available categories</h3>
+<div class="tbl"><table>
+<thead><tr><th>On screen</th><th>Internal value</th><th>What Step 2 asks for</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Passenger Car</span></td><td><code>passenger_car</code></td><td>VIN</td></tr>
+<tr><td><span class="ui">Truck / Van</span></td><td><code>truck_van</code></td><td>VIN (plus dimensions if NHTSA says truck)</td></tr>
+<tr><td><span class="ui">Bus / Coach</span></td><td><code>bus_coach</code></td><td>VIN (plus dimensions if NHTSA says truck)</td></tr>
+<tr><td><span class="ui">High and Heavy</span></td><td><code>high_heavy</code></td><td><span class="ui">Cargo Type</span> and dimensions</td></tr>
+</tbody></table></div>
+
+<pre class="mermaid">
+flowchart TD
+  A["Step 1: Category + Origin Port + Destination Country + Destination Port"] -->|all selected| B{"Category?"}
+  B -->|"Passenger Car / Truck-Van / Bus-Coach"| C["Vehicle VIN: 17 characters"]
+  C --> D["NHTSA vPIC lookup"]
+  D --> E{"Age within the country limit?"}
+  E -->|No| X["Blocked: 'prohibits vehicles older than N years'"]
+  E -->|Yes| F{"NHTSA says truck, pickup or incomplete?"}
+  F -->|Yes| G["Ask for Length, Width, Height"]
+  F -->|No| H["Ready to quote"]
+  G -->|all three above 0| H
+  B -->|High and Heavy| I["Choose Cargo Type"]
+  I --> J{"Special Equipment?"}
+  J -->|Yes| Y["'Contact for quote': total $0"]
+  J -->|No| K["Length, Width, Height above 0"]
+  K --> H
+  H --> L["Find the route rate + port adjustment"]
+  L --> M["Ocean Freight + Surcharges + Insurance 2% = Total All-In"]
+</pre>
+</section>
+
+<!-- 3 -->
+<section id="en-validation" data-key="validation">
+<h2>3. Existing Upfront Validation</h2>
+<p>"Upfront validation" means the checks the page runs before it shows a price. There are three kinds: step gating, field checks and business rules.</p>
+
+<h3>3.1 Step gating</h3>
+<div class="tbl"><table>
+<thead><tr><th>Unlocks</th><th>Exact condition in the code</th></tr></thead>
+<tbody>
+<tr><td>Step 2 · Cargo Details</td><td><span class="ui">Origin Port</span>, <span class="ui">Destination Country</span>, <span class="ui">Destination Port</span> and <span class="ui">Category</span> are all selected (function <code>updateStepAccess</code>).</td></tr>
+<tr><td>Step 3 and the quote, vehicles</td><td>The VIN is exactly 17 characters, NHTSA responded, the vehicle is within the age limit and, if dimensions were requested, all three are above 0 (function <code>isQuoteReady</code>).</td></tr>
+<tr><td>Step 3 and the quote, machinery</td><td>A <span class="ui">Cargo Type</span> is chosen and <span class="ui">Length</span>, <span class="ui">Width</span> and <span class="ui">Height</span> are above 0.</td></tr>
+<tr><td>If something in Step 1 is cleared</td><td>Step 2 locks and the quote goes back to $0 because there is no route. Step 3 can stay open, because its check doesn't look at Step 1 (see <a href="#en-gaps">section 6</a>).</td></tr>
+</tbody></table></div>
+<p>The quote appears as soon as Step 2 is complete. The Step 3 inputs are optional; if they're left blank, insurance is $0.</p>
+
+<h3>3.2 Field checks</h3>
+<div class="tbl"><table>
+<thead><tr><th>On-screen field</th><th>What is checked</th><th>What is NOT checked</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Vehicle VIN</span></td><td>Maximum 17 characters; forced to uppercase and trimmed. NHTSA is only called at exactly 17. Messages: <span class="msg">"Enter a full VIN to auto-fill details."</span>, <span class="msg">"Looking up VIN details..."</span>, <span class="msg">"Could not decode VIN. Check and try again."</span></td><td>Forbidden letters (I, O, Q), check digit, NHTSA's error code.</td></tr>
+<tr><td><span class="ui">Length</span> / <span class="ui">Width</span> / <span class="ui">Height</span></td><td>Number field with a minimum of 0; each must be above 0. Unit chosen in <span class="ui">Dimensions Unit</span>: <span class="ui">Inches</span> or <span class="ui">Feet</span>. Result shown in <span class="ui">Estimated Cubic Meters</span>.</td><td>Reasonable maximums: a length of 99,999 inches is accepted.</td></tr>
+<tr><td><span class="ui">Weight (lbs)</span></td><td>Digits only; formatted with commas.</td><td>Not required and not used in the price.</td></tr>
+<tr><td><span class="ui">Declared Value</span></td><td>Whole digits only; formatted with commas. Help text: <span class="msg">"Insurance billed at 2% of declared value."</span></td><td>Not required; $0 is accepted.</td></tr>
+<tr><td><span class="ui">Destination Port</span></td><td>Only lists ports in the chosen country. Guatemala and Panama are grouped into <span class="ui">Pacific Side</span> and <span class="ui">Atlantic Side</span>.</td><td>—</td></tr>
+<tr><td>Port Schedule K code</td><td>Cleaned and accepted only if it has 5 digits.</td><td>—</td></tr>
+<tr><td><span class="ui">Is it Running?</span></td><td><span class="ui">Yes</span> / <span class="ui">No</span> is stored.</td><td>Not required and doesn't change the price.</td></tr>
+<tr><td><span class="ui">Cargo Description</span></td><td>Appears when <span class="ui">Other (Describe)</span> is chosen.</td><td>Not required, even though the panel says <span class="msg">"Description required"</span>.</td></tr>
+<tr><td>Title Number / Title State</td><td>The fields exist in the code.</td><td>Always hidden and blank; the function that would show them is unfinished.</td></tr>
+</tbody></table></div>
+
+<h3>3.3 Business rules</h3>
+<h4>Maximum vehicle age by country (<code>complianceTable</code>)</h4>
+<p>Age = current year − the <span class="ui">Model Year</span> returned by NHTSA. If the age exceeds the limit, the message <span class="msg">"[Country] prohibits vehicles older than N years."</span> appears and no quote is given.</p>
+<div class="tbl"><table>
+<thead><tr><th>Country</th><th class="num">Passenger</th><th class="num">Bus</th><th class="num">Truck / Heavy</th></tr></thead>
+<tbody>
+<tr><td>Dominican Republic (DR)</td><td class="num">5</td><td class="num">5</td><td class="num">15</td></tr>
+<tr><td>Honduras (HN)</td><td class="num">10</td><td class="num">13</td><td class="num">10</td></tr>
+<tr><td>El Salvador (SV)</td><td class="num">8</td><td class="num">10</td><td class="num">15</td></tr>
+<tr><td>Guatemala (GT)</td><td class="num">8</td><td class="num">no limit</td><td class="num">10</td></tr>
+<tr><td>Panama (PA)</td><td class="num">10</td><td class="num">10</td><td class="num">no limit</td></tr>
+<tr><td>Costa Rica (CR)</td><td class="num" colspan="3">Not in the table: no limit is applied</td></tr>
+</tbody></table></div>
+<p>How the column is chosen: <span class="ui">Passenger Car</span> → Passenger; <span class="ui">Bus / Coach</span> → Bus; <span class="ui">High and Heavy</span> → Truck / Heavy; <span class="ui">Truck / Van</span> → <strong>Passenger</strong> (a bug, see <a href="#en-gaps">section 6</a>). In practice the rule only acts on vehicles with a VIN; machinery has no year to check.</p>
+<div class="callout warn"><p>These limits are hard-coded and carry no legal source or verification date. They should be confirmed with a customs broker in each country before being used as official rules.</p></div>
+
+<h4>Trucks require dimensions</h4>
+<p>If NHTSA's <code>VehicleType</code> or <code>BodyClass</code> contains "truck", "pickup" or "incomplete", the page shows <span class="msg">"This is not a passenger vehicle. Please enter dimensions to continue."</span> and requires length, width and height. Pricing switches to per cubic meter, except for <span class="ui">Passenger Car</span> (see section 6).</p>
+
+<h4>Equipment that requires manual review</h4>
+<p>The <span class="ui">Cargo Type</span> menu has three groups: <span class="ui">Commercial &amp; Transport (Hybrid Logic)</span>, <span class="ui">Construction Machinery (CBM Logic)</span> and <span class="ui">Special Equipment (Manual Review)</span>. The four items in the last group, <span class="ui">Crane (Mobile/All-Terrain)</span>, <span class="ui">Drilling Rig</span>, <span class="ui">Concrete Pump Truck</span> and <span class="ui">Agriculture Tractor (With Attachments)</span>, show <span class="msg">"Contact for quote. This equipment requires flat rack or breakbulk handling."</span>, disable the button and leave the total at $0.</p>
+<p>Note: "Hybrid Logic" and "CBM Logic" are only menu labels. Today both groups are priced with the same per-cubic-meter formula.</p>
+
+<h4>Route without a rate</h4>
+<p>If the origin + port combination is missing from <code>routeLookupByOriginPort</code>, the quote stays at $0 with no message. That doesn't happen today because all 92 combinations have a rate, but it will as soon as a port is added without its rate.</p>
+</section>
+
+<!-- 4 -->
+<section id="en-pricing" data-key="pricing">
+<h2>4. Pricing Logic</h2>
+
+<h3>4.1 How the rate is chosen</h3>
+<ol>
+  <li><strong>Route:</strong> the origin and destination port are used to look up a route key in <code>routeLookupByOriginPort</code>. Example: Newark + Rio Haina → <code>NJ_TO_DR</code>.</li>
+  <li><strong>Base rate:</strong> that key selects a block in <code>shippingRates</code>. Almost every port in a country shares the same key.</li>
+  <li><strong>Adjustment factor:</strong> a number between 0.1 and 0.9 is derived by adding up the character codes of the origin and port IDs. It is added to each rate so every port gets a slightly different price. <strong>This is not a real carrier rate</strong>; it is an artificial tweak (function <code>getAdjustmentFactor</code>).</li>
+  <li><strong>Rate overrides:</strong> <code>portRateOverrides</code> replaces exact values. Only two exist today: Newark → Puerto Limon ($53/m³) and Newark → Puerto Caldera ($54/m³).</li>
+</ol>
+
+<h3>4.2 Formulas by category</h3>
+<div class="tbl"><table>
+<thead><tr><th>Case</th><th><span class="ui">Ocean Freight</span></th><th><span class="ui">Surcharges</span></th><th><span class="ui">Rate Tier</span></th></tr></thead>
+<tbody>
+<tr><td>Passenger Car</td><td>Flat rate <code>passenger_car_flat</code></td><td>$0</td><td>FLAT</td></tr>
+<tr><td>Truck / Van or Bus / Coach without dimensions</td><td><code>base + baf + lsf</code> from the <code>suv</code> or <code>sedan</code> rate</td><td>$0</td><td>SEDAN or SUV</td></tr>
+<tr><td>Truck / Van or Bus / Coach with dimensions</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>m³ × BAF per m³ + m³ × SRC per m³ + flat THC + flat FedEx</td><td>CBM</td></tr>
+<tr><td>High and Heavy</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>Same as the row above</td><td>W/M</td></tr>
+</tbody></table></div>
+<p><strong>SUV or sedan:</strong> the SUV rate is used if <code>BodyClass</code> contains "sport utility" or "SUV", or <code>VehicleType</code> contains "multipurpose passenger vehicle" or "MPV". Otherwise, sedan.</p>
+<p><strong>Cubic meters:</strong> length × width × height, converted to meters (inches × 0.0254, feet × 0.3048) and rounded to 3 decimals.</p>
+<p><strong><span class="ui">Insurance</span>:</strong> 2% of declared value. <strong><span class="ui">Total All-In</span>:</strong> freight + surcharges + insurance.</p>
+
+<h3>4.3 On-screen breakdown</h3>
+<p>Clicking <span class="ui">Ocean Freight</span> or <span class="ui">Surcharges</span> opens the detail. The possible lines are:</p>
+<div class="tbl"><table>
+<thead><tr><th>Line</th><th>Meaning</th><th>Where the value comes from</th></tr></thead>
+<tbody>
+<tr><td><span class="ui">Flat rate</span></td><td>All-in ocean freight for passenger cars</td><td><code>passenger_car_flat</code></td></tr>
+<tr><td><span class="ui">Base</span> · <span class="ui">BAF</span> · <span class="ui">LSF</span></td><td>Base freight · bunker fuel surcharge · low sulphur fuel surcharge</td><td><code>sedan</code> or <code>suv</code>: <code>base</code>, <code>baf</code>, <code>lsf</code></td></tr>
+<tr><td><span class="ui">Cubic meters</span></td><td>Volume</td><td>Entered dimensions</td></tr>
+<tr><td><span class="ui">BAF</span> (per m³)</td><td>Bunker fuel surcharge</td><td><code>dimensions_baf_cubic_meter_rate</code></td></tr>
+<tr><td><span class="ui">SRC</span></td><td>Security related charges</td><td><code>dimensions_src_cubic_meter_rate</code></td></tr>
+<tr><td><span class="ui">THC/Wheeled</span></td><td>Terminal handling for wheeled units</td><td><code>dimensions_thc_fee</code></td></tr>
+<tr><td><span class="ui">FedEx</span></td><td>Document courier</td><td><code>dimensions_fedex_fee</code></td></tr>
+<tr><td><span class="ui">None</span></td><td>No surcharges</td><td>When nothing applies</td></tr>
+</tbody></table></div>
+
+<h3>4.4 Worked examples</h3>
+<p>Route Newark, NJ → Rio Haina, DR. The adjustment factor for this pair is 0.2, so the flat rate goes from $1,050 to $1,052, the per-m³ rate from $45.00 to $45.20, BAF per m³ from $10.50 to $10.54 and THC from $320 to $322.</p>
+<h4>Passenger Car with a Declared Value of $10,000</h4>
+<div class="tbl"><table><tbody>
+<tr><td><span class="ui">Ocean Freight</span>: adjusted <span class="ui">Flat rate</span></td><td class="num">$1,052.00</td></tr>
+<tr><td><span class="ui">Surcharges</span></td><td class="num">$0.00</td></tr>
+<tr><td><span class="ui">Insurance</span>: 2% of $10,000</td><td class="num">$200.00</td></tr>
+<tr class="total"><td><span class="ui">Total All-In</span></td><td class="num">$1,252.00</td></tr>
+</tbody></table></div>
+<h4>High and Heavy, <span class="ui">Excavator (Full Size/Standard)</span>, 240 × 96 × 120 in, Declared Value of $50,000</h4>
+<p>Volume: 6.096 m × 2.438 m × 3.048 m = 45.307 m³.</p>
+<div class="tbl"><table><tbody>
+<tr><td><span class="ui">Ocean Freight</span>: 45.307 m³ × $45.20</td><td class="num">$2,047.88</td></tr>
+<tr><td><span class="ui">BAF</span>: 45.307 m³ × $10.54</td><td class="num">$477.54</td></tr>
+<tr><td><span class="ui">SRC</span>: 45.307 m³ × $0.41</td><td class="num">$18.58</td></tr>
+<tr><td><span class="ui">THC/Wheeled</span> (flat)</td><td class="num">$322.00</td></tr>
+<tr><td><span class="ui">FedEx</span> (flat)</td><td class="num">$35.00</td></tr>
+<tr><td><span class="ui">Insurance</span>: 2% of $50,000</td><td class="num">$1,000.00</td></tr>
+<tr class="total"><td><span class="ui">Total All-In</span></td><td class="num">$3,900.99</td></tr>
+</tbody></table></div>
+<p class="tr">The rounded lines add up to $3,901.00; the screen shows $3,900.99 because it adds the unrounded values and rounds only at the end.</p>
+
+<h3>4.5 Other logic</h3>
+<ul>
+  <li><strong><span class="ui">Schedule B Code</span>:</strong> the page suggests an export code from fuel type, body class, engine displacement and gross vehicle weight (GVWR; under 11,023 lb counts as a light truck). Examples: electric → <code>8703.80.0000</code>; diesel pickup → <code>8704.21.0100</code>; semi-tractor → <code>8701.21.0080</code>. It is for information only and doesn't change the price. If no rule matches, it shows <span class="ui">Unknown</span>.</li>
+  <li><strong>Weight parsing:</strong> numbers are pulled out of NHTSA's GVWR text (for example "Class 2E: 6,001 - 7,000 lb (2,722 - 3,175 kg)") and kg are converted to lb.</li>
+  <li><strong><span class="ui">Details</span> panel:</strong> shows <span class="ui">Route</span> (with CBP and Schedule K port codes), <span class="ui">Category</span>, <span class="ui">Cargo Type</span>, <span class="ui">Body Class</span>, <span class="ui">Rate Tier</span>, <span class="ui">Model Year</span>, <span class="ui">Make / Model</span>, <span class="ui">Vehicle Type</span>, <span class="ui">Fuel Type</span>, <span class="ui">Displacement</span>, <span class="ui">GVWR</span>, <span class="ui">GVWR Class</span>, <span class="ui">Plant Country</span> and <span class="ui">Schedule B Code</span>.</li>
+  <li><strong>Debug logging:</strong> <code>DEBUG_PRICING = true</code> writes every calculation to the browser console.</li>
+  <li><strong>Unused data:</strong> every rate block has <code>doc_fee</code> ($250), <code>broker_margin</code> ($300) and a <code>thc</code> inside <code>sedan</code> and <code>suv</code>, but none are added. Four blocks (<code>NJ_TO_PA</code>, <code>PROVIDENCE_TO_PA</code>, <code>BALTIMORE_TO_PA</code>, <code>FL_TO_PA</code>) aren't assigned to any port.</li>
+</ul>
+</section>
+
+<!-- 5 -->
+<section id="en-vin" data-key="vin">
+<h2>5. The NHTSA VIN Lookup Tool (vPIC)</h2>
+
+<h3>5.1 What it is</h3>
+<p>vPIC (Product Information Catalog and Vehicle Listing) is the official service of NHTSA, the US federal highway safety agency. It is free, public and needs no key. The calculator calls:</p>
+<pre class="code">https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{VIN}?format=json</pre>
+<p>It returns a single row (<code>Results[0]</code>) with more than 100 fields. The calculator uses these:</p>
+<div class="tbl"><table>
+<thead><tr><th>NHTSA field</th><th>What the calculator uses it for</th></tr></thead>
+<tbody>
+<tr><td><code>ModelYear</code></td><td>Calculate age and apply the country limit.</td></tr>
+<tr><td><code>Make</code>, <code>Model</code></td><td>Display make and model.</td></tr>
+<tr><td><code>BodyClass</code></td><td>SUV or sedan, whether dimensions are required, and Schedule B.</td></tr>
+<tr><td><code>VehicleType</code></td><td>Detect truck, MPV or incomplete vehicle.</td></tr>
+<tr><td><code>FuelTypePrimary</code></td><td>Electric, hybrid, diesel or gasoline for Schedule B.</td></tr>
+<tr><td><code>DisplacementCC</code>, <code>DisplacementL</code></td><td>Engine size for Schedule B.</td></tr>
+<tr><td><code>GVWR</code>, <code>GVWRClass</code></td><td>Gross weight, to tell a light truck apart.</td></tr>
+<tr><td><code>PlantCountry</code></td><td>Display where it was built.</td></tr>
+<tr><td><code>ErrorCode</code>, <code>ErrorText</code>, <code>SuggestedVIN</code></td><td><strong>Not used today.</strong> These are the fields that say whether the VIN is valid.</td></tr>
+</tbody></table></div>
+
+<h3>5.2 Why it is the authority</h3>
+<p>US federal regulation 49 CFR Part 565 requires manufacturers to assign VINs with a fixed structure and to submit to NHTSA how each position decodes. vPIC publishes that information. That makes it the official source for <strong>what the vehicle is</strong>: model year, make, model, body class, type, engine and fuel, as declared by the manufacturer.</p>
+<p>Working rule: NHTSA overrides what the customer says. If the customer says "it's a 2022 sedan" and NHTSA says "2016 pickup", quote it as a 2016 pickup.</p>
+
+<h3>5.3 What vPIC does NOT certify</h3>
+<div class="tbl"><table>
+<thead><tr><th>Question</th><th>Does vPIC answer it?</th><th>Where to check</th></tr></thead>
+<tbody>
+<tr><td>What vehicle is it?</td><td>Yes</td><td>vPIC</td></tr>
+<tr><td>Is the VIN correctly structured?</td><td>Yes, in <code>ErrorCode</code></td><td>vPIC (the calculator ignores it today)</td></tr>
+<tr><td>Who owns it? Is there a lien?</td><td>No</td><td>Original title; NMVTIS</td></tr>
+<tr><td>Is it stolen or salvage?</td><td>No</td><td>NICB VINCheck, NMVTIS</td></tr>
+<tr><td>Can it leave the US?</td><td>No</td><td>CBP (title and documents presented at the port before departure) and EEI filing in AES</td></tr>
+<tr><td>Does the destination country allow it?</td><td>No</td><td>Each country's import rules (<code>COUNTRY_RULES</code> table, section 8)</td></tr>
+<tr><td>Pre-1981 vehicles or manufacturers not registered in the US</td><td>Partly or not at all</td><td>Manual review</td></tr>
+</tbody></table></div>
+
+<h3>5.4 The current problem: <code>ErrorCode</code> is not checked</h3>
+<p>vPIC <strong>always</strong> returns a row, even for an invalid VIN. The real result is in <code>ErrorCode</code> (which can hold several comma-separated codes) and <code>ErrorText</code>. The calculator only checks that a row exists, so every 17-character VIN passes. Real test results:</p>
+<div class="tbl"><table>
+<thead><tr><th>VIN tested</th><th><code>ErrorCode</code></th><th>What NHTSA says</th><th>What the calculator does</th></tr></thead>
+<tbody>
+<tr><td><code>1HGCM82633A004352</code></td><td><code>0</code></td><td>Decoded clean; 2003 Honda Accord</td><td>Correct</td></tr>
+<tr><td><code>1HGCM82633A004353</code></td><td><code>1</code></td><td>Check digit (position 9) doesn't calculate: likely a typo</td><td>Accepts it as valid</td></tr>
+<tr><td><code>ABCDEFGHIJKLMNOPQ</code></td><td><code>1,7,400</code></td><td>Wrong check digit; manufacturer not registered in the US; invalid characters. No year or make</td><td>Shows <span class="msg">"VIN decoded successfully."</span>; with no year the age limit is skipped and it quotes</td></tr>
+</tbody></table></div>
+
+<h3>5.5 How to improve VIN handling</h3>
+<ol>
+  <li><strong>Validate before calling:</strong> 17 characters, no I, O or Q, and compute the check digit (position 9) on the page so typos are caught instantly. The check digit is mandatory for vehicles built for the US market; VINs from other markets may not follow it.</li>
+  <li><strong>Read <code>ErrorCode</code>:</strong>
+    <ul>
+      <li><code>0</code> → accept.</li>
+      <li>Only <code>1</code> (check digit) → warn "check the VIN" and allow continuing only with confirmation or internal review.</li>
+      <li>Any code that leaves <code>ModelYear</code> or <code>Make</code> empty (such as <code>400</code> or <code>7</code>) → block and send to manual review.</li>
+      <li>Show <code>SuggestedVIN</code> when present.</li>
+    </ul>
+  </li>
+  <li><strong>Require a model year:</strong> if <code>ModelYear</code> is empty, don't quote automatically. Today an empty year skips the age rule.</li>
+  <li><strong>Cross-check the category against NHTSA:</strong> if <span class="ui">Passenger Car</span> was chosen but NHTSA says pickup or bus, correct the category or ask for confirmation.</li>
+  <li><strong>Tell network failures apart:</strong> "NHTSA didn't respond, try again" is not the same as "invalid VIN". Add a timeout and one retry.</li>
+  <li><strong>Store the response:</strong> keep the full NHTSA response with a timestamp alongside the quote (<code>NHTSAResponse</code> field in the <code>QUOTES</code> table).</li>
+  <li><strong>Batches:</strong> for several vehicles vPIC offers <code>DecodeVINValuesBatch</code> (up to 50 VINs per call). NHTSA limits automated traffic, so cache VINs already looked up.</li>
+  <li><strong>Add what vPIC doesn't do:</strong> title and theft history (NMVTIS through an approved provider, or NICB VINCheck), and compare the VIN on the title with the decoded one.</li>
+</ol>
+</section>
+
+<!-- 6 -->
+<section id="en-gaps" data-key="gaps">
+<h2>6. Gaps and Bugs Found</h2>
+<div class="tbl"><table>
+<thead><tr><th>Priority</th><th>Problem</th><th>Consequence</th></tr></thead>
+<tbody>
+<tr><td><span class="pill high">High</span></td><td>NHTSA's <code>ErrorCode</code> isn't checked.</td><td>Invalid or mistyped VINs produce quotes.</td></tr>
+<tr><td><span class="pill high">High</span></td><td>An empty <code>ModelYear</code> skips the age rule.</td><td>A vehicle the country prohibits can be quoted.</td></tr>
+<tr><td><span class="pill high">High</span></td><td>A <span class="ui">Bus / Coach</span> is priced at the SEDAN or SUV rate when NHTSA doesn't say "truck" (for a bus NHTSA usually says "BUS").</td><td>A bus is charged like a car: far below the real price.</td></tr>
+<tr><td><span class="pill high">High</span></td><td><span class="ui">Passenger Car</span> always uses the flat rate, even when NHTSA says pickup and dimensions are requested.</td><td>Dimensions are asked for but don't affect the price.</td></tr>
+<tr><td><span class="pill high">High</span></td><td>Rates have no start or end date.</td><td>No way to tell whether a rate is still valid or how long a quote holds.</td></tr>
+<tr><td><span class="pill med">Medium</span></td><td><span class="ui">Truck / Van</span> uses the Passenger age limit.</td><td>In the DR an 8-year-old truck is rejected (limit 5) even though the truck limit is 15.</td></tr>
+<tr><td><span class="pill med">Medium</span></td><td>Costa Rica has no age rules.</td><td>Any age is accepted.</td></tr>
+<tr><td><span class="pill med">Medium</span></td><td>W/M (weight or measure) is calculated by measure only.</td><td>Very heavy, compact cargo is under-quoted.</td></tr>
+<tr><td><span class="pill med">Medium</span></td><td><code>doc_fee</code>, <code>broker_margin</code> and the sedan/suv <code>thc</code> are never added.</td><td>If they should be charged, $550 or more is missing per quote.</td></tr>
+<tr><td><span class="pill med">Medium</span></td><td>The per-port adjustment factor is artificial.</td><td>Prices don't come from a real contract.</td></tr>
+<tr><td><span class="pill med">Medium</span></td><td>A route without a rate and special equipment both show $0 with no explanation in the summary.</td><td>The customer may think it's free or that the page broke.</td></tr>
+<tr><td><span class="pill low">Low</span></td><td><span class="ui">Is it Running?</span>, <span class="ui">Weight (lbs)</span>, <span class="ui">Declared Value</span> and <span class="ui">Cargo Description</span> aren't required.</td><td>Data carriers usually ask for is missing; non-running vehicles cost more.</td></tr>
+<tr><td><span class="pill low">Low</span></td><td>No maximum dimensions or weight.</td><td>Impossible sizes, or sizes a RoRo vessel won't take, are accepted.</td></tr>
+<tr><td><span class="pill low">Low</span></td><td>Clearing Step 1 can leave Step 3 open.</td><td>Confusing for the user; the total already shows $0.</td></tr>
+<tr><td><span class="pill low">Low</span></td><td>Age is calculated by calendar year only.</td><td>Edge cases depending on how each country counts (model year or manufacture date).</td></tr>
+<tr><td><span class="pill low">Low</span></td><td>The 2% insurance rate is hard-coded.</td><td>Changing it requires editing the program.</td></tr>
+<tr><td><span class="pill low">Low</span></td><td>Debug logging on; duplicate HTML; spreadsheet not connected; 4 unused rate blocks; hidden title fields.</td><td>Console noise and risk of editing the wrong file or data.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 7 -->
+<section id="en-improvements" data-key="improvements">
+<h2>7. Recommended Improvements</h2>
+<h3>Phase 1: fix what can produce wrong prices</h3>
+<ul class="check">
+  <li>Validate the VIN on the page (characters and check digit) and read NHTSA's <code>ErrorCode</code>.</li>
+  <li>Require <code>ModelYear</code>; with no year, send to manual review.</li>
+  <li>Cross-check <span class="ui">Category</span> against <code>VehicleType</code> and <code>BodyClass</code>; always price buses by dimensions.</li>
+  <li>Fix the <span class="ui">Truck / Van</span> age rule and add Costa Rica.</li>
+  <li>Replace the $0 results with clear messages: "Route not available" or "Manual quote required".</li>
+  <li>Decide whether <code>doc_fee</code>, <code>broker_margin</code> and THC are charged, and either add them or remove them.</li>
+</ul>
+<h3>Phase 2: real, dated data</h3>
+<ul class="check">
+  <li>Move rates, surcharges and country rules into FileMaker (section 8).</li>
+  <li>Remove the artificial adjustment factor; each port gets its contract rate.</li>
+  <li>Every quote shows "Valid until" based on the rate's validity.</li>
+  <li>Calculate true W/M: the greater of cubic meters and metric tons.</li>
+  <li>Add a surcharge or rule for non-running vehicles.</li>
+</ul>
+<h3>Phase 3: quality and control</h3>
+<ul class="check">
+  <li>Maximum dimensions and weight per carrier or vessel.</li>
+  <li>Store every quote with what was used (rate, contract, NHTSA response).</li>
+  <li>Check title and theft history before confirming the booking.</li>
+  <li>Verify Schedule B codes against the official Census Bureau search and keep the codes in a table.</li>
+  <li>Turn off debug logging in production; remove the duplicate HTML and unused rate blocks.</li>
+</ul>
+</section>
+
+<!-- 8 -->
+<section id="en-filemaker" data-key="filemaker">
+<h2>8. Service Contracts in FileMaker Pro</h2>
+<p>The goal is for FileMaker to be the single source of truth for three questions: <strong>where can we ship?</strong>, <strong>what can we ship?</strong> and <strong>when does each rate start and end?</strong> The calculator then reads from FileMaker instead of <code>jms-data.js</code>.</p>
+
+<h3>8.1 What to check when reading a carrier contract</h3>
+<p>Before loading a contract, confirm it contains the following. If anything is missing, ask the carrier in writing.</p>
+<div class="tbl"><table>
+<thead><tr><th>Topic</th><th>What to look for</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Parties and identification</td><td>Carrier, contract number, amendment number, signatories.</td><td>Every rate must trace back to a document.</td></tr>
+<tr><td>Term</td><td>Exact start and end dates, and whether they count by sailing date, terminal receipt or booking date.</td><td>Decides which rate applies to each quote.</td></tr>
+<tr><td>Geographic scope</td><td>Exact list of origin and destination ports, with UN/LOCODEs.</td><td>Answers "where can we ship?".</td></tr>
+<tr><td>Cargo covered</td><td>Cargo types, running or non-running, exclusions.</td><td>Answers "what can we ship?".</td></tr>
+<tr><td>Rate basis</td><td>Per unit, per m³, W/M, per ton; minimum charge.</td><td>Defines the pricing formula.</td></tr>
+<tr><td>Surcharges</td><td>BAF, LSF, origin and destination THC, SRC, documentation; fixed or floating (BAF often changes monthly or quarterly).</td><td>Surcharges can expire before the contract does.</td></tr>
+<tr><td>Physical limits</td><td>Maximum length, width, height and weight; whether equipment ships on flat rack or as breakbulk.</td><td>Avoids quoting what the vessel won't take.</td></tr>
+<tr><td>Dangerous goods</td><td>Rules for electric and hybrid vehicles (lithium batteries) and fuel left in the tank.</td><td>EVs often carry a surcharge or extra requirements.</td></tr>
+<tr><td>Volume commitment</td><td>Minimum quantity commitment (MQC) and the penalty for missing it.</td><td>Affects margin.</td></tr>
+<tr><td>Liability and insurance</td><td>Carrier liability limit and exclusions.</td><td>Defines what the insurance we charge actually covers.</td></tr>
+<tr><td>Free time</td><td>Storage (demurrage) and free time at origin and destination.</td><td>Costs the customer may end up paying.</td></tr>
+<tr><td>Currency and payment</td><td>Currency, payment terms, exchange-rate surcharges.</td><td>Avoids invoice surprises.</td></tr>
+<tr><td>Regulatory filing</td><td>If JMS acts as an NVOCC, how the agreement is filed with the FMC (Service Contract, NSA or published tariff).</td><td>Compliance; confirm with your advisor.</td></tr>
+</tbody></table></div>
+
+<h3>8.2 Proposed table structure</h3>
+<p>Keeping the contract (the document) separate from its rates and surcharges lets each piece carry its own dates.</p>
+<pre class="mermaid">
+erDiagram
+  CARRIERS ||--o{ CONTRACTS : "signs"
+  CONTRACTS ||--o{ RATES : "contains"
+  CONTRACTS ||--o{ SURCHARGES : "applies"
+  RATES ||--o{ SURCHARGES : "may have its own"
+  PORTS ||--o{ RATES : "origin and destination"
+  COUNTRIES ||--o{ PORTS : "has"
+  COUNTRIES ||--o{ COUNTRY_RULES : "defines"
+  RATES ||--o{ QUOTES : "used in"
+</pre>
+<div class="tbl"><table>
+<thead><tr><th>Table</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>CARRIERS</code></td><td>Every carrier with a contract.</td></tr>
+<tr><td><code>CONTRACTS</code></td><td>The header of each contract or amendment, with its PDF.</td></tr>
+<tr><td><code>RATES</code></td><td>One row per route, category and condition.</td></tr>
+<tr><td><code>SURCHARGES</code></td><td>Each surcharge with its own validity dates.</td></tr>
+<tr><td><code>PORTS</code></td><td>Origin and destination ports with their codes.</td></tr>
+<tr><td><code>COUNTRIES</code></td><td>Destination countries.</td></tr>
+<tr><td><code>COUNTRY_RULES</code></td><td>Maximum age and import requirements, with source and date.</td></tr>
+<tr><td><code>SCHEDULE_B_CODES</code></td><td>Export codes and the rule that assigns each one.</td></tr>
+<tr><td><code>PRICING_SETTINGS</code></td><td>Values hard-coded today: 2% insurance, margin, quote validity days.</td></tr>
+<tr><td><code>QUOTES</code></td><td>Every quote issued and what was used to calculate it.</td></tr>
+</tbody></table></div>
+
+<h4><code>CONTRACTS</code></h4>
+<div class="tbl"><table>
+<thead><tr><th>Field</th><th>Type</th><th>FileMaker validation</th></tr></thead>
+<tbody>
+<tr><td><code>ContractID</code></td><td>Text</td><td>Auto-enter <code>Get(UUID)</code>; unique; prohibit modification</td></tr>
+<tr><td><code>CarrierID</code></td><td>Text</td><td>Not empty; must exist in <code>CARRIERS</code></td></tr>
+<tr><td><code>ContractNumber</code></td><td>Text</td><td>Not empty; unique together with <code>AmendmentNumber</code></td></tr>
+<tr><td><code>AmendmentNumber</code></td><td>Number</td><td>0 for the original; ≥ 0</td></tr>
+<tr><td><code>ParentContractID</code></td><td>Text</td><td>Empty on the original; on an amendment, points to the contract it changes</td></tr>
+<tr><td><code>AgreementType</code></td><td>Text</td><td>Value list: Service Contract / NSA / Published Tariff / Spot Quote</td></tr>
+<tr><td><code>StartDate</code></td><td>Date</td><td>Not empty</td></tr>
+<tr><td><code>EndDate</code></td><td>Date</td><td>Not empty; calculation <code>EndDate ≥ StartDate</code></td></tr>
+<tr><td><code>DateBasis</code></td><td>Text</td><td>Value list: Sailing Date / Terminal Receipt / Booking Date</td></tr>
+<tr><td><code>Status</code></td><td>Text</td><td>Value list: Draft / Active / Suspended / Expired / Superseded</td></tr>
+<tr><td><code>Currency</code></td><td>Text</td><td>Value list: USD (others if needed)</td></tr>
+<tr><td><code>ContractPDF</code></td><td>Container</td><td>Required before Active</td></tr>
+<tr><td><code>ApprovedBy</code>, <code>ApprovedOn</code></td><td>Text, Date</td><td>Required before Active; must differ from the creator</td></tr>
+<tr><td><code>CreatedBy</code>, <code>CreatedOn</code>, <code>ModifiedBy</code>, <code>ModifiedOn</code></td><td>Auto-enter</td><td>Account name and timestamp; prohibit modification</td></tr>
+<tr><td><code>Notes</code></td><td>Text</td><td>—</td></tr>
+</tbody></table></div>
+
+<h4><code>RATES</code> (one row per route, category and condition)</h4>
+<div class="tbl"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Validation</th></tr></thead>
+<tbody>
+<tr><td><code>RateID</code></td><td>Text</td><td><code>Get(UUID)</code>; unique</td></tr>
+<tr><td><code>ContractID</code></td><td>Text</td><td>Not empty; must exist in <code>CONTRACTS</code></td></tr>
+<tr><td><code>OriginPortID</code>, <code>DestinationPortID</code></td><td>Text</td><td>Active members of <code>PORTS</code>; same IDs as the calculator (<code>NEWARK_NJ</code>, <code>DR_RIO_HAINA</code>…)</td></tr>
+<tr><td><code>Category</code></td><td>Text</td><td>Value list using the calculator's values: <code>passenger_car</code> / <code>truck_van</code> / <code>bus_coach</code> / <code>high_heavy</code></td></tr>
+<tr><td><code>VehicleTier</code></td><td>Text</td><td>Value list: Sedan / SUV / Any</td></tr>
+<tr><td><code>Condition</code></td><td>Text</td><td>Value list: Running / Non-Running / Either</td></tr>
+<tr><td><code>RateBasis</code></td><td>Text</td><td>Value list: Flat per Unit / Per CBM / W/M / Per Metric Ton</td></tr>
+<tr><td><code>BaseRate</code></td><td>Number</td><td>&gt; 0</td></tr>
+<tr><td><code>MinimumCharge</code></td><td>Number</td><td>≥ 0</td></tr>
+<tr><td><code>MaxLengthM</code>, <code>MaxWidthM</code>, <code>MaxHeightM</code>, <code>MaxWeightKg</code></td><td>Number</td><td>&gt; 0 when given</td></tr>
+<tr><td><code>StartDate</code>, <code>EndDate</code></td><td>Date</td><td>Within the contract dates; <code>EndDate ≥ StartDate</code></td></tr>
+<tr><td><code>TransitDays</code>, <code>SailingFrequency</code></td><td>Number, Text</td><td>Informational</td></tr>
+<tr><td><code>IsActive</code></td><td>Number (1/0)</td><td>Checkbox</td></tr>
+</tbody></table></div>
+
+<h4><code>SURCHARGES</code></h4>
+<div class="tbl"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Validation</th></tr></thead>
+<tbody>
+<tr><td><code>SurchargeID</code>, <code>ContractID</code></td><td>Text</td><td>Unique / must exist</td></tr>
+<tr><td><code>RateID</code></td><td>Text</td><td>Optional: when filled, applies to that rate only</td></tr>
+<tr><td><code>SurchargeCode</code></td><td>Text</td><td>Value list: BAF / LSF / THC-ORIGIN / THC-DEST / SRC / DOC / COURIER / EV-BATTERY / NON-RUNNING / GRI / PSS</td></tr>
+<tr><td><code>Basis</code></td><td>Text</td><td>Value list: Flat per Unit / Per CBM / Percent of Freight</td></tr>
+<tr><td><code>Amount</code></td><td>Number</td><td>≥ 0</td></tr>
+<tr><td><code>StartDate</code>, <code>EndDate</code></td><td>Date</td><td><code>EndDate ≥ StartDate</code>; surcharges change more often than contracts</td></tr>
+<tr><td><code>IncludedInFreight</code></td><td>Number (1/0)</td><td>Prevents charging it twice</td></tr>
+</tbody></table></div>
+
+<h4>Supporting tables</h4>
+<div class="tbl"><table>
+<thead><tr><th>Table</th><th>Key fields</th></tr></thead>
+<tbody>
+<tr><td><code>CARRIERS</code></td><td><code>CarrierID</code>, <code>CarrierName</code>, <code>SCAC</code>, <code>ContactEmail</code>, <code>IsActive</code>.</td></tr>
+<tr><td><code>PORTS</code></td><td><code>PortID</code>, <code>PortName</code>, <code>CountryCode</code>, <code>PortRole</code> (US Origin / Foreign Destination), <code>CBPPortCode</code> (origin), <code>ScheduleKCode</code> (destination), <code>UNLOCODE</code>, <code>CoastSide</code> (Pacific / Atlantic), <code>IsActive</code>.</td></tr>
+<tr><td><code>COUNTRIES</code></td><td><code>CountryCode</code> (2-letter ISO code), <code>CountryName</code>.</td></tr>
+<tr><td><code>COUNTRY_RULES</code></td><td><code>RuleID</code>, <code>CountryCode</code>, <code>Category</code>, <code>MaxAgeYears</code> (empty = no limit), <code>AgeBasis</code> (Model Year / Manufacture Date), <code>AllowsNonRunning</code>, <code>Requirements</code>, <code>LegalSource</code>, <code>StartDate</code>, <code>EndDate</code>, <code>LastVerifiedOn</code>, <code>VerifiedBy</code>.</td></tr>
+<tr><td><code>SCHEDULE_B_CODES</code></td><td><code>ScheduleBCode</code>, <code>Description</code>, <code>MatchRule</code> (fuel, body, displacement, weight), <code>StartDate</code>, <code>EndDate</code>.</td></tr>
+<tr><td><code>PRICING_SETTINGS</code></td><td><code>SettingName</code> (for example <code>InsuranceRatePct</code>, <code>BrokerMargin</code>, <code>QuoteValidityDays</code>), <code>SettingValue</code>, <code>StartDate</code>, <code>EndDate</code>.</td></tr>
+<tr><td><code>QUOTES</code></td><td><code>QuoteID</code>, <code>QuoteDate</code>, <code>VIN</code>, <code>NHTSAResponse</code> (full JSON), <code>RateID</code>, <code>SurchargeIDs</code>, <code>OceanFreight</code>, <code>Surcharges</code>, <code>Insurance</code>, <code>TotalAllIn</code>, <code>ValidUntil</code>, <code>Status</code>.</td></tr>
+</tbody></table></div>
+
+<h4>Where today's data goes</h4>
+<p>How each value in <code>jms-data.js</code> maps into FileMaker:</p>
+<div class="tbl"><table>
+<thead><tr><th>Today in <code>jms-data.js</code></th><th>In FileMaker</th></tr></thead>
+<tbody>
+<tr><td><code>originPorts</code>, <code>destinationPorts</code></td><td><code>PORTS</code></td></tr>
+<tr><td><code>countries</code></td><td><code>COUNTRIES</code></td></tr>
+<tr><td><code>complianceTable</code></td><td><code>COUNTRY_RULES.MaxAgeYears</code></td></tr>
+<tr><td><code>routeLookupByOriginPort</code></td><td>Goes away: each <code>RATES</code> row already states its origin and destination</td></tr>
+<tr><td><code>passenger_car_flat</code></td><td><code>RATES</code> with <code>Category = passenger_car</code>, <code>RateBasis = Flat per Unit</code></td></tr>
+<tr><td><code>sedan.base</code>, <code>suv.base</code></td><td><code>RATES.BaseRate</code> with <code>VehicleTier = Sedan</code> or <code>SUV</code></td></tr>
+<tr><td><code>sedan.baf</code> / <code>lsf</code> / <code>thc</code></td><td><code>SURCHARGES</code> with <code>SurchargeCode</code> BAF / LSF / THC-ORIGIN tied to that rate</td></tr>
+<tr><td><code>dimensions_base_cubic_meter_rate</code></td><td><code>RATES.BaseRate</code> with <code>RateBasis = Per CBM</code> or <code>W/M</code></td></tr>
+<tr><td><code>dimensions_baf_cubic_meter_rate</code>, <code>dimensions_src_cubic_meter_rate</code></td><td><code>SURCHARGES</code> BAF and SRC with <code>Basis = Per CBM</code></td></tr>
+<tr><td><code>dimensions_thc_fee</code>, <code>dimensions_fedex_fee</code>, <code>doc_fee</code></td><td><code>SURCHARGES</code> THC-ORIGIN, COURIER and DOC with <code>Basis = Flat per Unit</code></td></tr>
+<tr><td><code>broker_margin</code>, 2% insurance</td><td><code>PRICING_SETTINGS</code></td></tr>
+<tr><td><code>portRateAdjustments</code>, <code>portRateOverrides</code></td><td>Go away: each port has its real rate</td></tr>
+</tbody></table></div>
+
+<h3>8.3 Validity rules</h3>
+<ol>
+  <li><strong>Inclusive dates:</strong> a rate applies when <code>StartDate ≤ reference date ≤ EndDate</code>.</li>
+  <li><strong>Reference date:</strong> whatever <code>DateBasis</code> says. If it's Sailing Date, the calculator must ask for or estimate the sailing; today's date is only an approximation.</li>
+  <li><strong>No overlaps:</strong> for the same carrier, origin, destination, category, tier and condition, two active rates can't have overlapping dates. Enforce it with a script or <code>ExecuteSQL</code> on save.</li>
+  <li><strong>Lookup result:</strong>
+    <ul>
+      <li>0 rates → "Route not available for this date".</li>
+      <li>1 rate → quote.</li>
+      <li>More than 1 → data error; alert the admin and don't quote. If several carriers are intentional, the rule must say which one wins (for example, cheapest or preferred).</li>
+    </ul>
+  </li>
+  <li><strong><code>ValidUntil</code>:</strong> the earliest of the rate's end date, each used surcharge's end date and the commercial window (<code>QuoteValidityDays</code>, for example 15 days).</li>
+  <li><strong>Amendments:</strong> never edit the old rate. Create a new record linked through <code>ParentContractID</code> and set the old one to Superseded. This keeps the history of what was quoted.</li>
+  <li><strong>Never delete:</strong> archive with <code>Status</code>. Old quotes must keep pointing to the rate they used.</li>
+  <li><strong>Alerts:</strong> a scheduled script on FileMaker Server warns 60 and 30 days before a contract or surcharge expires.</li>
+</ol>
+
+<h3>8.4 Lookup example</h3>
+<p>For "Newark → Rio Haina, Passenger Car, Running, estimated sailing January 15, 2027":</p>
+<pre class="code">SELECT r.RateID, r.RateBasis, r.BaseRate, r.EndDate
+FROM RATES r JOIN CONTRACTS c ON c.ContractID = r.ContractID
+WHERE r.OriginPortID      = 'NEWARK_NJ'
+  AND r.DestinationPortID = 'DR_RIO_HAINA'
+  AND r.Category          = 'passenger_car'
+  AND r.Condition IN ('Running', 'Either')
+  AND r.IsActive = 1 AND c.Status = 'Active'
+  AND r.StartDate &lt;= DATE '2027-01-15'
+  AND r.EndDate   &gt;= DATE '2027-01-15'</pre>
+<p>Then look up the <code>SURCHARGES</code> for the same contract (and that rate) valid on the same date, and the DR <code>COUNTRY_RULES</code> for <code>passenger_car</code> valid on that date.</p>
+
+<h3>8.5 Connecting the calculator to FileMaker</h3>
+<ul>
+  <li><strong>FileMaker Data API</strong>, included with FileMaker Server and FileMaker Cloud, lets you query records over REST with JSON.</li>
+  <li><strong>Never put a FileMaker username and password in the web page.</strong> Anyone could read them in the browser. Use a small middle service that holds the credentials, queries FileMaker and returns only the rates needed.</li>
+  <li>Create a <strong>read-only</strong> FileMaker account for the calculator, with a privilege set limited to the rates, surcharges, ports and rules layouts.</li>
+  <li><strong>Simple alternative</strong> while the integration is built: a FileMaker script exports the current rates every night to a JSON file that replaces <code>jms-data.js</code>.</li>
+  <li>When a quote is issued, save it to <code>QUOTES</code> with the rate and surcharge IDs used.</li>
+</ul>
+
+<h3>8.6 Checklist for loading a contract</h3>
+<ul class="check">
+  <li>The signed PDF is attached in <code>ContractPDF</code>.</li>
+  <li><code>ContractNumber</code> and <code>AmendmentNumber</code> match the document.</li>
+  <li><code>StartDate</code>, <code>EndDate</code> and <code>DateBasis</code> match the document.</li>
+  <li>Every port in the contract exists in <code>PORTS</code> with its <code>UNLOCODE</code>.</li>
+  <li>Every origin–destination–category combination has its row in <code>RATES</code>.</li>
+  <li>Every surcharge has its own dates and <code>IncludedInFreight</code> is set correctly.</li>
+  <li>Dimension and weight limits and EV rules are loaded.</li>
+  <li>The overlap script reports no conflicts.</li>
+  <li>A second person reviewed and approved it (<code>ApprovedBy</code>) before it went Active.</li>
+  <li>A test quote in the calculator matches a hand calculation.</li>
+</ul>
+</section>
+
+<!-- 9 -->
+<section id="en-confirm" data-key="confirm">
+<h2>9. Items to Confirm</h2>
+<p>This guide describes what the code does. The points below are legal or commercial rules the code can't prove, and they should be confirmed before being presented as official:</p>
+<ul class="check">
+  <li>Maximum age by country and category, and how each country counts age (customs broker in each country).</li>
+  <li>US export requirements for used vehicles: presenting the title and documents to CBP with the lead time the port requires (generally 72 hours) and EEI filing in AES (freight forwarder or customs advisor).</li>
+  <li>How JMS files its agreements with the FMC, if it acts as an NVOCC (regulatory advisor).</li>
+  <li>Whether <code>doc_fee</code>, <code>broker_margin</code> and THC should be charged to the customer (management).</li>
+  <li>Whether 2% is the correct insurance price and what it covers (insurer).</li>
+  <li>The Schedule B codes the calculator suggests (official Census Bureau search).</li>
+</ul>
+</section>
+
+<!-- 10 -->
+<section id="en-glossary" data-key="glossary">
+<h2>10. Glossary</h2>
+<p>English terms as they appear in the calculator, in contracts or in FileMaker, with the Spanish translation and the meaning. Type to filter in either language.</p>
+<div class="gloss-tools">
+  <input type="search" id="gloss-filter-en" placeholder="Search a term… (e.g. BAF, title, VIN)" aria-label="Filter glossary">
+  <span class="gloss-count" id="gloss-count-en" aria-live="polite"></span>
+</div>
+<div class="tbl"><table class="gloss" id="gloss-en">
+<thead><tr><th>Term</th><th>Spanish</th><th>Meaning</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</section>
+</main>
+</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  // ---------- Glossary data: [English term, Spanish term, meaning (EN), meaning (ES)] ----------
+  var G = [
+    { en: "Shipping and freight", es: "Transporte marítimo y flete", items: [
+      ["Ocean Freight", "Flete marítimo", "The base charge for carrying the cargo by sea, before surcharges.", "El cargo base por transportar la carga por mar, antes de recargos."],
+      ["Surcharges", "Recargos", "Extra charges added on top of the base freight (fuel, terminal, security, documents).", "Cargos adicionales sobre el flete base (combustible, terminal, seguridad, documentos)."],
+      ["Total All-In", "Total con todo incluido", "Ocean freight + surcharges + insurance, as shown in Step 4.", "Flete + recargos + seguro, como se muestra en el Step 4."],
+      ["Flat rate", "Tarifa plana", "One fixed price per unit regardless of size; used for Passenger Car.", "Un precio fijo por unidad sin importar el tamaño; se usa en Passenger Car."],
+      ["BAF (Bunker Adjustment Factor)", "Recargo por combustible", "Surcharge that tracks the ship's fuel cost; it usually changes monthly or quarterly.", "Recargo que sigue el costo del combustible del barco; suele cambiar cada mes o trimestre."],
+      ["LSF (Low Sulphur Fuel)", "Recargo por combustible bajo en azufre", "Surcharge for the cleaner, more expensive fuel required in emission control areas.", "Recargo por el combustible más limpio y caro exigido en zonas de control de emisiones."],
+      ["THC (Terminal Handling Charge)", "Cargo de manejo en terminal", "Fee for moving the cargo inside the port terminal. Can be charged at origin and at destination.", "Cargo por mover la carga dentro de la terminal. Puede cobrarse en origen y en destino."],
+      ["THC/Wheeled", "THC para unidades rodantes", "On-screen label for the terminal fee on vehicles and machinery that roll on and off.", "Etiqueta en pantalla del cargo de terminal para vehículos y maquinaria que entran rodando."],
+      ["SRC (Security Related Charges)", "Cargos de seguridad", "Port and vessel security fees.", "Cargos por seguridad portuaria y del buque."],
+      ["GRI (General Rate Increase)", "Aumento general de tarifas", "A carrier-wide price increase announced with notice.", "Aumento de precios de la naviera anunciado con aviso previo."],
+      ["PSS (Peak Season Surcharge)", "Recargo de temporada alta", "Temporary surcharge during high-demand periods.", "Recargo temporal en épocas de alta demanda."],
+      ["CBM / m³ (Cubic Meter)", "Metro cúbico", "Volume unit used to price cargo by size: length × width × height in meters.", "Unidad de volumen para cobrar por tamaño: largo × ancho × alto en metros."],
+      ["W/M (Weight or Measure)", "Peso o medida", "Pricing rule that charges whichever is greater: metric tons or cubic meters.", "Regla que cobra lo que sea mayor: toneladas métricas o metros cúbicos."],
+      ["Revenue Ton", "Tonelada de flete", "The billing unit under W/M: 1 metric ton or 1 m³, whichever is greater.", "Unidad de cobro en W/M: 1 tonelada métrica o 1 m³, lo que sea mayor."],
+      ["Minimum Charge", "Cargo mínimo", "The lowest amount charged even when the formula comes out lower.", "El monto mínimo que se cobra aunque la fórmula dé menos."],
+      ["RoRo (Roll-on/Roll-off)", "Buque de carga rodada", "Vessel that vehicles drive onto and off of.", "Barco al que los vehículos entran y salen rodando."],
+      ["Flat Rack", "Plataforma abierta", "A container with no roof or sides, for oversized cargo.", "Contenedor sin techo ni paredes para carga sobredimensionada."],
+      ["Breakbulk", "Carga suelta / fraccionada", "Cargo loaded piece by piece by crane, not rolled on or containerized.", "Carga que se sube pieza por pieza con grúa, sin rodar ni contenedor."],
+      ["Non-Running", "No funciona / no operativo", "A vehicle that can't drive on its own; needs forklift or towing and usually costs more.", "Vehículo que no se mueve solo; requiere montacargas o remolque y suele costar más."],
+      ["Lane", "Ruta / corredor", "A specific origin-to-destination pair a carrier serves.", "Un par origen-destino específico que sirve una naviera."],
+      ["POL / POD", "Puerto de carga / Puerto de descarga", "Port of Loading and Port of Discharge.", "Port of Loading (carga) y Port of Discharge (descarga)."],
+      ["Transit Time", "Tiempo de tránsito", "Days at sea from origin to destination.", "Días en el mar desde el origen hasta el destino."],
+      ["Sailing / ETD", "Zarpe / fecha estimada de salida", "The vessel's departure; ETD is Estimated Time of Departure.", "La salida del barco; ETD es la fecha estimada de salida."],
+      ["Booking", "Reserva", "Space reserved on a specific sailing.", "Espacio reservado en un zarpe específico."],
+      ["Bill of Lading (B/L)", "Conocimiento de embarque", "The carrier's receipt and contract of carriage for the cargo; also proof of ownership in transit.", "El recibo y contrato de transporte de la naviera; también prueba de propiedad en tránsito."],
+      ["Dock Receipt", "Recibo de muelle", "Document issued when the terminal receives the cargo.", "Documento que emite la terminal al recibir la carga."],
+      ["Free Time", "Tiempo libre", "Days the cargo can stay at the terminal without storage charges.", "Días que la carga puede quedarse en la terminal sin cobro de almacenaje."],
+      ["Demurrage / Storage", "Sobreestadía / almacenaje", "Charge for cargo left at the terminal beyond free time.", "Cobro por carga que se queda en la terminal después del tiempo libre."],
+      ["Carrier", "Naviera / transportista", "The shipping line that operates the vessel.", "La línea naviera que opera el barco."],
+      ["NVOCC", "Transportista sin buque propio", "Non-Vessel Operating Common Carrier: sells ocean transport without owning ships.", "Non-Vessel Operating Common Carrier: vende transporte marítimo sin tener barcos."],
+      ["Freight Forwarder", "Agente de carga / transitario", "Arranges shipments and documents on behalf of the shipper.", "Organiza envíos y documentos en nombre del exportador."],
+      ["SCAC", "Código SCAC", "Standard Carrier Alpha Code: 2–4 letter code that identifies a carrier.", "Standard Carrier Alpha Code: código de 2 a 4 letras que identifica a un transportista."],
+      ["Lithium Battery (UN3171)", "Batería de litio", "Battery-powered vehicles are classed as dangerous goods (Class 9) for sea transport and may need extra handling.", "Los vehículos con batería se clasifican como mercancía peligrosa (Clase 9) en transporte marítimo y pueden requerir manejo especial."]
+    ]},
+    { en: "Contracts", es: "Contratos", items: [
+      ["Service Contract", "Contrato de servicio", "Agreement between a shipper and an ocean carrier with set rates and a volume commitment; filed with the FMC.", "Acuerdo entre un exportador y una naviera con tarifas fijas y un compromiso de volumen; se registra ante la FMC."],
+      ["NSA (NVOCC Service Arrangement)", "Acuerdo de servicio de NVOCC", "The NVOCC equivalent of a service contract.", "El equivalente de un contrato de servicio para un NVOCC."],
+      ["Published Tariff", "Tarifa publicada", "A carrier's or NVOCC's public price list.", "La lista pública de precios de una naviera o NVOCC."],
+      ["Spot Quote", "Cotización puntual", "A one-time price for a single shipment, outside a contract.", "Precio de una sola vez para un envío, fuera de contrato."],
+      ["Amendment", "Enmienda", "A change to an existing contract; gets its own number and dates.", "Un cambio a un contrato existente; tiene su propio número y fechas."],
+      ["StartDate / Effective Date", "Fecha de inicio / vigencia", "First day a contract, rate or surcharge applies.", "Primer día en que aplica un contrato, tarifa o recargo."],
+      ["EndDate / Expiration Date", "Fecha de fin / vencimiento", "Last day a contract, rate or surcharge applies.", "Último día en que aplica un contrato, tarifa o recargo."],
+      ["DateBasis", "Base de fecha", "Which date decides the applicable rate: sailing, terminal receipt or booking.", "Qué fecha decide la tarifa aplicable: zarpe, recepción en terminal o reserva."],
+      ["Valid Until", "Válida hasta", "Last day a quote can be accepted at the quoted price.", "Último día en que se puede aceptar una cotización al precio dado."],
+      ["Overlap", "Traslape", "Two active rates for the same lane and category with dates that cross; must be prevented.", "Dos tarifas activas para la misma ruta y categoría con fechas que se cruzan; debe evitarse."],
+      ["Superseded", "Reemplazado", "Status of a contract or rate replaced by a newer amendment.", "Estado de un contrato o tarifa reemplazado por una enmienda más nueva."],
+      ["MQC (Minimum Quantity Commitment)", "Compromiso de volumen mínimo", "The volume the shipper promises to ship during the contract term.", "El volumen que el exportador se compromete a enviar durante el contrato."],
+      ["Liability Limit", "Límite de responsabilidad", "The most the carrier pays for loss or damage. Under US law (COGSA) the default is $500 per package or customary freight unit.", "Lo máximo que paga la naviera por pérdida o daño. Según la ley de EE. UU. (COGSA) el valor por defecto es $500 por bulto o unidad de flete."],
+      ["Declared Value", "Valor declarado", "The cargo value the customer states; the calculator charges 2% of it as insurance.", "El valor de la carga que indica el cliente; la calculadora cobra el 2 % como seguro."],
+      ["Insurance", "Seguro", "Coverage for loss or damage in transit, beyond the carrier's liability.", "Cobertura por pérdida o daño en tránsito, más allá de la responsabilidad de la naviera."]
+    ]},
+    { en: "Vehicle and VIN", es: "Vehículo y VIN", items: [
+      ["VIN (Vehicle Identification Number)", "Número de identificación vehicular", "17-character code that identifies a vehicle. Never uses the letters I, O or Q.", "Código de 17 caracteres que identifica un vehículo. Nunca usa las letras I, O ni Q."],
+      ["WMI (positions 1–3)", "Identificador mundial del fabricante", "World Manufacturer Identifier: country and manufacturer.", "World Manufacturer Identifier: país y fabricante."],
+      ["VDS (positions 4–8)", "Sección descriptiva del vehículo", "Vehicle Descriptor Section: model, body, engine and restraints as defined by the manufacturer.", "Vehicle Descriptor Section: modelo, carrocería, motor y sistemas de seguridad según el fabricante."],
+      ["Check Digit (position 9)", "Dígito verificador", "Calculated from the other 16 characters to catch typos; 0–9 or X.", "Se calcula con los otros 16 caracteres para detectar errores de tipeo; 0–9 o X."],
+      ["VIS (positions 10–17)", "Sección de identificación del vehículo", "Vehicle Identifier Section: model year (10), plant (11) and serial number.", "Vehicle Identifier Section: año modelo (10), planta (11) y número de serie."],
+      ["Model Year", "Año modelo", "The year the manufacturer assigns to the model; may differ from the build year.", "El año que el fabricante asigna al modelo; puede no coincidir con el año de fabricación."],
+      ["Make / Model", "Marca / Modelo", "Manufacturer brand and model name.", "Marca del fabricante y nombre del modelo."],
+      ["Body Class", "Tipo de carrocería", "NHTSA's body description (Sedan, Pickup, Sport Utility Vehicle, Bus…).", "Descripción de carrocería de NHTSA (Sedan, Pickup, Sport Utility Vehicle, Bus…)."],
+      ["Vehicle Type", "Tipo de vehículo", "NHTSA's vehicle category (Passenger Car, Truck, MPV, Bus, Incomplete Vehicle…).", "Categoría de vehículo de NHTSA (Passenger Car, Truck, MPV, Bus, Incomplete Vehicle…)."],
+      ["SUV (Sport Utility Vehicle)", "Vehículo utilitario deportivo", "Triggers the SUV rate tier in the calculator.", "Activa el nivel de tarifa SUV en la calculadora."],
+      ["MPV (Multipurpose Passenger Vehicle)", "Vehículo de pasajeros multipropósito", "NHTSA type that covers most SUVs and minivans; also triggers the SUV rate.", "Tipo de NHTSA que incluye la mayoría de SUV y minivanes; también activa la tarifa SUV."],
+      ["Incomplete Vehicle", "Vehículo incompleto", "A chassis that a second company finishes (for example a box truck); requires dimensions.", "Un chasis que termina otra empresa (por ejemplo un camión de caja); requiere dimensiones."],
+      ["GVWR (Gross Vehicle Weight Rating)", "Peso bruto vehicular nominal", "Maximum loaded weight set by the manufacturer.", "Peso máximo cargado que fija el fabricante."],
+      ["GVWR Class", "Clase de GVWR", "Weight band from Class 1 (light) to Class 8 (heavy).", "Rango de peso de la Clase 1 (liviano) a la Clase 8 (pesado)."],
+      ["Displacement (cc / L)", "Cilindrada", "Engine size in cubic centimeters or liters; used for Schedule B.", "Tamaño del motor en centímetros cúbicos o litros; se usa para el Schedule B."],
+      ["Fuel Type", "Tipo de combustible", "Gasoline, diesel, electric, hybrid or plug-in hybrid.", "Gasolina, diésel, eléctrico, híbrido o híbrido enchufable."],
+      ["EV / HEV / PHEV", "Eléctrico / Híbrido / Híbrido enchufable", "Electric Vehicle, Hybrid Electric Vehicle, Plug-in Hybrid Electric Vehicle.", "Vehículo eléctrico, vehículo híbrido, vehículo híbrido enchufable."],
+      ["Plant Country", "País de fabricación", "Country of the assembly plant, from the VIN.", "País de la planta de ensamblaje, según el VIN."],
+      ["Semi-Tractor (Day Cab / Sleeper)", "Tracto camión (cabina sencilla / dormitorio)", "Truck that pulls a trailer; listed under Cargo Type.", "Camión que remolca un tráiler; aparece en Cargo Type."]
+    ]},
+    { en: "Customs and regulatory", es: "Aduanas y regulación", items: [
+      ["NHTSA", "Administración Nacional de Seguridad del Tráfico en Carreteras", "US federal highway safety agency; publishes VIN decoding data.", "Agencia federal de seguridad vial de EE. UU.; publica los datos para decodificar VIN."],
+      ["vPIC", "Catálogo de información de productos de NHTSA", "NHTSA's free public VIN decoding service used by the calculator.", "El servicio público y gratuito de NHTSA que usa la calculadora para decodificar VIN."],
+      ["49 CFR Part 565", "49 CFR Parte 565", "The US regulation that defines VIN structure and requires manufacturers to report it to NHTSA.", "La norma de EE. UU. que define la estructura del VIN y obliga a los fabricantes a reportarla a NHTSA."],
+      ["CBP (Customs and Border Protection)", "Aduanas y Protección Fronteriza de EE. UU.", "US customs agency; inspects vehicle titles and documents before export.", "La aduana de EE. UU.; revisa títulos y documentos del vehículo antes de exportar."],
+      ["CBP Port Code (Schedule D)", "Código de puerto CBP", "4-digit code for US ports, e.g. 4601 for Newark.", "Código de 4 dígitos de puertos de EE. UU., por ejemplo 4601 para Newark."],
+      ["Schedule K", "Schedule K (puertos extranjeros)", "5-digit code for foreign ports used in US trade filings, e.g. 24741 for Rio Haina.", "Código de 5 dígitos de puertos extranjeros usado en declaraciones de EE. UU., por ejemplo 24741 para Río Haina."],
+      ["Schedule B", "Código Schedule B", "10-digit US export classification code, based on the international HS code.", "Código de 10 dígitos para clasificar exportaciones de EE. UU., basado en el código SA internacional."],
+      ["HS Code", "Código del Sistema Armonizado (SA)", "International 6-digit product classification shared by all customs agencies.", "Clasificación internacional de productos de 6 dígitos que usan todas las aduanas."],
+      ["HTS", "Arancel armonizado de EE. UU.", "The US import classification; Schedule B is its export counterpart.", "La clasificación de importación de EE. UU.; el Schedule B es su equivalente de exportación."],
+      ["AES (Automated Export System)", "Sistema automatizado de exportación", "The system where export filings (EEI) are submitted, through ACE.", "El sistema donde se registran las declaraciones de exportación (EEI), por medio de ACE."],
+      ["ACE", "Entorno comercial automatizado", "CBP's main electronic trade portal.", "El portal electrónico principal de comercio de CBP."],
+      ["EEI (Electronic Export Information)", "Información electrónica de exportación", "The export declaration filed in AES; required for used vehicles.", "La declaración de exportación registrada en AES; se exige para vehículos usados."],
+      ["ITN (Internal Transaction Number)", "Número de transacción interno", "Confirmation number AES returns once the EEI is accepted.", "Número de confirmación que devuelve AES cuando acepta la EEI."],
+      ["Title", "Título de propiedad", "State document proving ownership; the original is required to export.", "Documento estatal que prueba la propiedad; se requiere el original para exportar."],
+      ["Lien", "Gravamen", "A lender's claim on the vehicle; must be released before export.", "Un derecho de un prestamista sobre el vehículo; debe liberarse antes de exportar."],
+      ["Salvage", "Pérdida total / salvamento", "A vehicle declared a total loss by an insurer.", "Vehículo declarado pérdida total por una aseguradora."],
+      ["NMVTIS", "Sistema nacional de información de títulos", "National Motor Vehicle Title Information System: title, salvage and total-loss history.", "National Motor Vehicle Title Information System: historial de títulos, salvamento y pérdida total."],
+      ["NICB VINCheck", "Consulta VINCheck de NICB", "Free check of theft and total-loss records from the National Insurance Crime Bureau.", "Consulta gratuita de robo y pérdida total del National Insurance Crime Bureau."],
+      ["FMC (Federal Maritime Commission)", "Comisión Marítima Federal", "US agency that regulates ocean shipping, carriers and NVOCCs.", "Agencia de EE. UU. que regula el transporte marítimo, las navieras y los NVOCC."],
+      ["UN/LOCODE", "Código UN/LOCODE", "5-character international location code, e.g. DOHAI for Rio Haina.", "Código internacional de 5 caracteres de un lugar, por ejemplo DOHAI para Río Haina."],
+      ["ISO Country Code", "Código ISO de país", "Standard 2-letter country code. Note: the calculator data uses DR for the Dominican Republic, but the ISO code is DO; use DO in FileMaker.", "Código de país estándar de 2 letras. Nota: los datos de la calculadora usan DR para República Dominicana, pero el código ISO es DO; use DO en FileMaker."],
+      ["Age Limit", "Límite de antigüedad", "Maximum vehicle age a destination country allows for import.", "Antigüedad máxima que permite un país de destino para importar un vehículo."]
+    ]},
+    { en: "Calculator", es: "Calculadora", items: [
+      ["Category", "Categoría", "Passenger Car, Truck / Van, Bus / Coach or High and Heavy; chosen in Step 1.", "Passenger Car, Truck / Van, Bus / Coach o High and Heavy; se elige en el Step 1."],
+      ["High and Heavy", "Maquinaria pesada", "Industry term for construction, mining and agricultural machinery and other large rolling cargo.", "Término de la industria para maquinaria de construcción, minería y agricultura y otra carga rodante grande."],
+      ["Cargo Type", "Tipo de carga", "Specific equipment chosen under High and Heavy.", "Equipo específico que se elige en High and Heavy."],
+      ["Rate Tier", "Nivel de tarifa", "Which price rule was used: FLAT, SEDAN, SUV, CBM or W/M.", "Qué regla de precio se usó: FLAT, SEDAN, SUV, CBM o W/M."],
+      ["Route Key", "Clave de ruta", "Internal name of a rate block, e.g. NJ_TO_DR.", "Nombre interno de un bloque de tarifas, por ejemplo NJ_TO_DR."],
+      ["Adjustment Factor", "Factor de ajuste", "Artificial 0.1–0.9 tweak derived from port names; not a real rate.", "Ajuste artificial de 0.1 a 0.9 calculado con los nombres de los puertos; no es una tarifa real."],
+      ["Rate Override", "Excepción de tarifa", "An exact value that replaces the calculated rate for one origin and port.", "Un valor exacto que reemplaza la tarifa calculada para un origen y un puerto."],
+      ["Manual Review", "Revisión manual", "Cases the calculator won't price automatically (Special Equipment).", "Casos que la calculadora no cotiza sola (Special Equipment)."],
+      ["Step Gating", "Bloqueo por pasos", "Each step stays locked until the previous step is complete.", "Cada paso queda bloqueado hasta completar el anterior."],
+      ["Dimensions Unit", "Unidad de medida", "Inches or Feet toggle for length, width and height.", "Selector de pulgadas o pies para largo, ancho y alto."],
+      ["Estimated Cubic Meters", "Metros cúbicos estimados", "Volume calculated live from the dimensions entered.", "Volumen calculado al momento con las dimensiones ingresadas."],
+      ["ErrorCode / ErrorText", "Código / texto de error", "NHTSA fields that say whether the VIN decoded cleanly (0) or had problems.", "Campos de NHTSA que indican si el VIN se decodificó limpio (0) o tuvo problemas."],
+      ["SuggestedVIN", "VIN sugerido", "NHTSA's guess at the correct VIN when the one entered has errors.", "La propuesta de NHTSA del VIN correcto cuando el ingresado tiene errores."],
+      ["DEBUG_PRICING", "Depuración de precios", "Setting that prints every calculation to the browser console.", "Parámetro que imprime cada cálculo en la consola del navegador."]
+    ]},
+    { en: "FileMaker Pro", es: "FileMaker Pro", items: [
+      ["Table", "Tabla", "A set of records of one kind, e.g. CONTRACTS.", "Un conjunto de registros de un tipo, por ejemplo CONTRACTS."],
+      ["Field", "Campo", "One piece of data in a record, e.g. StartDate.", "Un dato dentro de un registro, por ejemplo StartDate."],
+      ["Record", "Registro", "One row in a table, e.g. one contract.", "Una fila de una tabla, por ejemplo un contrato."],
+      ["Layout", "Formato / presentación", "A screen or view of a table's fields; the Data API reads through layouts.", "Una pantalla o vista de los campos de una tabla; la Data API lee a través de layouts."],
+      ["Relationship", "Relación", "Link between tables through matching key fields.", "Enlace entre tablas por medio de campos clave que coinciden."],
+      ["Primary Key / Foreign Key", "Clave primaria / clave foránea", "The unique ID of a record / a field that points to another table's ID.", "El ID único de un registro / un campo que apunta al ID de otra tabla."],
+      ["UUID / Get(UUID)", "Identificador único universal", "FileMaker function that generates a unique ID for each new record.", "Función de FileMaker que genera un ID único para cada registro nuevo."],
+      ["Value List", "Lista de valores", "Fixed list of allowed choices for a field, e.g. Status values.", "Lista fija de opciones permitidas en un campo, por ejemplo los valores de Status."],
+      ["Field Validation", "Validación de campo", "Rules a field must meet before a record is saved (not empty, unique, range, calculation).", "Reglas que un campo debe cumplir antes de guardar (no vacío, único, rango, cálculo)."],
+      ["Auto-Enter", "Ingreso automático", "Values FileMaker fills in automatically, such as creation date or account name.", "Valores que FileMaker llena solo, como fecha de creación o cuenta del usuario."],
+      ["Calculation Field", "Campo de cálculo", "Field whose value comes from a formula.", "Campo cuyo valor sale de una fórmula."],
+      ["Container Field", "Campo contenedor", "Field that stores a file such as the signed contract PDF.", "Campo que guarda un archivo, como el PDF del contrato firmado."],
+      ["Script", "Script / guion", "A saved sequence of FileMaker steps.", "Una secuencia guardada de pasos de FileMaker."],
+      ["Script Trigger", "Disparador de script", "Runs a script automatically on an event, such as saving a record.", "Ejecuta un script automáticamente ante un evento, como guardar un registro."],
+      ["Scheduled Script", "Script programado", "A script FileMaker Server runs on a schedule, e.g. expiry alerts.", "Un script que FileMaker Server ejecuta en horario fijo, por ejemplo alertas de vencimiento."],
+      ["ExecuteSQL", "ExecuteSQL", "FileMaker function that runs a read-only SQL query; useful for overlap checks.", "Función de FileMaker que ejecuta una consulta SQL de solo lectura; útil para revisar traslapes."],
+      ["Privilege Set", "Conjunto de privilegios", "Defines what an account can see and change.", "Define qué puede ver y cambiar una cuenta."],
+      ["FileMaker Data API", "API de datos de FileMaker", "REST interface to read and write FileMaker records as JSON.", "Interfaz REST para leer y escribir registros de FileMaker en JSON."],
+      ["FileMaker Server / Cloud", "FileMaker Server / Cloud", "The hosted version of FileMaker that serves the database to users and the Data API.", "La versión alojada de FileMaker que sirve la base de datos a los usuarios y a la Data API."],
+      ["JSON", "JSON", "Text format for data exchange between the calculator and FileMaker.", "Formato de texto para intercambiar datos entre la calculadora y FileMaker."]
+    ]}
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function renderGloss(lang) {
+    var body = document.querySelector("#gloss-" + lang + " tbody");
+    var html = "";
+    G.forEach(function (grp) {
+      html += '<tr class="grp"><td colspan="3">' + esc(lang === "en" ? grp.en : grp.es + " · " + grp.en) + "</td></tr>";
+      grp.items.forEach(function (it) {
+        var def = lang === "en" ? it[2] : it[3];
+        html += '<tr class="row" data-s="' + esc((it[0] + " " + it[1] + " " + it[2] + " " + it[3]).toLowerCase()) + '"><td>' + esc(it[0]) + "</td><td>" + esc(it[1]) + "</td><td>" + esc(def) + "</td></tr>";
+      });
+    });
+    body.innerHTML = html;
+    countGloss(lang);
+  }
+  function countGloss(lang) {
+    var rows = document.querySelectorAll("#gloss-" + lang + " tr.row");
+    var shown = 0;
+    rows.forEach(function (r) { if (!r.hidden) shown++; });
+    document.getElementById("gloss-count-" + lang).textContent = lang === "en" ? shown + " of " + rows.length + " terms" : shown + " de " + rows.length + " términos";
+  }
+  function filterGloss(lang, q) {
+    q = q.trim().toLowerCase();
+    var body = document.querySelector("#gloss-" + lang + " tbody");
+    var grpRow = null, grpHas = false;
+    Array.prototype.forEach.call(body.rows, function (r) {
+      if (r.classList.contains("grp")) {
+        if (grpRow) grpRow.hidden = !grpHas;
+        grpRow = r; grpHas = false;
+      } else {
+        var match = !q || r.getAttribute("data-s").indexOf(q) !== -1;
+        r.hidden = !match;
+        if (match) grpHas = true;
+      }
+    });
+    if (grpRow) grpRow.hidden = !grpHas;
+    countGloss(lang);
+  }
+  ["es", "en"].forEach(function (l) {
+    renderGloss(l);
+    document.getElementById("gloss-filter-" + l).addEventListener("input", function (e) { filterGloss(l, e.target.value); });
+  });
+
+  // ---------- Language toggle ----------
+  var blocks = { es: document.getElementById("block-es"), en: document.getElementById("block-en") };
+  var buttons = { es: document.getElementById("btn-es"), en: document.getElementById("btn-en") };
+  var current = "es";
+
+  function currentSectionKey() {
+    var secs = blocks[current].querySelectorAll("section[data-key]");
+    var key = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 140) key = s.getAttribute("data-key"); });
+    return key;
+  }
+  function setLang(lang, keepPlace) {
+    if (lang !== "es" && lang !== "en") lang = "es";
+    var key = keepPlace ? currentSectionKey() : null;
+    current = lang;
+    ["es", "en"].forEach(function (l) {
+      var on = l === lang;
+      blocks[l].classList.toggle("is-off", !on);
+      if (on) blocks[l].removeAttribute("aria-hidden"); else blocks[l].setAttribute("aria-hidden", "true");
+      if ("inert" in blocks[l]) blocks[l].inert = !on;
+      buttons[l].setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("jms-guide-lang", lang); } catch (e) {}
+    if (key) {
+      var target = blocks[lang].querySelector('section[data-key="' + key + '"]');
+      if (target) target.scrollIntoView({ block: "start" });
+    }
+  }
+  buttons.es.addEventListener("click", function () { setLang("es", true); });
+  buttons.en.addEventListener("click", function () { setLang("en", true); });
+
+  function langFromHash() {
+    var h = (location.hash || "").replace("#", "");
+    if (h === "en" || h.indexOf("en-") === 0) return "en";
+    if (h === "es" || h.indexOf("es-") === 0) return "es";
+    return null;
+  }
+  var initial = langFromHash();
+  if (!initial) { try { initial = localStorage.getItem("jms-guide-lang"); } catch (e) {} }
+  setLang(initial || "es", false);
+  window.addEventListener("hashchange", function () { var l = langFromHash(); if (l && l !== current) setLang(l, false); });
+})();
+</script>
