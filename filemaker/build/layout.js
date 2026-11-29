@@ -50,14 +50,20 @@ const css = (o) => {
     const hov = box({ ...o, bg: o.hoverBg || o.bg });
     s += rule("hover", hov) + rule("pressed", hov);
   }
-  if (o.phColor) s += rule("normal", []).replace(".self", ".placeholder").replace("{\n\t\n}", `{\n\tcolor: ${rgba(o.phColor)};\n}`);
-  // Fields drawn inside a separate box rect: no theme focus outline of their own (the web input has none either).
-  if (o.plainFocus) {
-    const none = [...SIDES.map((d) => `border-${d}-color: rgba(0%,0%,0%,0);`), ...SIDES.map((d) => `border-${d}-style: none;`), ...SIDES.map((d) => `border-${d}-width: 0pt;`)];
-    s += rule("focus", [...none, "box-shadow: none;", "outline-style: none;", "outline-width: 0pt;"]);
-    s += `self:focus .inner_border\n{\n\t${none.join("\n\t")}\n}\nself:focus .baseline\n{\n\t${none.join("\n\t")}\n}\n`;
+  if (o.field) {
+    // FileMaker insets field text with ".text" margins (theme: 0.4em 0.5em 0.3em 0.5em, plus 11pt top padding on
+    // focus), not with padding, so the web's px-4 etc. go there.
+    const m = o.inset || [0, 0, 0, 0];
+    const margins = SIDES.map((d, i) => `margin-${d}: ${m[i]}pt;`);
+    s += `self:normal .text\n{\n\t${margins.join("\n\t")}\n}\nself:focus .text\n{\n\tpadding-top: 0pt;\n\t${margins.join("\n\t")}\n}\n`;
+    s += rule("hover", box(o)); // the theme adds a grey 1pt border on hover; the web has none
+    if (o.phColor) s += `self:placeholder .self\n{\n\tcolor: ${rgba(o.phColor)};\n}\n`;
+    // Web: input:focus, select:focus { border-color: #ff6b35; box-shadow: 0 0 0 3px rgba(255,107,53,.12) }.
+    // An input without a border of its own (inside an icon box) only shows the ring.
+    const ring = "box-shadow: 0pt 0pt 0pt 3pt rgba(100%,41.96%,20.78%,0.12);";
+    if (!o.focus) s += rule("focus", box(o)); // display-only fields: no theme focus outline
+    else s += rule("focus", o.border ? [...SIDES.map((d) => `border-${d}-color: ${rgba(C.orange)};`), ring] : [...box(o), ring]);
   }
-  if (o.focus) s += rule("focus", SIDES.map((d) => `border-${d}-color: ${rgba(C.orange)};`).concat(["box-shadow: 0pt 0pt 0pt 3pt rgba(100%,41.96%,20.78%,0.12);"]));
   return s;
 };
 
@@ -65,7 +71,9 @@ const css = (o) => {
 const B = (t, l, b, r) => `<Bounds top="${t}" left="${l}" bottom="${b}" right="${r}"/>`;
 const styles = (o) => `<Styles><LocalCSS>${x(css(o))}</LocalCSS></Styles>`;
 const charStyle = (o) => `<CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="${FACE[o.weight || 400]}">${FONT}</Font-family><Font-size>${o.size || 14}</Font-size><Face>${(o.weight || 400) >= 700 ? 1 : 0}</Face><Color>${o.color || C.black}</Color></CharacterStyle>`;
-const ext = (o) => `<ExtendedAttributes fontHeight="${o.size || 14}" graphicFormat="5">${charStyle(o)}</ExtendedAttributes>`;
+// Whole number with a comma every three digits, like the web's formatWholeNumberWithCommas().
+const NUM_THOUSANDS = '<NumFormat flags="10" charStyle="0" negativeStyle="0" currencySymbol="#" thousandsSep="44" decimalPoint="46" negativeColor="#DD000000" decimalDigits="0" trueString="Yes" falseString="No"/>';
+const ext = (o) => `<ExtendedAttributes fontHeight="${o.size || 14}" graphicFormat="5">${o.thousands ? NUM_THOUSANDS : ""}${charStyle(o)}</ExtendedAttributes>`;
 const runs = (text, o) => `<CharacterStyleVector><Style><Data>${x(text)}</Data>${charStyle(o)}</Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>${x(text)}</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector>`;
 const hide = (c) => c ? `<HideCondition findMode="False"><Calculation>${cdata(c)}</Calculation></HideCondition>` : "";
 const placeholder = (p) => p ? `<PlaceholderText findMode="False"><Calculation>${cdata(JSON.stringify(p))}</Calculation></PlaceholderText>` : "";
@@ -76,7 +84,7 @@ const VLID = { "Cargo Types": 4, "Origin Ports": 7, "Destination Ports": 8, "Des
 const field = (t, l, b, r, name, o = {}, h) => {
   const [tbl, fld] = name.split("::");
   return `<Object type="Field" key="0" LabelKey="0" flags="0" rotation="0">${B(t, l, b, r)}<FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="${o.display || 0}" quickFind="1" pictFormat="5"><Name>${name}</Name>${o.vl ? `<ValueList>${x(o.vl)}</ValueList>` : ""}${ext(o)}` +
-    `${styles({ valign: "center", ...o })}${placeholder(o.placeholder)}` +
+    `${styles({ valign: "center", ...o, field: true, pad: [0, 0, 0, 0] })}${placeholder(o.placeholder)}` +
     `<DDRInfo><Field name="${fld}" id="0" repetition="1" maxRepetition="1" table="${tbl}"/>${o.vl ? `<ValueList name="${x(o.vl)}" id="${VLID[o.vl]}"/>` : ""}</DDRInfo></FieldObj>${hide(h)}</Object>`;
 };
 const button = (t, l, b, r, label, step, o = {}, h) => `<Object type="Button" key="0" LabelKey="0" flags="0" rotation="0">${B(t, l, b, r)}<TextObj flags="2">${ext(o)}${styles({ valign: "center", ...o, button: true })}${runs(label, o)}</TextObj><ButtonObj buttonFlags="0" iconSize="8" displayType="0">${step || ""}</ButtonObj>${hide(h)}</Object>`;
@@ -95,7 +103,7 @@ const dim = (t, l, b, r, alpha, h) => button(t, l, b, r, "", "", { bg: C.white, 
 const webviewer = (t, l, b, r, calc) => `<Object type="ExternalObject" key="0" LabelKey="0" flags="0" rotation="0">${B(t, l, b, r)}<ExternalObj typeID="WEBV" typeIndex="0" externalFlagSet="32801"><Calculation index="0">${cdata(calc)}</Calculation></ExternalObj></Object>`;
 
 const setField = (fld, v) => `<Step enable="True" id="76" name="Set Field"><Calculation>${cdata(JSON.stringify(v))}</Calculation><Field table="QUOTES" id="0" name="${fld}"/></Step>`;
-const perform = (n) => `<Step enable="True" id="1" name="Perform Script"><CurrentScript value="Pause"/><Calculation><![CDATA[""]]></Calculation><Script id="0" name="${x(n)}"/></Step>`;
+const perform = (n, param = '""') => `<Step enable="True" id="1" name="Perform Script"><CurrentScript value="Pause"/><Calculation>${cdata(param)}</Calculation><Script id="0" name="${x(n)}"/></Step>`;
 
 // ---------- web building blocks ----------
 const Q = "QUOTES::";
@@ -105,16 +113,15 @@ const sectionHead = (y, n, title, desc, h) => [
   text(y + 16, 24, y + 48, 696, title, { size: 24, weight: 700, color: C.navy }, h),
   text(y + 48, 24, y + 68, 696, desc, { size: 14, color: C.s500 }, h),
 ];
-// <input class="border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700">
-const inputStyle = (o = {}) => ({ bg: o.bg, border: C.s100, bw: 2, radius: 12, pad: [0, 14, 0, o.padL ?? 14], size: 14, weight: 600, color: C.s700, focus: true, phColor: "#9CA3AF", ...o });
-const input = (t, l, r, name, ph, o = {}, h) => boxed(t, l, r, name, 18, { placeholder: ph, ...o }, h);
-// <div class="flex items-center border-2 ... px-4 py-3"><icon class="text-slate-400 mr-3"><select>
-// FileMaker ignores padding-left on pop-up menus, so the box (border, background, radius) is a rect and the pop-up
-// itself is transparent and starts where the web text starts (after the icon, or at px-4).
-// Edit boxes ignore it too, so they use the same box + transparent field (FileMaker's own text inset: 8pt pop-up, 6pt edit box).
+// <input class="border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700">:
+// text starts after the 2pt border and px-4 (16pt).
+const inputStyle = (o = {}) => ({ bg: o.bg, border: C.s100, bw: 2, radius: 12, inset: [0, 18, 0, 18], size: 14, weight: 600, color: C.s700, focus: true, phColor: "#9CA3AF", ...o });
+const input = (t, l, r, name, ph, o = {}, h) => field(t, l, t + 48, r, name, inputStyle({ placeholder: ph, ...o }), h);
+// <div class="flex items-center border-2 border-slate-100 rounded-xl px-4 py-3"><icon class="mr-3"><select|input class="w-full bg-transparent">:
+// the box is a rect, and the field is the borderless select/input after the icon (so its focus ring sits where the web's does).
 const boxed = (t, l, r, name, textL, o = {}, h) => [
   rect(t, l, t + 48, r, { bg: o.bg, border: C.s100, bw: 2, radius: 12 }, h),
-  field(t + 2, l + textL - (o.display === 2 ? 8 : 6), t + 46, r - 2, name, inputStyle({ phColor: "#9CA3AF", ...o, border: null, bw: 0, radius: 0, bg: null, focus: false, plainFocus: true, padL: 0 }), h),
+  field(t + 12, l + textL, t + 36, r - 18, name, inputStyle({ ...o, border: null, bw: 0, radius: 0, bg: null, inset: [0, 0, 0, 0] }), h),
 ];
 const popup = (t, l, r, name, vl, ph, textL, o = {}, h) => boxed(t, l, r, name, textL, { ...o, display: 2, vl, placeholder: ph, phColor: C.s700 }, h);
 const select = (t, l, r, name, vl, ph, ic, h) => [
@@ -142,11 +149,11 @@ const dimsGrid = (t, l, r, h) => {
     const [a, b] = col(i);
     out.push(eyebrow(t, a, b, `${n} (in)`, C.s500).replace("</Object>", hide(any(`${Q}DimensionsUnit = "Feet"`, h)) + "</Object>"));
     out.push(eyebrow(t, a, b, `${n} (ft)`, C.s500).replace("</Object>", hide(any(`${Q}DimensionsUnit ≠ "Feet"`, h)) + "</Object>"));
-    out.push(...input(t + 24, a, b, `${Q}Dim${n}`, "0", {}, h));
+    out.push(input(t + 24, a, b, `${Q}Dim${n}`, "0", {}, h));
   });
   const [a, b] = col(3);
   out.push(eyebrow(t, a, b, "Weight (lbs)", C.s500).replace("</Object>", hide(h) + "</Object>"));
-  out.push(...input(t + 24, a, b, `${Q}WeightLbs`, "0", {}, h));
+  out.push(input(t + 24, a, b, `${Q}WeightLbs`, "0", { thousands: true }, h));
   return out;
 };
 const cbmBox = (t, l, r, bg, h) => [
@@ -194,14 +201,14 @@ o.push(...sectionHead(S1, 1, "Quick Start", "Choose your route and cargo categor
 o.push(eyebrow(236, 24, 696, "Category"));
 [["Passenger Car", "car"], ["Truck / Van", "truck"], ["Bus / Coach", "bus"], ["High and Heavy", "construction"]].forEach(([label, ic], i) => {
   const t = i < 2 ? 260 : 316, l = i % 2 ? 364 : 24, r = l + 332, b = t + 48;
-  const step = setField("Category", label);
+  const step = perform("Category · Choose", JSON.stringify(label));
   o.push(rect(t, l, b, r, { border: C.s100, bw: 2, radius: 12 }));
   o.push(rect(t, l, b, r, { bg: C.o50, border: C.orange, bw: 2, radius: 12, shadow: "0pt 10pt 25pt -5pt rgba(100%,41.96%,20.78%,0.12)" }, `${Q}Category ≠ "${label}"`));
   o.push(icon(t + 17, l + 18, 14, ic, C.orange));
   o.push(button(t, l, b, r, label, step, { pad: [0, 18, 0, 40], align: "left", size: 14, weight: 600, color: C.s600 }));
 });
 o.push(eyebrow(380, 24, 237, "Origin Port"), eyebrow(380, 253, 466, "Destination Country"), eyebrow(380, 482, 696, "Destination Port"));
-o.push(...select(404, 24, 237, `${Q}OriginPortID`, "Origin Ports", "Select origin", "map-pin"));
+o.push(...select(404, 24, 237, `${Q}OriginPort`, "Origin Ports", "Select origin", "map-pin"));
 o.push(...select(404, 253, 466, `${Q}DestinationCountryCode`, "Destination Countries", "Select country", "globe"));
 o.push(...select(404, 482, 696, `${Q}DestinationPortID`, "Destination Ports", "Select port", "anchor"));
 
@@ -238,9 +245,9 @@ o.push(...alertBox(836, 45, 675, "This is not a passenger vehicle. Please enter 
 // machinery-details (High and Heavy)
 const notMach = notState("mach", "machDesc", "machAlert");
 o.push(eyebrow(576, 24, 696, "Cargo Type", C.s500).replace("</Object>", hide(notMach) + "</Object>"));
-o.push(...popup(600, 24, 696, `${Q}CargoType`, "Cargo Types", "Select cargo type", 18, { bg: C.white }, notMach));
+o.push(field(600, 24, 648, 696, `${Q}CargoType`, inputStyle({ bg: C.white, display: 2, vl: "Cargo Types", placeholder: "Select cargo type", phColor: C.s700 }), notMach));
 o.push(eyebrow(664, 24, 696, "Cargo Description", C.s500).replace("</Object>", hide(notState("machDesc")) + "</Object>"));
-o.push(...input(688, 24, 696, `${Q}CargoDescription`, "Describe the cargo", {}, notState("machDesc")));
+o.push(input(688, 24, 696, `${Q}CargoDescription`, "Describe the cargo", {}, notState("machDesc")));
 Object.entries(machY1).forEach(([s, y1]) => {
   const h = notState(s);
   o.push(eyebrow(y1 + 10, 24, 400, "Dimensions Unit", C.s500).replace("</Object>", hide(h) + "</Object>"));
@@ -268,7 +275,7 @@ Object.entries(S3).forEach(([s, y]) => {
   o.push(rect(G, 253.33, G + 112, 466.67, { border: C.s100, bw: 2, radius: 16 }, h));
   o.push(text(G + 18, 271.33, G + 34, 448.67, "DECLARED VALUE", { size: 12, weight: 700, color: C.s400 }, h));
   o.push(text(G + 42, 271.33, G + 70, 283.33, "$", { size: 18, weight: 700, color: C.s400, valign: "center" }, h));
-  o.push(field(G + 42, 291.33, G + 70, 448.67, `${Q}DeclaredValue`, { size: 14, weight: 600, color: C.s700, pad: [0, 0, 0, 0], placeholder: "0", phColor: "#9CA3AF", plainFocus: true }, h));
+  o.push(field(G + 42, 291.33, G + 70, 448.67, `${Q}DeclaredValue`, { size: 14, weight: 600, color: C.s700, placeholder: "0", phColor: "#9CA3AF", focus: true, thousands: true }, h));
   o.push(text(G + 78, 271.33, G + 94, 448.67, "Insurance billed at 2% of declared value.", { size: 11, color: C.s400 }, h));
   // Calculate Quote
   const Bt = G + 136;

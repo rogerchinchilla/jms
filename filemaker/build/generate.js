@@ -172,7 +172,8 @@ const quotes = T("QUOTES", [
   f("CustomerName", "Text"),
   // ---- Step 1 ----
   f("Category", "Text", { comment: "Passenger Car / Truck / Van / Bus / Coach / High and Heavy (same labels as the web calculator)." }),
-  f("OriginPortID", "Text"),
+  f("OriginPort", "Text", { comment: "Origin port as picked on the layout (web order: the custom Origin Ports list). OriginPortID follows it." }),
+  f("OriginPortID", "Text", { autoCalc: `If ( IsEmpty ( OriginPort ) ; "" ; Let ( r = ExecuteSQL ( ${sql("SELECT PortID FROM PORTS WHERE PortName = ? AND PortRole = 'US Origin'")} ; "" ; "" ; OriginPort ) ; If ( r = "?" ; "" ; r ) ) )`, overwrite: true, comment: "Filled in from OriginPort." }),
   f("DestinationCountryCode", "Text", { comment: "Chosen first, as on the web; it filters the destination ports." }),
   f("DestinationPortID", "Text"),
   f("ServiceContractID", "Text", { comment: "Optional. Leave empty to use the Active service contract in force on the sailing date." }),
@@ -524,9 +525,9 @@ fs.writeFileSync(path.join(OUT_XML, "scripts.xml"), snippet(loadTable + loadAll 
 console.log("scripts written");
 
 // ---------- value lists (clipboard class XMVL) ----------
-// Same options, same order as the web's machinery-type select (no dividers there).
-const CARGO = ["Box Truck (14ft - 26ft)", "Step Van (Delivery)", "Cargo Van / Sprinter", "School Bus (Short)", "School Bus (Full Size)", "Semi-Tractor (Day Cab)", "Semi-Tractor (Sleeper)", "Dump Truck",
-  "Excavator (Mini/Compact)", "Excavator (Full Size/Standard)", "Bulldozer (Crawler)", "Wheel Loader", "Backhoe Loader", "Skid Steer (Bobcat style)", "Motor Grader", "Road Roller / Compactor", "Telehandler (Reach Forklift)", "Forklift (Standard Industrial)",
+// Same options and order as the web's machinery-type select; "-" dividers stand in for its three <optgroup>s.
+const CARGO = ["Box Truck (14ft - 26ft)", "Step Van (Delivery)", "Cargo Van / Sprinter", "School Bus (Short)", "School Bus (Full Size)", "Semi-Tractor (Day Cab)", "Semi-Tractor (Sleeper)", "Dump Truck", "-",
+  "Excavator (Mini/Compact)", "Excavator (Full Size/Standard)", "Bulldozer (Crawler)", "Wheel Loader", "Backhoe Loader", "Skid Steer (Bobcat style)", "Motor Grader", "Road Roller / Compactor", "Telehandler (Reach Forklift)", "Forklift (Standard Industrial)", "-",
   "Crane (Mobile/All-Terrain)", "Drilling Rig", "Concrete Pump Truck", "Agriculture Tractor (With Attachments)", "Other (Describe)"];
 const vlCustom = (name, values) => `<ValueList id="0" name="${x(name)}"><Source value="Custom"/><CustomValues><Text>${x(values.join("\r"))}</Text></CustomValues></ValueList>`;
 const vlField = (name, tbl, f1, f2, showOnlySecond = true) => `<ValueList id="0" name="${x(name)}"><Source value="Field"/><PrimaryField show="${f2 && showOnlySecond ? "False" : "True"}" sort="${f2 ? "False" : "True"}"><Field table="${tbl}" id="0" name="${f1}"/></PrimaryField>` +
@@ -538,7 +539,8 @@ fs.writeFileSync(path.join(OUT_XML, "valuelists.xml"), snippet([
   vlCustom("Cargo Types", CARGO),
   vlCustom("Contract Status", ["Draft", "Active", "Expired", "Superseded"]),
   vlCustom("Rule Types", ["Vehicle Age", "Manual Quote Cargo"]),
-  vlField("Origin Ports", "PORTS", "vlOriginID", "PortLabel"),
+  // Custom list so the order matches the web select (field-based lists can only sort A-Z).
+  vlCustom("Origin Ports", D.originPorts.map((p) => p.label)),
   vlField("Destination Ports", "PORTS", "vlDestinationID", "vlDestinationLabel"),
   vlField("Service Contracts", "SERVICE_CONTRACTS", "ContractID", "cHeadline"),
 ].join("")), "utf8");
@@ -553,8 +555,8 @@ const sample = (label, fields, decode) => [
 const samples = script("Admin · Create Sample Quotes", [
   S.comment("Creates the two reference quotes. Expected totals from the web calculator: $1,252.00 and $3,900.99."),
   S.gotoLayout("QUOTES"),
-  ...sample("car", { CustomerName: "Sample · Passenger Car", Category: "Passenger Car", OriginPortID: "NEWARK_NJ", DestinationPortID: "DR_RIO_HAINA", VIN: "1HGCM82633A004352", DeclaredValue: 10000 }, true),
-  ...sample("excavator", { CustomerName: "Sample · Excavator", Category: "High and Heavy", OriginPortID: "NEWARK_NJ", DestinationPortID: "DR_RIO_HAINA", CargoType: "Excavator (Full Size/Standard)", DimensionsUnit: "Inches", DimLength: 240, DimWidth: 96, DimHeight: 120, WeightLbs: 20000, DeclaredValue: 50000 }, false),
+  ...sample("car", { CustomerName: "Sample · Passenger Car", Category: "Passenger Car", OriginPort: "Newark, NJ", DestinationPortID: "DR_RIO_HAINA", VIN: "1HGCM82633A004352", DeclaredValue: 10000 }, true),
+  ...sample("excavator", { CustomerName: "Sample · Excavator", Category: "High and Heavy", OriginPort: "Newark, NJ", DestinationPortID: "DR_RIO_HAINA", CargoType: "Excavator (Full Size/Standard)", DimensionsUnit: "Inches", DimLength: 240, DimWidth: 96, DimHeight: 120, WeightLbs: 20000, DeclaredValue: 50000 }, false),
 ]);
 fs.writeFileSync(path.join(OUT_XML, "script-samples.xml"), snippet(samples), "utf8");
 
@@ -592,11 +594,16 @@ const countryChange = script("Destination Country · On Change", [
   S.setField("QUOTES", "DestinationPortID", '""'),
   S.commit(),
 ]);
+const categoryPick = script("Category · Choose", [
+  S.comment("Category buttons. Sets the category and leaves the active field, so a field the new category hides (like the VIN) is not left on screen."),
+  S.setField("QUOTES", "Category", "Get ( ScriptParameter )"),
+  S.commit(),
+]);
 const calcBtn = script("Calculate Quote", [
   S.comment("The quote recalculates on its own; this saves the record and refreshes the summary, like the web button."),
   S.commit(),
   S.refresh(),
 ]);
-fs.writeFileSync(path.join(OUT_XML, "scripts-web.xml"), snippet(vinModify + countryChange + calcBtn), "utf8");
+fs.writeFileSync(path.join(OUT_XML, "scripts-web.xml"), snippet(vinModify + countryChange + categoryPick + calcBtn), "utf8");
 fs.writeFileSync(path.join(OUT_XML, "valuelists-web.xml"), snippet(vlField("Destination Countries", "COUNTRIES", "CountryCode", "CountryName")), "utf8");
 console.log("web support written", webFields.length);
