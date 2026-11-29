@@ -179,8 +179,8 @@ const notState = (...s) => s.map((v) => `${Q}wState ≠ "${v}"`).join(" and ");
 // ---------- geometry ----------
 const W = 1152, MAIN = 720, HEAD = 112;
 const S1 = HEAD + 32, S2 = 484, Y0 = 576;
-// Vehicle states are "veh" + age alert + "not a passenger vehicle" alert + dimensions panel (each 0 or 1).
-const VEH = ["veh000", "veh100", "veh011", "veh111", "veh001", "veh101"];
+// Vehicle states are "veh" + age alert + category note + dimensions panel (each 0 or 1).
+const VEH = ["veh000", "veh100", "veh010", "veh110", "veh001", "veh101", "veh011", "veh111"];
 const vehAlerts = (s) => Number(s[3]) + Number(s[4]);
 const vehCardEnd = (s) => Y0 + 215 + 50 * vehAlerts(s);
 const vehEnd = Object.fromEntries(VEH.map((s) => [s, s[5] === "1" ? vehCardEnd(s) + 16 + 257 : vehCardEnd(s)]));
@@ -242,10 +242,10 @@ o.push(field(674, 45, 698, 675, `${Q}wVINStatus`, { size: 12, color: C.s400, pad
   o.push(field(734, l + 13, 762, r - 13, `${Q}${f}`, { size: 14, weight: 600, color: C.s700, pad: [0, 0, 0, 0] }, any(notVeh, `not ${Q}cVINDecoded`)));
   o.push(text(734, l + 13, 762, r - 13, "-", { size: 14, weight: 600, color: C.s700, valign: "center" }, any(notVeh, `${Q}cVINDecoded and not IsEmpty ( ${Q}${f} )`)));
 });
-const VIN_ALERT = [C.o50, C.o100, C.o600], DIM_ALERT = [C.s100, C.s200, C.s600], MANUAL = [C.r50, C.r100, C.r600];
+const VIN_ALERT = [C.o50, C.o100, C.o600], NOTE = [C.s100, C.s200, C.s600], MANUAL = [C.r50, C.r100, C.r600];
 o.push(...alertBox(786, 45, 675, `${Q}wAgeAlertText`, VIN_ALERT, any(`not ${Q}wAgeAlert`, notVeh)));
-o.push(...alertBox(786, 45, 675, "This is not a passenger vehicle. Please enter dimensions to continue.", DIM_ALERT, notState("veh011")));
-o.push(...alertBox(836, 45, 675, "This is not a passenger vehicle. Please enter dimensions to continue.", DIM_ALERT, notState("veh111")));
+o.push(...alertBox(786, 45, 675, `${Q}wCategoryNote`, NOTE, notState("veh010", "veh011")));
+o.push(...alertBox(836, 45, 675, `${Q}wCategoryNote`, NOTE, notState("veh110", "veh111")));
 // vehicle-dimensions panel
 VEH.filter((s) => s[5] === "1").map((s) => [s, vehCardEnd(s) + 16]).forEach(([s, T]) => {
   const h = notState(s);

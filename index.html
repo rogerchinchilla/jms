@@ -303,12 +303,9 @@
                   class="hidden text-xs font-semibold text-orange-600 bg-orange-50 border border-orange-100 rounded-xl px-3 py-2"
                 ></div>
                 <div
-                  id="vehicle-dimension-alert"
+                  id="vehicle-category-note"
                   class="hidden text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2"
-                >
-                  This is not a passenger vehicle. Please enter dimensions to
-                  continue.
-                </div>
+                ></div>
               </div>
               <div
                 id="vehicle-dimensions"
@@ -819,8 +816,8 @@
       const vinModelText = document.getElementById("vin-model");
       const vinFuelText = document.getElementById("vin-fuel");
       const vinAlertBox = document.getElementById("vin-alert");
-      const vehicleDimensionAlert = document.getElementById(
-        "vehicle-dimension-alert"
+      const vehicleCategoryNote = document.getElementById(
+        "vehicle-category-note"
       );
       const vehicleDimensionsSection = document.getElementById(
         "vehicle-dimensions"
@@ -926,7 +923,6 @@
 
       let selectedCategory = "";
       let selectedBodyClass = "";
-      let selectedRateTier = "";
       let isRunningValue = null;
       let decodedVehicleData = null;
       let scheduleBCodeValue = "";
@@ -934,9 +930,6 @@
       let selectedMachineryType = "";
       let isManualReviewRequired = false;
       let isVehicleDimensionsRequired = false;
-      let isPickupVehicle = false;
-      // Pickups and SUVs: priced at the SUV rate, no dimensions needed.
-      let isSuvPricedVehicle = false;
       let dimensionUnit = "in";
       let vehicleDimensionUnit = "in";
       let lastQuoteBreakdown = null;
@@ -1424,27 +1417,23 @@
         return null;
       };
 
-      // Pickups and SUVs never need dimensions. Any other decoded Truck / Van / Bus /
-      // Coach does. A Passenger Car needs them only when NHTSA says the VIN is a truck
-      // or incomplete vehicle that isn't a pickup.
-      const updateVehicleDimensionState = (
-        isTruckLikeVin,
-        isSuvPriced = false,
-        isDecoded = false
-      ) => {
-        const showDimensionAlert =
-          selectedCategory === "passenger_car" && isTruckLikeVin && !isSuvPriced;
-        isVehicleDimensionsRequired =
-          (selectedCategory === "truck_bus" && isDecoded && !isSuvPriced) ||
-          showDimensionAlert;
+      // Only a decoded Truck / Van / Bus / Coach needs dimensions (it is priced per
+      // cubic meter). Passenger Cars, including pickups, SUVs and minivans, and
+      // Motorcycles are flat-rate.
+      const updateVehicleDimensionState = (isDecoded = false) => {
+        isVehicleDimensionsRequired = selectedCategory === "truck_bus" && isDecoded;
         vehicleDimensionsSection.classList.toggle(
           "hidden",
           !isVehicleDimensionsRequired
         );
-        vehicleDimensionAlert.classList.toggle("hidden", !showDimensionAlert);
         if (!isVehicleDimensionsRequired) {
           resetVehicleDimensions();
         }
+      };
+
+      const showCategoryNote = (noteText) => {
+        vehicleCategoryNote.textContent = noteText;
+        vehicleCategoryNote.classList.toggle("hidden", !noteText);
       };
 
       // NHTSA reports many pickups sold as chassis cabs (for example a GMC Sierra
@@ -1472,9 +1461,41 @@
         normalizeTextValue(decodedData.BodyClass).includes("pickup") ||
         isIncompletePickup(decodedData);
 
-      const isSuvBody = (decodedData) => {
+      // The vehicle category the VIN belongs to, or "" when NHTSA's answer doesn't
+      // say (for example a trailer). Pickups, SUVs and minivans are passenger cars.
+      const getVinCategory = (decodedData) => {
         const bodyClassValue = normalizeTextValue(decodedData.BodyClass);
-        return bodyClassValue.includes("sport utility") || bodyClassValue.includes("suv");
+        const vehicleTypeValue = normalizeTextValue(decodedData.VehicleType);
+        const has = (textValue, words) => words.some((word) => textValue.includes(word));
+        if (vehicleTypeValue.includes("motorcycle")) {
+          return "motorcycle";
+        }
+        if (
+          isPickupLike(decodedData) ||
+          has(bodyClassValue, ["sport utility", "suv", "minivan"])
+        ) {
+          return "passenger_car";
+        }
+        if (
+          has(vehicleTypeValue, ["bus", "truck", "incomplete"]) ||
+          has(bodyClassValue, ["bus", "van", "truck", "incomplete"])
+        ) {
+          return "truck_bus";
+        }
+        if (has(vehicleTypeValue, ["passenger car", "multipurpose passenger"])) {
+          return "passenger_car";
+        }
+        return "";
+      };
+
+      const selectCategoryButton = (categoryValue) => {
+        selectedCategory = categoryValue;
+        categoryButtons.forEach((buttonItem) => {
+          buttonItem.classList.toggle(
+            "selected-card",
+            buttonItem.dataset.category === selectedCategory
+          );
+        });
       };
 
       const resetVinDetailsSummary = () => {
@@ -1491,9 +1512,8 @@
         detailScheduleBCode.textContent = "Schedule B Code: -";
         scheduleBCodeValue = "";
         isAgeRestricted = false;
-        isPickupVehicle = false;
-        isSuvPricedVehicle = false;
         updateVehicleDimensionState(false);
+        showCategoryNote("");
         updateTitleFieldsVisibility("");
       };
 
@@ -1503,13 +1523,8 @@
 
       categoryButtons.forEach((buttonElement) => {
         buttonElement.addEventListener("click", () => {
-          selectedCategory = buttonElement.dataset.category;
-          categoryButtons.forEach((buttonItem) => {
-            buttonItem.classList.toggle(
-              "selected-card",
-              buttonItem.dataset.category === selectedCategory
-            );
-          });
+          selectCategoryButton(buttonElement.dataset.category);
+          showCategoryNote("");
           vehicleDetailsSection.classList.toggle(
             "hidden",
             !isVehicleCategory(selectedCategory)
@@ -1702,6 +1717,19 @@
       };
 
       const applyVinLogic = (decodedData) => {
+        // The VIN decides the vehicle category: a pickup chosen as Truck / Van / Bus /
+        // Coach, for example, moves to Passenger Car.
+        const vinCategory = getVinCategory(decodedData);
+        if (
+          vinCategory &&
+          vinCategory !== selectedCategory &&
+          isVehicleCategory(selectedCategory)
+        ) {
+          selectCategoryButton(vinCategory);
+          showCategoryNote(
+            `Category changed to ${categoryDisplayNames[vinCategory]} to match the VIN.`
+          );
+        }
         const modelYearNumber = Number(decodedData.ModelYear);
         const destinationPort = getSelectedDestinationPort();
         const complianceKey = getComplianceCategoryKey(selectedCategory);
@@ -1730,35 +1758,12 @@
           isAgeRestricted = false;
         }
 
-        const bodyClassValue = (decodedData.BodyClass || "").toLowerCase();
-        const vehicleTypeValue = (decodedData.VehicleType || "").toLowerCase();
-        const isTruckVehicleType = vehicleTypeValue.includes("truck");
-        const isIncompleteVehicleType = vehicleTypeValue.includes("incomplete");
-        const isTruckBodyClass =
-          bodyClassValue.includes("truck") || bodyClassValue.includes("pickup");
-        isPickupVehicle = isPickupLike(decodedData);
-        isSuvPricedVehicle = isPickupVehicle || isSuvBody(decodedData);
-        updateVehicleDimensionState(
-          isTruckVehicleType || isIncompleteVehicleType || isTruckBodyClass,
-          isSuvPricedVehicle,
-          true
-        );
+        updateVehicleDimensionState(true);
         if (isIncompletePickup(decodedData)) {
           detailBodyClass.textContent = `Body Class: Pickup (NHTSA: ${decodedData.BodyClass})`;
         }
-        // Pickups are priced at the SUV rate.
-        selectedRateTier =
-          isPickupVehicle ||
-          bodyClassValue.includes("sport utility") ||
-          bodyClassValue.includes("suv") ||
-          vehicleTypeValue.includes("multipurpose passenger vehicle") ||
-          vehicleTypeValue.includes("mpv")
-            ? "suv"
-            : "sedan";
         detailRate.textContent = `Rate Tier: ${
-          selectedCategory === "truck_bus" && !isSuvPricedVehicle
-            ? "CBM"
-            : selectedRateTier.toUpperCase()
+          selectedCategory === "truck_bus" ? "CBM" : "FLAT"
         }`;
 
         const scheduleBResult = determineScheduleBCode(decodedData);
@@ -1804,9 +1809,8 @@
         scheduleBCodeValue = "";
         detailScheduleBCode.textContent = "Schedule B Code: -";
         updateTitleFieldsVisibility("");
-        isPickupVehicle = false;
-        isSuvPricedVehicle = false;
         updateVehicleDimensionState(false);
+        showCategoryNote("");
         if (vinValue.length === 17) {
           fetchVinData(vinValue);
         } else {
@@ -1870,18 +1874,6 @@
           rateConfigFound: Boolean(rateConfig),
         });
         return rateConfig;
-      };
-
-      const calculateVehiclePricing = (rateConfig) => {
-        const rateTier = selectedRateTier || "sedan";
-        const routeRate = rateConfig[rateTier];
-        const oceanFreight = routeRate.base + routeRate.baf + routeRate.lsf;
-
-        return {
-          oceanFreight,
-          surcharges: 0,
-          rateTier,
-        };
       };
 
       const calculatePassengerCarPricing = (rateConfig) => {
@@ -2011,85 +2003,55 @@
             },
           ];
         } else if (selectedCategory === "truck_bus") {
-          // Pickups and SUVs use the SUV rate; every other truck, van or bus is priced per cubic meter.
-          pricingResult = isSuvPricedVehicle
-            ? calculateVehiclePricing(rateConfig)
-            : calculateDimensionalVehiclePricing(rateConfig);
-          if (!isSuvPricedVehicle) {
-            const cubicMeters = Number(vehicleCubicFeetOutputValue.textContent) || 0;
-            oceanDetailLines = [
-              {
-                label: "Cubic meters",
-                value: `${cubicMeters.toFixed(3)} m³`,
-                info: "Volume calculated from length x width x height.",
-              },
-              {
-                label: "Ocean Freight",
-                value: formatCurrency(
-                  cubicMeters * rateConfig.dimensions_base_cubic_meter_rate
-                ),
-                info: `${formatCurrency(
-                  rateConfig.dimensions_base_cubic_meter_rate
-                )} per cubic meter.`,
-              },
-            ];
-            surchargeDetailLines = [
-              {
-                label: "BAF",
-                value: formatCurrency(
-                  cubicMeters * rateConfig.dimensions_baf_cubic_meter_rate
-                ),
-                info: `Bunker Adjustment Factor, ${formatCurrency(
-                  rateConfig.dimensions_baf_cubic_meter_rate
-                )} per cubic meter.`,
-              },
-              {
-                label: "SRC",
-                value: formatCurrency(
-                  cubicMeters * rateConfig.dimensions_src_cubic_meter_rate
-                ),
-                info: `Security Related Charges, ${formatCurrency(
-                  rateConfig.dimensions_src_cubic_meter_rate
-                )} per cubic meter.`,
-              },
-              {
-                label: "THC/Wheeled",
-                value: formatCurrency(rateConfig.dimensions_thc_fee),
-                info: "Terminal Handling Charge for wheeled units.",
-              },
-              {
-                label: "FedEx",
-                value: formatCurrency(rateConfig.dimensions_fedex_fee),
-                info: "Document courier fee per unit.",
-              },
-            ];
-          } else {
-            const routeRate = rateConfig[selectedRateTier || "sedan"];
-            oceanDetailLines = [
-              {
-                label: "Base",
-                value: formatCurrency(routeRate.base),
-                info: "Base ocean freight for this route.",
-              },
-              {
-                label: "BAF",
-                value: formatCurrency(routeRate.baf),
-                info: "Bunker Adjustment Factor.",
-              },
-              {
-                label: "LSF",
-                value: formatCurrency(routeRate.lsf),
-                info: "Low Sulfur Fuel surcharge.",
-              },
-            ];
-            surchargeDetailLines = [
-              {
-                label: "None",
-                value: formatCurrency(0),
-                info: "No surcharges apply to this rate tier.",
-              },
-            ];
-          }
+          // Trucks, vans and buses are priced per cubic meter.
+          pricingResult = calculateDimensionalVehiclePricing(rateConfig);
+          const cubicMeters = Number(vehicleCubicFeetOutputValue.textContent) || 0;
+          oceanDetailLines = [
+            {
+              label: "Cubic meters",
+              value: `${cubicMeters.toFixed(3)} m³`,
+              info: "Volume calculated from length x width x height.",
+            },
+            {
+              label: "Ocean Freight",
+              value: formatCurrency(
+                cubicMeters * rateConfig.dimensions_base_cubic_meter_rate
+              ),
+              info: `${formatCurrency(
+                rateConfig.dimensions_base_cubic_meter_rate
+              )} per cubic meter.`,
+            },
+          ];
+          surchargeDetailLines = [
+            {
+              label: "BAF",
+              value: formatCurrency(
+                cubicMeters * rateConfig.dimensions_baf_cubic_meter_rate
+              ),
+              info: `Bunker Adjustment Factor, ${formatCurrency(
+                rateConfig.dimensions_baf_cubic_meter_rate
+              )} per cubic meter.`,
+            },
+            {
+              label: "SRC",
+              value: formatCurrency(
+                cubicMeters * rateConfig.dimensions_src_cubic_meter_rate
+              ),
+              info: `Security Related Charges, ${formatCurrency(
+                rateConfig.dimensions_src_cubic_meter_rate
+              )} per cubic meter.`,
+            },
+            {
+              label: "THC/Wheeled",
+              value: formatCurrency(rateConfig.dimensions_thc_fee),
+              info: "Terminal Handling Charge for wheeled units.",
+            },
+            {
+              label: "FedEx",
+              value: formatCurrency(rateConfig.dimensions_fedex_fee),
+              info: "Document courier fee per unit.",
+            },
+          ];
         } else if (isMachineryCategory(selectedCategory)) {
           pricingResult = calculateMachineryPricing(rateConfig);
           const cubicMeters = Number(cubicFeetOutputValue.textContent) || 0;
@@ -2137,33 +2099,6 @@
               label: "FedEx",
               value: formatCurrency(rateConfig.dimensions_fedex_fee),
               info: "Document courier fee per unit.",
-            },
-          ];
-        } else if (isVehicleCategory(selectedCategory)) {
-          pricingResult = calculateVehiclePricing(rateConfig);
-          const routeRate = rateConfig[selectedRateTier || "sedan"];
-          oceanDetailLines = [
-            {
-              label: "Base",
-              value: formatCurrency(routeRate.base),
-              info: "Base ocean freight for this route.",
-            },
-            {
-              label: "BAF",
-              value: formatCurrency(routeRate.baf),
-              info: "Bunker Adjustment Factor.",
-            },
-            {
-              label: "LSF",
-              value: formatCurrency(routeRate.lsf),
-              info: "Low Sulfur Fuel surcharge.",
-            },
-          ];
-          surchargeDetailLines = [
-            {
-              label: "None",
-              value: formatCurrency(0),
-              info: "No surcharges apply to this rate tier.",
             },
           ];
         }

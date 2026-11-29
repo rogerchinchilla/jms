@@ -201,6 +201,7 @@ const quotes = T("QUOTES", [
   f("VINDecodedFor", "Text", { comment: "The VIN the stored NHTSA response belongs to." }),
   f("VINDecodedOn", "TimeStamp"),
   f("VINLookupError", "Text"),
+  f("VINCategoryNote", "Text", { comment: "Set when the decoded VIN moved the quote to another vehicle category (VIN · Match Category)." }),
   ...auditFields("QUOTES"),
   // ---- relationship keys ----
   scalc("kOriginRole", "Text", '"US Origin"', { comment: "Key for the origin-port value list." }),
@@ -224,19 +225,16 @@ const quotes = T("QUOTES", [
   calc("cVINStatus", "Text",
     'Case ( not cIsVehicle ; "" ; IsEmpty ( cVIN ) ; "Enter the 17-character VIN." ; Length ( cVIN ) ≠ 17 ; "The VIN must have 17 characters (it has " & Length ( cVIN ) & ")." ; not cVINFormatOK ; "The VIN has characters a VIN never uses. I, O and Q are not allowed." ; not IsEmpty ( VINLookupError ) and VINDecodedFor = cVIN ; VINLookupError ; not cVINDecoded ; "Press Decode VIN to look it up with NHTSA." & If ( not cVINCheckDigitOK ; " The check digit (9th character) does not match, so check for a typo first." ; "" ) ; IsEmpty ( v_ModelYear ) or IsEmpty ( v_Make ) ; "NHTSA could not decode this VIN: " & v_ErrorText ; v_ErrorCode ≠ "0" ; "NHTSA decoded it with a warning: " & v_ErrorText ; "Decoded by NHTSA." )'),
   // ---- vehicle classification ----
-  calc("cIsTruckLike", "Number", 'PatternCount ( v_VehicleType ; "truck" ) or PatternCount ( v_VehicleType ; "incomplete" ) or PatternCount ( v_BodyClass ; "truck" ) or PatternCount ( v_BodyClass ; "pickup" )'),
   calc("cIsBus", "Number", 'PatternCount ( v_VehicleType ; "bus" ) or PatternCount ( v_BodyClass ; "bus" )'),
-  calc("cIsSUV", "Number", 'PatternCount ( v_BodyClass ; "sport utility" ) or PatternCount ( v_BodyClass ; "SUV" ) or PatternCount ( v_VehicleType ; "multipurpose passenger" ) or PatternCount ( v_VehicleType ; "MPV" )'),
   calc("cGVWRLbs", "Number", `Let ( [ g1 = While ( [ t = Let ( p = Position ( v_GVWR ; "lb" ; 1 ; 1 ) ; If ( p > 0 ; Left ( v_GVWR ; p - 1 ) ; v_GVWR ) ) ; i = 1 ; n = Length ( t ) ; cur = "" ; mx = 0 ] ; i ≤ n + 1 ; [ ch = Middle ( t ; i ; 1 ) ; d = i ≤ n and Position ( "0123456789,." ; ch ; 1 ; 1 ) > 0 ; mx = If ( not d and cur ≠ "" ; Max ( mx ; GetAsNumber ( Substitute ( cur ; "," ; "" ) ) ) ; mx ) ; cur = If ( d ; cur & ch ; "" ) ; i = i + 1 ] ; If ( Position ( v_GVWR ; "lb" ; 1 ; 1 ) = 0 and PatternCount ( v_GVWR ; "kg" ) ; mx * 2.20462 ; mx ) ) ; g2 = While ( [ t = Let ( p = Position ( v_GVWRClass ; "lb" ; 1 ; 1 ) ; If ( p > 0 ; Left ( v_GVWRClass ; p - 1 ) ; v_GVWRClass ) ) ; i = 1 ; n = Length ( t ) ; cur = "" ; mx = 0 ] ; i ≤ n + 1 ; [ ch = Middle ( t ; i ; 1 ) ; d = i ≤ n and Position ( "0123456789,." ; ch ; 1 ; 1 ) > 0 ; mx = If ( not d and cur ≠ "" ; Max ( mx ; GetAsNumber ( Substitute ( cur ; "," ; "" ) ) ) ; mx ) ; cur = If ( d ; cur & ch ; "" ) ; i = i + 1 ] ; If ( Position ( v_GVWRClass ; "lb" ; 1 ; 1 ) = 0 and PatternCount ( v_GVWRClass ; "kg" ) ; mx * 2.20462 ; mx ) ) ] ; If ( g1 > 0 ; g1 ; g2 ) )`, { comment: "Web getGrossVehicleWeightLbs(): the pound figures before \"lb\" (\"Class 3: 10,001 - 14,000 lb (4,536 - 6,350 kg)\" is 14,000); kg only when no pounds are given." }),
   calc("cIsIncompletePickup", "Number", '( PatternCount ( v_VehicleType ; "incomplete" ) or Left ( v_BodyClass ; 10 ) = "Incomplete" ) and not ( PatternCount ( v_BodyClass ; "cutaway" ) or PatternCount ( v_BodyClass ; "stripped" ) or PatternCount ( v_BodyClass ; "bus" ) or PatternCount ( v_BodyClass ; "motor home" ) ) and cGVWRLbs > 0 and cGVWRLbs ≤ 14000', { comment: "Web isIncompletePickup(): NHTSA lists many chassis-cab pickups (GMC Sierra 3500) as Incomplete. Up to Class 3 they count as pickups." }),
-  calc("cIsPickup", "Number", 'PatternCount ( v_BodyClass ; "pickup" ) or cIsIncompletePickup', { comment: "Pickups are priced at the SUV rate." }),
-  calc("cIsSUVPriced", "Number", 'cIsPickup or PatternCount ( v_BodyClass ; "sport utility" ) or PatternCount ( v_BodyClass ; "SUV" )', { comment: "Web isSuvPricedVehicle: pickups and SUVs are priced at the SUV rate and need no dimensions." }),
-  calc("cVinTier", "Text", 'If ( cIsPickup or cIsSUV ; "SUV" ; "SEDAN" )'),
+  calc("cIsPickup", "Number", 'PatternCount ( v_BodyClass ; "pickup" ) or cIsIncompletePickup', { comment: "Pickups are passenger cars (flat rate, no dimensions)." }),
+  calc("cVinCategory", "Text", 'Let ( [ b = v_BodyClass ; t = v_VehicleType ] ; Case ( IsEmpty ( b & t ) ; "" ; PatternCount ( t ; "motorcycle" ) ; "Motorcycle" ; cIsPickup or PatternCount ( b ; "sport utility" ) or PatternCount ( b ; "SUV" ) or PatternCount ( b ; "minivan" ) ; "Passenger Car" ; PatternCount ( t ; "bus" ) or PatternCount ( t ; "truck" ) or PatternCount ( t ; "incomplete" ) or PatternCount ( b ; "bus" ) or PatternCount ( b ; "van" ) or PatternCount ( b ; "truck" ) or PatternCount ( b ; "incomplete" ) ; "Truck / Van / Bus / Coach" ; PatternCount ( t ; "passenger car" ) or PatternCount ( t ; "multipurpose passenger" ) ; "Passenger Car" ; "" ) )', { comment: "Web getVinCategory(): the vehicle category the VIN belongs to. Pickups, SUVs and minivans are passenger cars; empty when NHTSA does not say (a trailer, for example)." }),
   calc("cAgeCategory", "Text", 'If ( cCategoryKey = "truck_bus" and cIsBus ; "bus_coach" ; cCategoryKey )', { comment: "Web getComplianceCategoryKey(): a bus uses the bus age limit." }),
   calc("cPricingCategory", "Text", "cCategoryKey", { comment: "Same as the web: the category chosen is the category priced." }),
   calc("cCategoryNote", "Text", 'If ( cPricingCategory ≠ cCategoryKey and not IsEmpty ( cCategoryKey ) ; "Priced as " & If ( cPricingCategory = "bus_coach" ; "Bus / Coach" ; "Truck / Van" ) & " because NHTSA lists the body as " & v_BodyClass & "." ; "" )'),
-  calc("cDimsRequired", "Number", 'cCategoryKey = "high_heavy" or ( cCategoryKey = "truck_bus" and cVINDecoded and not cIsSUVPriced ) or ( cCategoryKey = "passenger_car" and cIsTruckLike and not cIsSUVPriced )', { comment: "Web: High and Heavy always needs dimensions. Pickups and SUVs never do. Any other decoded Truck / Van / Bus / Coach does, and a Passenger Car when NHTSA lists it as a truck or incomplete vehicle." }),
-  calc("cVehicleTier", "Text", 'If ( cCategoryKey = "truck_bus" and cIsSUVPriced ; "SUV" ; "Any" )', { comment: "Pickups and SUVs use the SUV rate; other trucks and buses the per-CBM rate." }),
+  calc("cDimsRequired", "Number", 'cCategoryKey = "high_heavy" or ( cCategoryKey = "truck_bus" and cVINDecoded )', { comment: "Web: High and Heavy and a decoded Truck / Van / Bus / Coach are priced per cubic meter. Passenger Cars and Motorcycles are flat-rate." }),
+  calc("cVehicleTier", "Text", '"Any"', { comment: "Every rate in use is in the Any tier: passenger cars and motorcycles are flat, the rest per cubic meter." }),
   calc("cRateTierLabel", "Text", 'Case ( cRateBasis = "W/M" ; "W/M" ; cRateBasis = "Per CBM" ; "CBM" ; cPricingCategory = "passenger_car" or cPricingCategory = "motorcycle" ; "FLAT" ; Upper ( cVehicleTier ) )'),
   // ---- dimensions ----
   calc("cDimsOK", "Number", "not cDimsRequired or ( DimLength > 0 and DimWidth > 0 and DimHeight > 0 )"),
@@ -492,6 +490,21 @@ const loadAll = script("Admin · Load Contract Data", [
   S.dialog('"Contract data loaded"', "$log"),
 ]);
 
+const matchCategory = script("VIN · Match Category", [
+  S.comment("Web applyVinLogic(): the decoded VIN decides the vehicle category. A pickup, SUV or minivan chosen as Truck / Van / Bus / Coach or Motorcycle moves to Passenger Car, and so on."),
+  S.if('QUOTES::cIsVehicle and QUOTES::cVINDecoded and not IsEmpty ( QUOTES::cVinCategory ) and QUOTES::Category ≠ QUOTES::cVinCategory'),
+  S.setField("QUOTES", "Category", "QUOTES::cVinCategory"),
+  S.setField("QUOTES", "VINCategoryNote", '"Category changed to " & QUOTES::cVinCategory & " to match the VIN."'),
+  S.if("not QUOTES::cDimsRequired"),
+  S.setField("QUOTES", "DimLength", '""'),
+  S.setField("QUOTES", "DimWidth", '""'),
+  S.setField("QUOTES", "DimHeight", '""'),
+  S.setField("QUOTES", "WeightLbs", '""'),
+  S.setField("QUOTES", "DimensionsUnit", '"Inches"'),
+  S.endIf(),
+  S.endIf(),
+]);
+
 const decode = script("Decode VIN", [
   S.comment("Looks the VIN up with the NHTSA vPIC decoder (the authority for year, make, model, body and type)."),
   S.commit(),
@@ -502,6 +515,7 @@ const decode = script("Decode VIN", [
   S.if("Length ( $vin ) ≠ 17"),
   S.exitScript('""'),
   S.endIf(),
+  S.setField("QUOTES", "VINCategoryNote", '""'),
   S.errorCapture(true),
   S.insertFromURL("$json", '"https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/" & $vin & "?format=json"'),
   S.setVar("$err", "Get ( LastError )"),
@@ -514,6 +528,7 @@ const decode = script("Decode VIN", [
   S.setField("QUOTES", "VINDecodedFor", "$vin"),
   S.setField("QUOTES", "VINDecodedOn", "Get ( CurrentTimestamp )"),
   S.setField("QUOTES", "VINLookupError", '""'),
+  S.performScript("VIN · Match Category", '""'),
   S.endIf(),
   S.commit(),
   S.refresh(),
@@ -532,7 +547,7 @@ const vinExit = script("VIN · On Exit", [
   S.endIf(),
 ]);
 
-fs.writeFileSync(path.join(OUT_XML, "scripts.xml"), snippet(loadTable + loadAll + decode + newQuote + vinExit), "utf8");
+fs.writeFileSync(path.join(OUT_XML, "scripts.xml"), snippet(loadTable + loadAll + matchCategory + decode + newQuote + vinExit), "utf8");
 console.log("scripts written");
 
 // ---------- value lists (clipboard class XMVL) ----------
@@ -579,16 +594,16 @@ fs.writeFileSync(path.join(OUT_XML, "script-samples.xml"), snippet(samples), "ut
 const webFields = [
   calc("wStep1OK", "Number", "not IsEmpty ( cCategoryKey ) and not IsEmpty ( OriginPortID ) and not IsEmpty ( DestinationCountryCode ) and not IsEmpty ( DestinationPortID )", { comment: "Web: Step 2 is dimmed until origin, destination country, destination port and category are chosen." }),
   calc("wVehicleDims", "Number", 'cIsVehicle and cDimsRequired and cVINDecoded', { comment: "Web: the vehicle dimensions show once the decoded VIN needs them (see cDimsRequired)." }),
-  calc("wDimAlert", "Number", 'cCategoryKey = "passenger_car" and cVINDecoded and cIsTruckLike and not cIsSUVPriced', { comment: "Web: \"This is not a passenger vehicle\" shows only for a Passenger Car." }),
+  calc("wCategoryNote", "Text", 'If ( cIsVehicle and cVINDecoded ; VINCategoryNote ; "" )', { comment: "Web: the \"Category changed to ... to match the VIN.\" note." }),
   calc("wAgeAlert", "Number", "cIsVehicle and cVINDecoded and cAgeBlocked"),
   calc("wStep2OK", "Number", 'wStep1OK and ( ( cIsVehicle and Length ( cVIN ) = 17 and cVINDecoded and not cAgeBlocked and ( not wVehicleDims or ( DimLength > 0 and DimWidth > 0 and DimHeight > 0 ) ) ) or ( cCategoryKey = "high_heavy" and not IsEmpty ( CargoType ) and DimLength > 0 and DimWidth > 0 and DimHeight > 0 ) )', { comment: "Web isQuoteReady(): Step 3 is dimmed until this is true." }),
-  calc("wState", "Text", 'Case ( cIsVehicle ; "veh" & If ( wAgeAlert ; 1 ; 0 ) & If ( wDimAlert ; 1 ; 0 ) & If ( wVehicleDims ; 1 ; 0 ) ; cCategoryKey = "high_heavy" ; Case ( CargoType = "Other (Describe)" ; "machDesc" ; cSpecialEquipment ; "machAlert" ; "mach" ) ; "none" )', { comment: "Which Step 2 arrangement the layout shows (objects hide by this value)." }),
+  calc("wState", "Text", 'Case ( cIsVehicle ; "veh" & If ( wAgeAlert ; 1 ; 0 ) & If ( IsEmpty ( wCategoryNote ) ; 0 ; 1 ) & If ( wVehicleDims ; 1 ; 0 ) ; cCategoryKey = "high_heavy" ; Case ( CargoType = "Other (Describe)" ; "machDesc" ; cSpecialEquipment ; "machAlert" ; "mach" ) ; "none" )', { comment: "Which Step 2 arrangement the layout shows (objects hide by this value)." }),
   calc("wVINStatus", "Text", 'Case ( Length ( cVIN ) ≠ 17 ; "Enter a full VIN to auto-fill details." ; cVINDecoded ; "VIN decoded successfully." ; not IsEmpty ( VINLookupError ) and VINDecodedFor = cVIN ; "Could not decode VIN. Check and try again." ; "Looking up VIN details..." )'),
   calc("wAgeAlertText", "Text", 'If ( IsEmpty ( cCountryName ) ; "This destination" ; cCountryName ) & " prohibits vehicles older than " & cAgeLimit & " years."'),
   calc("wCBM", "Text", 'Let ( [ n = cCBM ; t = If ( IsEmpty ( DimLength ) and IsEmpty ( DimWidth ) and IsEmpty ( DimHeight ) ; "0.00" ; Int ( n ) & "." & Right ( "000" & Round ( Mod ( n ; 1 ) * 1000 ; 0 ) ; 3 ) ) ] ; TextStyleAdd ( t ; Bold ) & TextColor ( TextSize ( " m³" ; 14 ) ; RGB ( 100 ; 116 ; 139 ) ) )'),
   calc("wRoute", "Text", `Let ( [ o = ExecuteSQL ( ${sql("SELECT PortName, CBPPortCode FROM PORTS WHERE PortID = ?")} ; "|" ; "" ; OriginPortID ) ; d = ExecuteSQL ( ${sql("SELECT PortName, ScheduleKCode FROM PORTS WHERE PortID = ?")} ; "|" ; "" ; DestinationPortID ) ; ok = not ( IsEmpty ( o ) or o = "?" ) ; dk = not ( IsEmpty ( d ) or d = "?" ) ; on = If ( ok ; GetValue ( Substitute ( o ; "|" ; ¶ ) ; 1 ) ; "-" ) ; oc = If ( ok ; GetValue ( Substitute ( o ; "|" ; ¶ ) ; 2 ) ; "-" ) ; dn = If ( dk ; GetValue ( Substitute ( d ; "|" ; ¶ ) ; 1 ) ; "-" ) ; sk = If ( dk ; Filter ( GetValue ( Substitute ( d ; "|" ; ¶ ) ; 2 ) ; "0123456789" ) ; "" ) ; dl = If ( IsEmpty ( cCountryName ) ; dn ; If ( dk ; dn & ", " & cCountryName ; cCountryName ) ) ] ; on & " (Port " & oc & ") → " & dl & " (Port " & If ( Length ( sk ) = 5 ; sk ; "-" ) & ")" )`),
   calc("wCargoLine", "Text", 'If ( cCategoryKey ≠ "high_heavy" or IsEmpty ( CargoType ) ; "-" ; If ( CargoType = "Other (Describe)" ; "Other - " & If ( IsEmpty ( CargoDescription ) ; "Description required" ; CargoDescription ) ; CargoType ) )'),
-  calc("wAsideJSON", "Text", 'JSONSetElement ( "{}" ; [ "ready" ; cIsQuotable and wStep2OK and not cSpecialEquipment ; JSONBoolean ] ; [ "cat" ; cPricingCategory ; JSONString ] ; [ "catLabel" ; Category ; JSONString ] ; [ "rateBasis" ; cRateBasis ; JSONString ] ; [ "tier" ; cVehicleTier ; JSONString ] ; [ "vinTier" ; If ( cCategoryKey = "truck_bus" and not cIsSUVPriced ; "CBM" ; cVinTier ) ; JSONString ] ; [ "incompletePickup" ; cIsIncompletePickup ; JSONBoolean ] ; [ "mach.year" ; MachYear ; JSONString ] ; [ "mach.makeModel" ; Trim ( MachMake & " " & MachModel ) ; JSONString ] ; [ "baseRate" ; cBaseRate + 0 ; JSONNumber ] ; [ "cbm" ; cCBM + 0 ; JSONNumber ] ; [ "surchargeRows" ; cSurchargeRows ; JSONString ] ; [ "declaredValue" ; DeclaredValue + 0 ; JSONNumber ] ; [ "route" ; wRoute ; JSONString ] ; [ "cargoType" ; wCargoLine ; JSONString ] ; [ "decoded" ; cIsVehicle and cVINDecoded ; JSONBoolean ] ; [ "vehicle.year" ; v_ModelYear ; JSONString ] ; [ "vehicle.make" ; v_Make ; JSONString ] ; [ "vehicle.model" ; v_Model ; JSONString ] ; [ "vehicle.body" ; v_BodyClass ; JSONString ] ; [ "vehicle.type" ; v_VehicleType ; JSONString ] ; [ "vehicle.fuel" ; v_FuelType ; JSONString ] ; [ "vehicle.cc" ; v_DisplacementCC ; JSONString ] ; [ "vehicle.liters" ; v_DisplacementL ; JSONString ] ; [ "vehicle.gvwr" ; v_GVWR ; JSONString ] ; [ "vehicle.gvwrClass" ; v_GVWRClass ; JSONString ] ; [ "vehicle.plant" ; v_PlantCountry ; JSONString ] ; [ "vehicle.schedB" ; cScheduleB ; JSONString ] )'),
+  calc("wAsideJSON", "Text", 'JSONSetElement ( "{}" ; [ "ready" ; cIsQuotable and wStep2OK and not cSpecialEquipment ; JSONBoolean ] ; [ "cat" ; cPricingCategory ; JSONString ] ; [ "catLabel" ; Category ; JSONString ] ; [ "rateBasis" ; cRateBasis ; JSONString ] ; [ "tier" ; cVehicleTier ; JSONString ] ; [ "vinTier" ; If ( cCategoryKey = "truck_bus" ; "CBM" ; "FLAT" ) ; JSONString ] ; [ "incompletePickup" ; cIsIncompletePickup ; JSONBoolean ] ; [ "mach.year" ; MachYear ; JSONString ] ; [ "mach.makeModel" ; Trim ( MachMake & " " & MachModel ) ; JSONString ] ; [ "baseRate" ; cBaseRate + 0 ; JSONNumber ] ; [ "cbm" ; cCBM + 0 ; JSONNumber ] ; [ "surchargeRows" ; cSurchargeRows ; JSONString ] ; [ "declaredValue" ; DeclaredValue + 0 ; JSONNumber ] ; [ "route" ; wRoute ; JSONString ] ; [ "cargoType" ; wCargoLine ; JSONString ] ; [ "decoded" ; cIsVehicle and cVINDecoded ; JSONBoolean ] ; [ "vehicle.year" ; v_ModelYear ; JSONString ] ; [ "vehicle.make" ; v_Make ; JSONString ] ; [ "vehicle.model" ; v_Model ; JSONString ] ; [ "vehicle.body" ; v_BodyClass ; JSONString ] ; [ "vehicle.type" ; v_VehicleType ; JSONString ] ; [ "vehicle.fuel" ; v_FuelType ; JSONString ] ; [ "vehicle.cc" ; v_DisplacementCC ; JSONString ] ; [ "vehicle.liters" ; v_DisplacementL ; JSONString ] ; [ "vehicle.gvwr" ; v_GVWR ; JSONString ] ; [ "vehicle.gvwrClass" ; v_GVWRClass ; JSONString ] ; [ "vehicle.plant" ; v_PlantCountry ; JSONString ] ; [ "vehicle.schedB" ; cScheduleB ; JSONString ] )'),
   calc("wAsideViewer", "Text", `"data:text/html;charset=utf-8," & Substitute ( ${fmString(template)} ; "__DATA__" ; wAsideJSON )`),
 ];
 fs.writeFileSync(path.join(OUT_XML, "fields-web.xml"), snippet(webFields.map((fl, i) => fieldXml("QUOTES", fl, 900 + i)).join("")), "utf8");
@@ -613,6 +628,8 @@ const categoryPick = script("Category · Choose", [
   S.comment("Category buttons. Sets the category and leaves the active field, so a field the new category hides (like the VIN) is not left on screen."),
   S.setVar("$wasMachinery", 'QUOTES::cCategoryKey = "high_heavy"'),
   S.setField("QUOTES", "Category", "Get ( ScriptParameter )"),
+  S.setField("QUOTES", "VINCategoryNote", '""'),
+  S.performScript("VIN · Match Category", '""'),
   S.if('QUOTES::cCategoryKey ≠ "high_heavy"'),
   S.comment("Web updateMachinerySelectionState(): leaving High and Heavy clears the cargo type and description."),
   S.setField("QUOTES", "CargoType", '""'),
