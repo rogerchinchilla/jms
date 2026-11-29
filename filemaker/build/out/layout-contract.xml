@@ -1,0 +1,3156 @@
+<?xml version="1.0" encoding="UTF-8"?><fmxmlsnippet type="LayoutObjectList"><Layout enclosingRectTop="0" enclosingRectLeft="0" enclosingRectBottom="640" enclosingRectRight="1180"><Object type="Rect" key="1055" LabelKey="0" flags="0" rotation="0"><Bounds top="0" left="0" bottom="640" right="1180"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(93.33%,94.51%,96.47%,1);
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Rect" key="1056" LabelKey="0" flags="0" rotation="0"><Bounds top="16" left="16" bottom="100" right="1164"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(11.76%,22.75%,37.25%,1);
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 16pt 16pt;
+	border-top-right-radius: 16pt 16pt;
+	border-bottom-right-radius: 16pt 16pt;
+	border-bottom-left-radius: 16pt 16pt;
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Field" key="1057" LabelKey="0" flags="0" rotation="0"><Bounds top="45" left="40" bottom="73" right="900"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::cHeadline</Name><ExtendedAttributes fontHeight="23" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>23</Font-size><Face>1</Face><Color>#FFFFFF</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 0pt;
+	padding-right: 0pt;
+	padding-bottom: 0pt;
+	padding-left: 0pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 23pt;
+	color: rgba(100.00%,100.00%,100.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="cHeadline" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1058" LabelKey="0" flags="0" rotation="0"><Bounds top="0" left="0" bottom="1" right="1"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Button" key="1059" LabelKey="0" flags="0" rotation="0"><Bounds top="42" left="996" bottom="74" right="1140"/><TextObj flags="2"><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(11.76%,22.75%,37.25%,1);
+	border-top-color: rgba(43.53%,52.55%,65.10%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(43.53%,52.55%,65.10%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(43.53%,52.55%,65.10%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(43.53%,52.55%,65.10%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 8pt 8pt;
+	border-top-right-radius: 8pt 8pt;
+	border-bottom-right-radius: 8pt 8pt;
+	border-bottom-left-radius: 8pt 8pt;
+	text-align: center;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 13pt;
+	color: rgba(100.00%,100.00%,100.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:hover .self
+{
+	background-color: rgba(16.86%,29.80%,46.27%,1);
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>Back to Quote</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>1</Face><Color>#FFFFFF</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>Back to Quote</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj><ButtonObj buttonFlags="0" iconSize="8" displayType="0"><Step enable="True" id="6" name="Go to Layout"><LayoutDestination value="SelectedLayout"/><Layout id="0" name="QUOTES"/></Step></ButtonObj></Object><Object type="Rect" key="1060" LabelKey="0" flags="0" rotation="0"><Bounds top="0" left="0" bottom="1" right="1"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1061" LabelKey="0" flags="0" rotation="0"><Bounds top="30" left="40" bottom="44" right="400"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#FF6B35</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(100.00%,41.96%,20.78%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>SERVICE CONTRACT  ·  SOURCE OF EVERY QUOTE RULE</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#FF6B35</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>SERVICE CONTRACT  ·  SOURCE OF EVERY QUOTE RULE</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1062" LabelKey="0" flags="0" rotation="0"><Bounds top="74" left="40" bottom="94" right="900"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::cPeriodText</Name><ExtendedAttributes fontHeight="12" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>12</Font-size><Face>0</Face><Color>#C7D2E2</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 0pt;
+	padding-right: 0pt;
+	padding-bottom: 0pt;
+	padding-left: 0pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 12pt;
+	color: rgba(78.04%,82.35%,88.63%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="cPeriodText" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1063" LabelKey="0" flags="0" rotation="0"><Bounds top="132" left="16" bottom="212" right="276"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(88.63%,90.59%,93.73%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(88.63%,90.59%,93.73%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(88.63%,90.59%,93.73%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(88.63%,90.59%,93.73%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 14pt 14pt;
+	border-top-right-radius: 14pt 14pt;
+	border-bottom-right-radius: 14pt 14pt;
+	border-bottom-left-radius: 14pt 14pt;
+	box-shadow: 0pt 1pt 3pt 0pt rgba(0%,0%,0%,0.08);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1064" LabelKey="0" flags="0" rotation="0"><Bounds top="146" left="34" bottom="160" right="256"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>ACTIVE RATES</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>ACTIVE RATES</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1065" LabelKey="0" flags="0" rotation="0"><Bounds top="164" left="34" bottom="200" right="256"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::cRateCount</Name><ExtendedAttributes fontHeight="26" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>26</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 0pt;
+	padding-right: 0pt;
+	padding-bottom: 0pt;
+	padding-left: 0pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 26pt;
+	color: rgba(11.76%,22.75%,37.25%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="cRateCount" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1066" LabelKey="0" flags="0" rotation="0"><Bounds top="132" left="306" bottom="212" right="566"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(88.63%,90.59%,93.73%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(88.63%,90.59%,93.73%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(88.63%,90.59%,93.73%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(88.63%,90.59%,93.73%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 14pt 14pt;
+	border-top-right-radius: 14pt 14pt;
+	border-bottom-right-radius: 14pt 14pt;
+	border-bottom-left-radius: 14pt 14pt;
+	box-shadow: 0pt 1pt 3pt 0pt rgba(0%,0%,0%,0.08);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1067" LabelKey="0" flags="0" rotation="0"><Bounds top="146" left="324" bottom="160" right="546"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>LANES COVERED</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>LANES COVERED</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1068" LabelKey="0" flags="0" rotation="0"><Bounds top="164" left="324" bottom="200" right="546"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::cLaneCount</Name><ExtendedAttributes fontHeight="26" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>26</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 0pt;
+	padding-right: 0pt;
+	padding-bottom: 0pt;
+	padding-left: 0pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 26pt;
+	color: rgba(11.76%,22.75%,37.25%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="cLaneCount" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1069" LabelKey="0" flags="0" rotation="0"><Bounds top="132" left="596" bottom="212" right="856"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(88.63%,90.59%,93.73%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(88.63%,90.59%,93.73%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(88.63%,90.59%,93.73%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(88.63%,90.59%,93.73%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 14pt 14pt;
+	border-top-right-radius: 14pt 14pt;
+	border-bottom-right-radius: 14pt 14pt;
+	border-bottom-left-radius: 14pt 14pt;
+	box-shadow: 0pt 1pt 3pt 0pt rgba(0%,0%,0%,0.08);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1070" LabelKey="0" flags="0" rotation="0"><Bounds top="146" left="614" bottom="160" right="836"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>CONTRACT RULES</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>CONTRACT RULES</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1071" LabelKey="0" flags="0" rotation="0"><Bounds top="164" left="614" bottom="200" right="836"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::cRuleCount</Name><ExtendedAttributes fontHeight="26" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>26</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 0pt;
+	padding-right: 0pt;
+	padding-bottom: 0pt;
+	padding-left: 0pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 26pt;
+	color: rgba(11.76%,22.75%,37.25%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="cRuleCount" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1072" LabelKey="0" flags="0" rotation="0"><Bounds top="132" left="886" bottom="212" right="1146"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(88.63%,90.59%,93.73%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(88.63%,90.59%,93.73%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(88.63%,90.59%,93.73%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(88.63%,90.59%,93.73%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 14pt 14pt;
+	border-top-right-radius: 14pt 14pt;
+	border-bottom-right-radius: 14pt 14pt;
+	border-bottom-left-radius: 14pt 14pt;
+	box-shadow: 0pt 1pt 3pt 0pt rgba(0%,0%,0%,0.08);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1073" LabelKey="0" flags="0" rotation="0"><Bounds top="146" left="904" bottom="160" right="1126"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>SURCHARGES</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>SURCHARGES</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1074" LabelKey="0" flags="0" rotation="0"><Bounds top="164" left="904" bottom="200" right="1126"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::cSurchargeCount</Name><ExtendedAttributes fontHeight="26" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>26</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 0pt;
+	padding-right: 0pt;
+	padding-bottom: 0pt;
+	padding-left: 0pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 26pt;
+	color: rgba(11.76%,22.75%,37.25%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="cSurchargeCount" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1075" LabelKey="0" flags="0" rotation="0"><Bounds top="228" left="16" bottom="624" right="584"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(88.63%,90.59%,93.73%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(88.63%,90.59%,93.73%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(88.63%,90.59%,93.73%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(88.63%,90.59%,93.73%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 14pt 14pt;
+	border-top-right-radius: 14pt 14pt;
+	border-bottom-right-radius: 14pt 14pt;
+	border-bottom-left-radius: 14pt 14pt;
+	box-shadow: 0pt 1pt 3pt 0pt rgba(0%,0%,0%,0.08);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1076" LabelKey="0" flags="0" rotation="0"><Bounds top="242" left="36" bottom="256" right="216"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#FF6B35</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(100.00%,41.96%,20.78%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>TERMS</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#FF6B35</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>TERMS</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Text" key="1077" LabelKey="0" flags="0" rotation="0"><Bounds top="256" left="36" bottom="278" right="564"/><TextObj flags="0"><ExtendedAttributes fontHeight="17" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>17</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 17pt;
+	color: rgba(11.76%,22.75%,37.25%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>Dates &amp; Status</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>17</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>Dates &amp; Status</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Text" key="1078" LabelKey="0" flags="0" rotation="0"><Bounds top="288" left="36" bottom="302" right="300"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>CONTRACT NUMBER</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>CONTRACT NUMBER</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1079" LabelKey="0" flags="0" rotation="0"><Bounds top="304" left="36" bottom="334" right="296"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::ContractNumber</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>1</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="ContractNumber" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1080" LabelKey="0" flags="0" rotation="0"><Bounds top="288" left="310" bottom="302" right="560"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>CONTRACT NAME</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>CONTRACT NAME</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1081" LabelKey="0" flags="0" rotation="0"><Bounds top="304" left="310" bottom="334" right="564"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::ContractName</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="ContractName" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1082" LabelKey="0" flags="0" rotation="0"><Bounds top="346" left="36" bottom="360" right="300"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>START DATE</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>START DATE</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1083" LabelKey="0" flags="0" rotation="0"><Bounds top="362" left="36" bottom="392" right="296"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="6" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::StartDate</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="StartDate" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1084" LabelKey="0" flags="0" rotation="0"><Bounds top="346" left="310" bottom="360" right="560"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>END DATE</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>END DATE</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1085" LabelKey="0" flags="0" rotation="0"><Bounds top="362" left="310" bottom="392" right="564"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="6" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::EndDate</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="EndDate" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1086" LabelKey="0" flags="0" rotation="0"><Bounds top="404" left="36" bottom="418" right="300"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>STATUS</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>STATUS</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1087" LabelKey="0" flags="0" rotation="0"><Bounds top="420" left="36" bottom="450" right="296"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="2" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::Status</Name><ValueList>Contract Status</ValueList><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="Status" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/><ValueList name="Contract Status" id="5"/></DDRInfo></FieldObj></Object><Object type="Text" key="1088" LabelKey="0" flags="0" rotation="0"><Bounds top="404" left="310" bottom="418" right="560"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>DATE BASIS</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>DATE BASIS</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1089" LabelKey="0" flags="0" rotation="0"><Bounds top="420" left="310" bottom="450" right="564"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::DateBasis</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="DateBasis" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1090" LabelKey="0" flags="0" rotation="0"><Bounds top="462" left="36" bottom="476" right="300"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>AGREEMENT TYPE</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>AGREEMENT TYPE</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1091" LabelKey="0" flags="0" rotation="0"><Bounds top="478" left="36" bottom="508" right="296"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::AgreementType</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="AgreementType" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1092" LabelKey="0" flags="0" rotation="0"><Bounds top="462" left="310" bottom="476" right="560"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>CARRIER</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>CARRIER</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1093" LabelKey="0" flags="0" rotation="0"><Bounds top="478" left="310" bottom="508" right="564"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::CarrierID</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="CarrierID" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1094" LabelKey="0" flags="0" rotation="0"><Bounds top="520" left="36" bottom="534" right="560"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>NOTES</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>NOTES</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1095" LabelKey="0" flags="0" rotation="0"><Bounds top="536" left="36" bottom="604" right="564"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::Notes</Name><ExtendedAttributes fontHeight="11.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>11.5</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 11.5pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="Notes" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Rect" key="1096" LabelKey="0" flags="0" rotation="0"><Bounds top="228" left="600" bottom="624" right="1164"/><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(88.63%,90.59%,93.73%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(88.63%,90.59%,93.73%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(88.63%,90.59%,93.73%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(88.63%,90.59%,93.73%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 14pt 14pt;
+	border-top-right-radius: 14pt 14pt;
+	border-bottom-right-radius: 14pt 14pt;
+	border-bottom-left-radius: 14pt 14pt;
+	box-shadow: 0pt 1pt 3pt 0pt rgba(0%,0%,0%,0.08);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><RenderFormat renderType="0"></RenderFormat></Object><Object type="Text" key="1097" LabelKey="0" flags="0" rotation="0"><Bounds top="242" left="620" bottom="256" right="800"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#FF6B35</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(100.00%,41.96%,20.78%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>PRICING RULES</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#FF6B35</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>PRICING RULES</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Text" key="1098" LabelKey="0" flags="0" rotation="0"><Bounds top="256" left="620" bottom="278" right="1144"/><TextObj flags="0"><ExtendedAttributes fontHeight="17" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>17</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 17pt;
+	color: rgba(11.76%,22.75%,37.25%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>Applied to Every Quote</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>17</Font-size><Face>1</Face><Color>#1E3A5F</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>Applied to Every Quote</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Text" key="1099" LabelKey="0" flags="0" rotation="0"><Bounds top="288" left="620" bottom="302" right="860"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>INSURANCE (% OF DECLARED VALUE)</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>INSURANCE (% OF DECLARED VALUE)</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1100" LabelKey="0" flags="0" rotation="0"><Bounds top="304" left="620" bottom="334" right="860"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::InsuranceRatePct</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	text-align: right;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="InsuranceRatePct" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1101" LabelKey="0" flags="0" rotation="0"><Bounds top="288" left="880" bottom="302" right="1144"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>QUOTE VALIDITY (DAYS)</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>QUOTE VALIDITY (DAYS)</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1102" LabelKey="0" flags="0" rotation="0"><Bounds top="304" left="880" bottom="334" right="1144"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::QuoteValidityDays</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	text-align: right;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="QuoteValidityDays" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1103" LabelKey="0" flags="0" rotation="0"><Bounds top="346" left="620" bottom="360" right="860"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>ACCEPTS NON-RUNNING UNITS (1 = YES)</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>ACCEPTS NON-RUNNING UNITS (1 = YES)</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1104" LabelKey="0" flags="0" rotation="0"><Bounds top="362" left="620" bottom="392" right="860"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::AllowsNonRunning</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	text-align: right;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="AllowsNonRunning" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1105" LabelKey="0" flags="0" rotation="0"><Bounds top="346" left="880" bottom="360" right="1144"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>CURRENCY</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>CURRENCY</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1106" LabelKey="0" flags="0" rotation="0"><Bounds top="362" left="880" bottom="392" right="1144"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::Currency</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="Currency" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1107" LabelKey="0" flags="0" rotation="0"><Bounds top="404" left="620" bottom="418" right="860"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>BROKER MARGIN (STORED, NOT APPLIED)</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>BROKER MARGIN (STORED, NOT APPLIED)</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1108" LabelKey="0" flags="0" rotation="0"><Bounds top="420" left="620" bottom="450" right="860"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::BrokerMargin</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	text-align: right;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="BrokerMargin" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1109" LabelKey="0" flags="0" rotation="0"><Bounds top="404" left="880" bottom="418" right="1144"/><TextObj flags="0"><ExtendedAttributes fontHeight="9.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue-Bold);
+	font-weight: bold;
+	font-size: 9.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>DOC FEE (STORED, NOT APPLIED)</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue-Bold">Helvetica Neue</Font-family><Font-size>9.5</Font-size><Face>1</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>DOC FEE (STORED, NOT APPLIED)</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object><Object type="Field" key="1110" LabelKey="0" flags="0" rotation="0"><Bounds top="420" left="880" bottom="450" right="1144"/><FieldObj numOfReps="1" flags="32" inputMode="0" keyboardType="1" displayType="0" quickFind="1" pictFormat="5"><Name>SERVICE_CONTRACTS::DocFee</Name><ExtendedAttributes fontHeight="13" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>13</Font-size><Face>0</Face><Color>#1B2433</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(100.00%,100.00%,100.00%,1);
+	border-top-color: rgba(85.10%,87.45%,90.98%,1);
+	border-top-style: solid;
+	border-top-width: 1pt;
+	border-right-color: rgba(85.10%,87.45%,90.98%,1);
+	border-right-style: solid;
+	border-right-width: 1pt;
+	border-bottom-color: rgba(85.10%,87.45%,90.98%,1);
+	border-bottom-style: solid;
+	border-bottom-width: 1pt;
+	border-left-color: rgba(85.10%,87.45%,90.98%,1);
+	border-left-style: solid;
+	border-left-width: 1pt;
+	border-top-left-radius: 7pt 7pt;
+	border-top-right-radius: 7pt 7pt;
+	border-bottom-right-radius: 7pt 7pt;
+	border-bottom-left-radius: 7pt 7pt;
+	padding-top: 1pt;
+	padding-right: 8pt;
+	padding-bottom: 1pt;
+	padding-left: 8pt;
+	text-align: right;
+	-fm-text-vertical-align: center;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 13pt;
+	color: rgba(10.59%,14.12%,20.00%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:focus .self
+{
+	border-top-color: rgba(100.00%,41.96%,20.78%,1);
+	border-top-width: 1.5pt;
+	border-right-color: rgba(100.00%,41.96%,20.78%,1);
+	border-right-width: 1.5pt;
+	border-bottom-color: rgba(100.00%,41.96%,20.78%,1);
+	border-bottom-width: 1.5pt;
+	border-left-color: rgba(100.00%,41.96%,20.78%,1);
+	border-left-width: 1.5pt;
+}
+</LocalCSS></Styles><DDRInfo><Field name="DocFee" id="0" repetition="1" maxRepetition="1" table="SERVICE_CONTRACTS"/></DDRInfo></FieldObj></Object><Object type="Text" key="1111" LabelKey="0" flags="0" rotation="0"><Bounds top="470" left="620" bottom="600" right="1144"/><TextObj flags="0"><ExtendedAttributes fontHeight="11.5" graphicFormat="5"><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>11.5</Font-size><Face>0</Face><Color>#66728A</Color></CharacterStyle></ExtendedAttributes><Styles><LocalCSS>self:normal .self
+{
+	background-color: rgba(0%,0%,0%,0);
+	background-image: none;
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+	border-top-left-radius: 0pt 0pt;
+	border-top-right-radius: 0pt 0pt;
+	border-bottom-right-radius: 0pt 0pt;
+	border-bottom-left-radius: 0pt 0pt;
+	-fm-text-vertical-align: top;
+	font-family: -fm-font-family(Helvetica Neue,HelveticaNeue);
+	font-weight: normal;
+	font-size: 11.5pt;
+	color: rgba(40.00%,44.71%,54.12%,1);
+}
+self:normal .inner_border
+{
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+self:normal .baseline
+{
+	border-top-color: rgba(0%,0%,0%,0);
+	border-top-style: none;
+	border-top-width: 0pt;
+	border-right-color: rgba(0%,0%,0%,0);
+	border-right-style: none;
+	border-right-width: 0pt;
+	border-bottom-color: rgba(0%,0%,0%,0);
+	border-bottom-style: none;
+	border-bottom-width: 0pt;
+	border-left-color: rgba(0%,0%,0%,0);
+	border-left-style: none;
+	border-left-width: 0pt;
+}
+</LocalCSS></Styles><CharacterStyleVector><Style><Data>Rates (RATES), surcharges (SURCHARGES) and rules (CONTRACT_RULES) all carry this contract's ContractID. A quote uses only the Active contract whose dates cover the sailing date, so a lane, category or vehicle age that this contract does not allow cannot be quoted. Vehicle Age rules set the oldest model a country accepts. Manual Quote Cargo rules send listed equipment to a manual quote.</Data><CharacterStyle mask="32695"><Font-family codeSet="Other" fontId="0" postScript="HelveticaNeue">Helvetica Neue</Font-family><Font-size>11.5</Font-size><Face>0</Face><Color>#66728A</Color></CharacterStyle></Style></CharacterStyleVector><ParagraphStyleVector><Style><Data>Rates (RATES), surcharges (SURCHARGES) and rules (CONTRACT_RULES) all carry this contract's ContractID. A quote uses only the Active contract whose dates cover the sailing date, so a lane, category or vehicle age that this contract does not allow cannot be quoted. Vehicle Age rules set the oldest model a country accepts. Manual Quote Cargo rules send listed equipment to a manual quote.</Data><ParagraphStyle mask="0"></ParagraphStyle></Style></ParagraphStyleVector></TextObj></Object></Layout></fmxmlsnippet>

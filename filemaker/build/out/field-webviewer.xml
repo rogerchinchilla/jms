@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><fmxmlsnippet type="FMObjectList"><Field id="113" dataType="Text" fieldType="Calculated" name="cSummaryWebViewer"><Calculation table="QUOTES"><![CDATA["data:text/html;charset=utf-8," & Substitute ( "<!doctype html><html><head><meta charset=\"utf-8\"><style>
+:root{--navy:rgb(30,58,95);--orange:rgb(255,107,53);--ink:rgb(27,36,51);--muted:rgb(102,114,138);--line:rgb(228,232,239);--bg:rgb(245,247,250);--ok:rgb(23,115,74);--okbg:rgb(230,244,236);--warn:rgb(135,80,0);--warnbg:rgb(252,241,220);--bad:rgb(180,35,53);--badbg:rgb(251,233,236);--info:rgb(30,58,95);--infobg:rgb(233,239,247)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font:13px/1.45 -apple-system,\"SF Pro Text\",\"Helvetica Neue\",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{padding:14px;display:flex;flex-direction:column;gap:12px}
+.card{background:rgb(255,255,255);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.hero{background:var(--navy);border-color:var(--navy);color:rgb(255,255,255)}
+.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 4px;color:var(--muted)}
+.hero .eyebrow{color:rgba(255,255,255,.65)}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:700}
+.route{margin-top:4px;color:rgba(255,255,255,.85)}
+.status{border-radius:10px;padding:11px 14px;font-weight:600}
+.status.ok{background:var(--okbg);color:var(--ok)}
+.status.warn{background:var(--warnbg);color:var(--warn)}
+.status.block{background:var(--badbg);color:var(--bad)}
+.status.info{background:var(--infobg);color:var(--info)}
+.notes{margin:8px 0 0;padding-left:18px;font-weight:500}
+.notes li{margin:2px 0}
+h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.sub{padding:2px 0 2px 14px;font-size:12px;color:var(--muted)}
+.sub .v{font-weight:500}
+.total{border-top:1px dashed var(--line);margin-top:8px;padding-top:12px;font-size:20px;font-weight:700;color:var(--navy)}
+.total .v{color:var(--navy)}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.foot b{color:var(--ink);font-weight:600}
+.pill{display:inline-block;background:var(--orange);color:rgb(255,255,255);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:0;font-size:12.5px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:500}
+.empty{color:var(--muted);font-size:12.5px}
+</style></head><body><div class=\"wrap\" id=\"app\"></div><script>
+var d=__DATA__;
+function m(n){return Number(n||0).toLocaleString(\"en-US\",{style:\"currency\",currency:\"USD\"});}
+function e(s){return String(s==null?\"\":s).replace(/[&<>\"]/g,function(c){return{\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':'&quot;'}[c];});}
+function num(n,dp){return Number(n||0).toLocaleString(\"en-US\",{minimumFractionDigits:dp,maximumFractionDigits:dp});}
+function row(l,v,cls){return '<div class=\"row '+(cls||'')+'\"><span class=\"l\">'+l+'</span><span class=\"v\">'+v+'</span></div>';}
+var h='';
+h+='<div class=\"card hero\"><p class=\"eyebrow\">Quote '+e(d.quoteNumber)+(d.quoteDate?' &middot; '+e(d.quoteDate):'')+'</p><h1>Your Quote</h1>'+(d.route?'<div class=\"route\">'+e(d.route)+'</div>':'<div class=\"route\">Choose a route to begin.</div>')+'</div>';
+function lines(t){var CR=String.fromCharCode(13),LF=String.fromCharCode(10);return String(t||'').split(CR).join(LF).split(LF).filter(function(x){return x;});}
+var notes=lines(d.notes);
+h+='<div class=\"status '+e(d.kind)+'\">'+(d.ready?'Ready to quote':e(d.status))+(notes.length?'<ul class=\"notes\">'+notes.map(function(n){return '<li>'+e(n)+'</li>';}).join('')+'</ul>':'')+'</div>';
+if(d.ready){
+  var unitLabel=d.rateBasis==='W/M'?'revenue tons':(d.rateBasis==='Per Metric Ton'?'metric tons':'m³');
+  h+='<div class=\"card\"><h2>Price</h2>';
+  h+=row('Ocean Freight',m(d.oceanFreight));
+  if(d.rateBasis==='Flat per Unit'){h+=row('Flat rate',m(d.baseRate),'sub');}
+  else{
+    h+=row(num(d.units,3)+' '+unitLabel+' &times; '+m(d.baseRate),m(d.units*d.baseRate),'sub');
+    if(d.rateBasis==='W/M'){h+=row('Greater of '+num(d.cbm,3)+' m³ or '+num(d.tonnes,3)+' t','','sub');}
+    if(d.minimumCharge>d.units*d.baseRate){h+=row('Minimum charge applies',m(d.minimumCharge),'sub');}
+  }
+  h+=row('Surcharges',m(d.surcharges));
+  var rows=lines(d.surchargeRows);
+  if(!rows.length){h+=row('None','','sub');}
+  rows.forEach(function(r){var p=r.split('|');var a=Number(p[3]||0);var amt=p[2]==='Per CBM'?a*d.units:(p[2]==='Percent of Freight'?d.oceanFreight*a/100:a);
+    var how=p[2]==='Per CBM'?' ('+m(a)+' per '+(d.rateBasis==='W/M'?'revenue ton':'m³')+')':(p[2]==='Percent of Freight'?' ('+a+' percent)':'');
+    h+=row(e(p[0])+' &middot; '+e(p[1])+how,m(amt),'sub');});
+  h+=row('Insurance',m(d.insurance));
+  h+=row(num(d.insuranceRate,2).replace(/[.]00$/,'')+' percent of '+m(d.declaredValue)+' declared','','sub');
+  h+=row('Total All-In',m(d.total),'total');
+  h+='<div class=\"foot\"><span>Valid until <b>'+e(d.validUntil)+'</b></span><span>Service Contract <b>'+e(d.contract)+'</b>'+(d.contractPeriod?' ('+e(d.contractPeriod)+')':'')+'</span><span>Rate tier <span class=\"pill\">'+e(d.rateTier)+'</span></span></div>';
+  h+='</div>';
+}
+if(d.isVehicle){
+  var v=d.vehicle||{};
+  h+='<div class=\"card\"><h2>Vehicle</h2>';
+  if(v.make){
+    h+='<dl><dt>VIN</dt><dd>'+e(d.vin)+'</dd><dt>Year</dt><dd>'+e(v.year)+'</dd><dt>Make / Model</dt><dd>'+e(v.make)+' '+e(v.model)+'</dd><dt>Body Class</dt><dd>'+e(v.body)+'</dd><dt>Vehicle Type</dt><dd>'+e(v.type)+'</dd><dt>Fuel Type</dt><dd>'+e(v.fuel)+'</dd>'+(v.displacement?'<dt>Displacement</dt><dd>'+e(v.displacement)+'</dd>':'')+(v.gvwr?'<dt>GVWR</dt><dd>'+e(v.gvwr)+'</dd>':'')+'<dt>Plant Country</dt><dd>'+e(v.plant)+'</dd><dt>Schedule B</dt><dd>'+e(v.schedB)+'</dd><dt>NHTSA</dt><dd>'+e(v.nhtsa)+'</dd></dl>';
+  } else {h+='<p class=\"empty\">Enter the VIN and press Decode VIN. Details come from the NHTSA vPIC decoder.</p>';}
+  h+='</div>';
+}
+if(d.showCargo){
+  h+='<div class=\"card\"><h2>Cargo</h2><dl><dt>Volume</dt><dd>'+num(d.cbm,3)+' m³</dd><dt>Weight</dt><dd>'+num(d.tonnes,3)+' metric tons</dd>'+(d.cargoType?'<dt>Cargo Type</dt><dd>'+e(d.cargoType)+'</dd>':'')+'</dl></div>';
+}
+document.getElementById('app').innerHTML=h;
+</script></body></html>
+" ; "__DATA__" ; cSummaryJSON )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field></fmxmlsnippet>

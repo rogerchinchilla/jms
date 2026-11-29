@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><fmxmlsnippet type="FMObjectList"><Field id="900" dataType="Number" fieldType="Calculated" name="wStep1OK"><Calculation table="QUOTES"><![CDATA[not IsEmpty ( cCategoryKey ) and not IsEmpty ( OriginPortID ) and not IsEmpty ( DestinationCountryCode ) and not IsEmpty ( DestinationPortID )]]></Calculation><Comment>Web: Step 2 is dimmed until origin, destination country, destination port and category are chosen.</Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="901" dataType="Number" fieldType="Calculated" name="wVehicleDims"><Calculation table="QUOTES"><![CDATA[cIsVehicle and cVINDecoded and cDimsRequired]]></Calculation><Comment>Web: the vehicle dimensions panel shows once the decoded VIN is not a passenger vehicle.</Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="902" dataType="Number" fieldType="Calculated" name="wAgeAlert"><Calculation table="QUOTES"><![CDATA[cIsVehicle and cVINDecoded and cAgeBlocked]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="903" dataType="Number" fieldType="Calculated" name="wStep2OK"><Calculation table="QUOTES"><![CDATA[wStep1OK and ( ( cIsVehicle and Length ( cVIN ) = 17 and cVINDecoded and not cAgeBlocked and ( not wVehicleDims or ( DimLength > 0 and DimWidth > 0 and DimHeight > 0 ) ) ) or ( cCategoryKey = "high_heavy" and not IsEmpty ( CargoType ) and DimLength > 0 and DimWidth > 0 and DimHeight > 0 ) )]]></Calculation><Comment>Web isQuoteReady(): Step 3 is dimmed until this is true.</Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="904" dataType="Text" fieldType="Calculated" name="wState"><Calculation table="QUOTES"><![CDATA[Case ( cIsVehicle ; "veh" & If ( wAgeAlert ; 1 ; 0 ) & If ( wVehicleDims ; 1 ; 0 ) ; cCategoryKey = "high_heavy" ; Case ( CargoType = "Other (Describe)" ; "machDesc" ; cSpecialEquipment ; "machAlert" ; "mach" ) ; "none" )]]></Calculation><Comment>Which Step 2 arrangement the layout shows (objects hide by this value).</Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="905" dataType="Text" fieldType="Calculated" name="wVINStatus"><Calculation table="QUOTES"><![CDATA[Case ( Length ( cVIN ) ≠ 17 ; "Enter a full VIN to auto-fill details." ; cVINDecoded ; "VIN decoded successfully." ; not cVINFormatOK or ( not IsEmpty ( VINLookupError ) and VINDecodedFor = cVIN ) ; "Could not decode VIN. Check and try again." ; "Looking up VIN details..." )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="906" dataType="Text" fieldType="Calculated" name="wAgeAlertText"><Calculation table="QUOTES"><![CDATA[If ( IsEmpty ( cCountryName ) ; "This destination" ; cCountryName ) & " prohibits vehicles older than " & cAgeLimit & " years."]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="907" dataType="Text" fieldType="Calculated" name="wCBM"><Calculation table="QUOTES"><![CDATA[Let ( [ n = cCBM ; t = If ( IsEmpty ( DimLength ) and IsEmpty ( DimWidth ) and IsEmpty ( DimHeight ) ; "0.00" ; Int ( n ) & "." & Right ( "000" & Round ( Mod ( n ; 1 ) * 1000 ; 0 ) ; 3 ) ) ] ; TextStyleAdd ( t ; Bold ) & TextColor ( TextSize ( " m³" ; 14 ) ; RGB ( 100 ; 116 ; 139 ) ) )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="908" dataType="Text" fieldType="Calculated" name="wRoute"><Calculation table="QUOTES"><![CDATA[Let ( [ o = ExecuteSQL ( "SELECT PortName, CBPPortCode FROM PORTS WHERE PortID = ?" ; "|" ; "" ; OriginPortID ) ; d = ExecuteSQL ( "SELECT PortName, ScheduleKCode FROM PORTS WHERE PortID = ?" ; "|" ; "" ; DestinationPortID ) ; ok = not ( IsEmpty ( o ) or o = "?" ) ; dk = not ( IsEmpty ( d ) or d = "?" ) ; on = If ( ok ; GetValue ( Substitute ( o ; "|" ; ¶ ) ; 1 ) ; "-" ) ; oc = If ( ok ; GetValue ( Substitute ( o ; "|" ; ¶ ) ; 2 ) ; "-" ) ; dn = If ( dk ; GetValue ( Substitute ( d ; "|" ; ¶ ) ; 1 ) ; "-" ) ; sk = If ( dk ; Filter ( GetValue ( Substitute ( d ; "|" ; ¶ ) ; 2 ) ; "0123456789" ) ; "" ) ; dl = If ( IsEmpty ( cCountryName ) ; dn ; If ( dk ; dn & ", " & cCountryName ; cCountryName ) ) ] ; If ( IsEmpty ( OriginPortID ) and IsEmpty ( DestinationCountryCode ) and IsEmpty ( DestinationPortID ) ; "-" ; on & " (Port " & oc & ") → " & dl & " (Port " & If ( Length ( sk ) = 5 ; sk ; "-" ) & ")" ) )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="909" dataType="Text" fieldType="Calculated" name="wCargoLine"><Calculation table="QUOTES"><![CDATA[If ( cCategoryKey ≠ "high_heavy" or IsEmpty ( CargoType ) ; "-" ; If ( CargoType = "Other (Describe)" ; "Other - " & If ( IsEmpty ( CargoDescription ) ; "Description required" ; CargoDescription ) ; CargoType ) )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="910" dataType="Text" fieldType="Calculated" name="wAsideJSON"><Calculation table="QUOTES"><![CDATA[JSONSetElement ( "{}" ; [ "ready" ; cIsQuotable and wStep2OK and not cSpecialEquipment ; JSONBoolean ] ; [ "cat" ; cPricingCategory ; JSONString ] ; [ "catLabel" ; Category ; JSONString ] ; [ "rateBasis" ; cRateBasis ; JSONString ] ; [ "tier" ; cVehicleTier ; JSONString ] ; [ "baseRate" ; cBaseRate + 0 ; JSONNumber ] ; [ "cbm" ; cCBM + 0 ; JSONNumber ] ; [ "surchargeRows" ; cSurchargeRows ; JSONString ] ; [ "declaredValue" ; DeclaredValue + 0 ; JSONNumber ] ; [ "route" ; wRoute ; JSONString ] ; [ "cargoType" ; wCargoLine ; JSONString ] ; [ "decoded" ; cIsVehicle and cVINDecoded ; JSONBoolean ] ; [ "vehicle.year" ; v_ModelYear ; JSONString ] ; [ "vehicle.make" ; v_Make ; JSONString ] ; [ "vehicle.model" ; v_Model ; JSONString ] ; [ "vehicle.body" ; v_BodyClass ; JSONString ] ; [ "vehicle.type" ; v_VehicleType ; JSONString ] ; [ "vehicle.fuel" ; v_FuelType ; JSONString ] ; [ "vehicle.cc" ; v_DisplacementCC ; JSONString ] ; [ "vehicle.liters" ; v_DisplacementL ; JSONString ] ; [ "vehicle.gvwr" ; v_GVWR ; JSONString ] ; [ "vehicle.gvwrClass" ; v_GVWRClass ; JSONString ] ; [ "vehicle.plant" ; v_PlantCountry ; JSONString ] ; [ "vehicle.schedB" ; cScheduleB ; JSONString ] )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field><Field id="911" dataType="Text" fieldType="Calculated" name="wAsideViewer"><Calculation table="QUOTES"><![CDATA["data:text/html;charset=utf-8," & Substitute ( "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+<link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">
+<style>
+/* Same values as the web aside: Tailwind slate scale, navy rgb(30,58,95), Poppins. No hash characters (the web viewer URL would cut there). */
+*{box-sizing:border-box;margin:0}
+html,body{background:rgb(248,250,252)}
+body{font-family:\"Poppins\",sans-serif;color:rgb(15,23,42);-webkit-font-smoothing:antialiased;line-height:1.5}
+aside{padding:32px 24px;border-left:1px solid rgb(241,245,249);min-height:100vh}
+aside>*+*{margin-top:24px}
+.eyebrow{font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.1em;color:rgb(148,163,184);font-weight:700}
+h2{font-size:24px;line-height:32px;font-weight:700;color:rgb(30,58,95)}
+.desc{font-size:14px;line-height:20px;color:rgb(100,116,139)}
+.card{background:rgb(255,255,255);border:1px solid rgb(241,245,249);border-radius:16px;padding:20px}
+.stack>*+*{margin-top:16px}
+.grp>*+*{margin-top:8px}
+.row{display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:20px;font-weight:600;color:rgb(71,85,105)}
+.tog{display:flex;align-items:center;gap:4px;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.ico{width:16px;height:16px;color:rgb(148,163,184);display:inline-block;vertical-align:middle}
+.lines{font-size:12px;line-height:16px;color:rgb(100,116,139);padding-left:16px}
+.lines>*+*{margin-top:4px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.line .l{display:flex;align-items:center;gap:8px}
+.line .v{font-weight:600;color:rgb(71,85,105)}
+.tip{position:relative;display:inline-flex;align-items:center}
+.tip .ico{width:14px;height:14px}
+.tip .t{position:absolute;left:-104px;top:16px;margin-top:8px;z-index:10;display:none;width:224px;border-radius:8px;background:rgb(30,41,59);padding:8px 12px;font-size:11px;line-height:16px;color:rgb(255,255,255);box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.tip:hover .t{display:block}
+.hidden{display:none}
+.total{border-top:1px dashed rgb(226,232,240);padding-top:16px;display:flex;align-items:center;justify-content:space-between;font-size:18px;line-height:28px;font-weight:700;color:rgb(30,58,95)}
+h3{font-size:14px;line-height:20px;font-weight:700;color:rgb(30,58,95);margin-bottom:12px}
+.details{font-size:12px;line-height:16px;color:rgb(100,116,139)}
+.details>*+*{margin-top:8px}
+</style></head><body><aside id=\"app\"></aside><script>
+var d=__DATA__;
+var CHEV_DOWN='<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg>';
+var CHEV_UP='<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 15-6-6-6 6\"/></svg>';
+var INFO='<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/></svg>';
+function money(n){return Number(n||0).toLocaleString(\"en-US\",{style:\"currency\",currency:\"USD\",minimumFractionDigits:2,maximumFractionDigits:2});}
+function e(s){return String(s==null?\"\":s).replace(/[&<>\"]/g,function(c){return{\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c];});}
+function lines(t){var CR=String.fromCharCode(13),LF=String.fromCharCode(10);return String(t||\"\").split(CR).join(LF).split(LF).filter(function(x){return x;});}
+var NAMES={BAF:\"BAF\",SRC:\"SRC\",\"THC-ORIGIN\":\"THC/Wheeled\",COURIER:\"FedEx\",LSF:\"LSF\"};
+var ocean=0,sur=0,ins=0,total=0,oceanLines=[],surLines=[],tier=\"\";
+if(d.ready){
+  var rows=lines(d.surchargeRows).map(function(r){var p=r.split(\"|\");return{code:p[0],basis:p[2],amount:Number(p[3]||0)};});
+  var cbm=Number(d.cbm||0),base=Number(d.baseRate||0);
+  if(d.cat===\"passenger_car\"){
+    ocean=base;sur=0;tier=\"FLAT\";
+    oceanLines=[{label:\"Flat rate\",value:money(ocean),info:\"All-in ocean freight for passenger cars on this route.\"}];
+    surLines=[{label:\"None\",value:money(0),info:\"No surcharges apply to passenger cars.\"}];
+  }else if(d.rateBasis===\"Per CBM\"){
+    ocean=cbm*base;tier=d.cat===\"high_heavy\"?\"W/M\":\"CBM\";
+    oceanLines=[{label:\"Cubic meters\",value:cbm.toFixed(3)+\" m³\",info:\"Volume calculated from length x width x height.\"},
+      {label:\"Ocean Freight\",value:money(ocean),info:money(base)+\" per cubic meter.\"}];
+    rows.forEach(function(r){
+      var amt=r.basis===\"Per CBM\"?cbm*r.amount:r.amount;sur+=amt;
+      var info=r.code===\"BAF\"?\"Bunker Adjustment Factor, \"+money(r.amount)+\" per cubic meter.\":r.code===\"SRC\"?\"Security Related Charges, \"+money(r.amount)+\" per cubic meter.\":r.code===\"THC-ORIGIN\"?\"Terminal Handling Charge for wheeled units.\":\"Document courier fee per unit.\";
+      surLines.push({label:NAMES[r.code]||r.code,value:money(amt),info:info});
+    });
+  }else{
+    tier=String(d.tier||\"sedan\").toUpperCase();
+    var baf=0,lsf=0;rows.forEach(function(r){if(r.code===\"BAF\")baf=r.amount;if(r.code===\"LSF\")lsf=r.amount;});
+    ocean=base+baf+lsf;sur=0;
+    oceanLines=[{label:\"Base\",value:money(base),info:\"Base ocean freight for this route.\"},
+      {label:\"BAF\",value:money(baf),info:\"Bunker Adjustment Factor.\"},
+      {label:\"LSF\",value:money(lsf),info:\"Low Sulfur Fuel surcharge.\"}];
+    surLines=[{label:\"None\",value:money(0),info:\"No surcharges apply to this rate tier.\"}];
+  }
+  ins=Number(d.declaredValue||0)*0.02;total=ocean+sur+ins;
+}
+function items(a){if(!a.length)return \"-\";return a.map(function(i){return '<div class=\"line\"><div class=\"l\"><span>'+e(i.label)+'</span><span class=\"tip\">'+INFO+'<span class=\"t\">'+e(i.info)+'</span></span></div><span class=\"v\">'+e(i.value)+'</span></div>';}).join(\"\");}
+var v=d.vehicle||{},dec=d.decoded;
+function u(x){return x?x:\"Unknown\";}
+var disp=\"-\";if(dec){var cc=Number(v.cc||0)||Number(v.liters||0)*1000;disp=cc?Math.round(cc).toLocaleString()+\" cc (\"+(cc/1000).toFixed(1)+\" L)\":\"-\";}
+var h='';
+h+='<div><p class=\"eyebrow\">Step 4</p><h2>Your Quote</h2><p class=\"desc\">A clean breakdown of your all-in pricing.</p></div>';
+h+='<div class=\"card stack\">';
+h+='<div class=\"grp\"><div class=\"row\"><button class=\"tog\" data-t=\"o\"><span>Ocean Freight</span><span id=\"io\">'+CHEV_DOWN+'</span></button><span>'+money(ocean)+'</span></div><div id=\"o\" class=\"lines hidden\">'+items(oceanLines)+'</div></div>';
+h+='<div class=\"grp\"><div class=\"row\"><button class=\"tog\" data-t=\"s\"><span>Surcharges</span><span id=\"is\">'+CHEV_DOWN+'</span></button><span>'+money(sur)+'</span></div><div id=\"s\" class=\"lines hidden\">'+items(surLines)+'</div></div>';
+h+='<div class=\"row\"><span>Insurance</span><span>'+money(ins)+'</span></div>';
+h+='<div class=\"total\"><span>Total All-In</span><span>'+money(total)+'</span></div>';
+h+='</div>';
+h+='<div class=\"card\"><h3>Details</h3><div class=\"details\">';
+h+='<p>Route: '+e(d.route||\"-\")+'</p>';
+h+='<p>Category: '+e(d.ready?d.catLabel:\"-\")+'</p>';
+h+='<p>Cargo Type: '+e(d.cargoType||\"-\")+'</p>';
+h+='<p>Body Class: '+e(dec?u(v.body):\"-\")+'</p>';
+h+='<p>Rate Tier: '+e(d.ready?tier:\"-\")+'</p>';
+h+='<p>Model Year: '+e(dec?u(v.year):\"-\")+'</p>';
+h+='<p>Make / Model: '+e(dec?(u(v.make)+\" \"+(v.model||\"\")).trim():\"-\")+'</p>';
+h+='<p>Vehicle Type: '+e(dec?u(v.type):\"-\")+'</p>';
+h+='<p>Fuel Type: '+e(dec?u(v.fuel):\"-\")+'</p>';
+h+='<p>Displacement: '+e(disp)+'</p>';
+h+='<p>GVWR: '+e(dec?u(v.gvwr):\"-\")+'</p>';
+h+='<p>GVWR Class: '+e(dec?u(v.gvwrClass):\"-\")+'</p>';
+h+='<p>Plant Country: '+e(dec?u(v.plant):\"-\")+'</p>';
+h+='<p>Schedule B Code: '+e(dec&&v.schedB?String(v.schedB).split(\" \")[0]:\"-\")+'</p>';
+h+='</div></div>';
+document.getElementById(\"app\").innerHTML=h;
+Array.prototype.forEach.call(document.querySelectorAll(\".tog\"),function(b){b.addEventListener(\"click\",function(){var id=b.getAttribute(\"data-t\");var s=document.getElementById(id);var hid=s.classList.toggle(\"hidden\");document.getElementById(\"i\"+id).innerHTML=hid?CHEV_DOWN:CHEV_UP;});});
+</script></body></html>
+" ; "__DATA__" ; wAsideJSON )]]></Calculation><Comment></Comment><Storage autoIndex="True" index="None" indexLanguage="English" global="False" maxRepetition="1" storeCalculationResults="False"/></Field></fmxmlsnippet>

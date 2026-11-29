@@ -1,0 +1,28 @@
+PortID,PortName,CountryCode,CountryName,PortRole,CBPPortCode,ScheduleKCode,UNLOCODE,CoastSide,Notes,IsActive
+NEWARK_NJ,"Newark, NJ",US,United States,US Origin,4601,,,,"Covers the major Newark/Elizabeth terminals (FAPS, PNCT).",1
+PROVIDENCE_RI,"Providence, RI",US,United States,US Origin,0502,,,,Known as ProvPort; often used for smaller RoRo loads.,1
+BALTIMORE_MD,"Baltimore, MD",US,United States,US Origin,1303,,,,One of the busiest RoRo ports for machinery (Dundalk Marine Terminal).,1
+MIAMI_FL,"Miami, FL",US,United States,US Origin,5201,,,,Primary hub for Seaboard Marine and King Ocean.,1
+DR_RIO_HAINA,Rio Haina,DO,Dominican Republic,Foreign Destination,,24741,DOHAI,,,1
+DR_CAUCEDO,Caucedo,DO,Dominican Republic,Foreign Destination,,24737,DOCAU,,,1
+DR_SANTO_DOMINGO,Santo Domingo,DO,Dominican Republic,Foreign Destination,,24737,DOSDQ,,,1
+DR_PUERTO_PLATA,Puerto Plata,DO,Dominican Republic,Foreign Destination,,24773,DOPOP,,,1
+CR_PUERTO_LIMON,Puerto Limon,CR,Costa Rica,Foreign Destination,,22313,CRLIO,,,1
+CR_PUERTO_CALDERA,Puerto Caldera,CR,Costa Rica,Foreign Destination,,22361,CRCAL,,,1
+CR_MOIN,Moin,CR,Costa Rica,Foreign Destination,,22315,CRPMN,,,1
+HN_PUERTO_CORTES,Puerto Cortes,HN,Honduras,Foreign Destination,,21503,HNPCR,,,1
+HN_SAN_LORENZO,San Lorenzo,HN,Honduras,Foreign Destination,,21543,HNSLO,,,1
+HN_PUERTO_CASTILLA,Puerto Castilla,HN,Honduras,Foreign Destination,,21501,HNPCA,,,1
+SV_ACAJUTLA,Acajutla,SV,El Salvador,Foreign Destination,,21101,SVAQJ,,,1
+SV_LA_UNION,La Union,SV,El Salvador,Foreign Destination,,21137,SVLUN,,,1
+SV_CUTUCO,Cutuco,SV,El Salvador,Foreign Destination,,21137,SVCUT,,,1
+SV_PUERTO_EL_TRIUNFO,Puerto El Triunfo,SV,El Salvador,Foreign Destination,,21199,SVETI,,,1
+GT_PUERTO_QUETZAL,Puerto Quetzal,GT,Guatemala,Foreign Destination,,20506,GTQTZ,Pacific,,1
+GT_SANTO_TOMAS,Santo Tomas de Castilla,GT,Guatemala,Foreign Destination,,20505,GTSTC,Atlantic,,1
+GT_PUERTO_BARRIOS,Puerto Barrios,GT,Guatemala,Foreign Destination,,20513,GTPBR,Atlantic,,1
+GT_SAN_JOSE,San Jose,GT,Guatemala,Foreign Destination,,20577,GTSJO,Pacific,,1
+PA_BALBOA,Balboa,PA,Panama,Foreign Destination,,22575,PABLB,Pacific,,1
+PA_MANZANILLO,Manzanillo (Colon),PA,Panama,Foreign Destination,,22556,PAMIT,Atlantic,,1
+PA_CRISTOBAL,Cristobal,PA,Panama,Foreign Destination,,22518,PACTB,Atlantic,,1
+PA_COCO_SOLO,Coco Solo,PA,Panama,Foreign Destination,,22517,PACOZ,Atlantic,,1
+PA_COLON_GENERAL,Colon (General),PA,Panama,Foreign Destination,,22519,PAONX,Atlantic,,1
