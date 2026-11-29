@@ -123,10 +123,14 @@ const boxed = (t, l, r, name, textL, o = {}, h) => [
   rect(t, l, t + 48, r, { bg: o.bg, border: C.s100, bw: 2, radius: 12 }, h),
   field(t + 12, l + textL, t + 36, r - 18, name, inputStyle({ ...o, border: null, bw: 0, radius: 0, bg: null, inset: [0, 0, 0, 0] }), h),
 ];
-const popup = (t, l, r, name, vl, ph, textL, o = {}, h) => boxed(t, l, r, name, textL, { ...o, display: 2, vl, placeholder: ph, phColor: C.s700 }, h);
-const select = (t, l, r, name, vl, ph, ic, h) => [
-  ...popup(t, l, r, name, vl, ph, 44, {}, h),
-  icon(t + 17, l + 18, 14, ic, C.s400, "", h),
+// <select class="w-full bg-transparent">: one line (a long name is cut at the right, not wrapped) and the
+// browser's chevron at the right edge, vertically centered. The field sits in front of the chevron so a
+// click there still opens the list; its right text margin keeps the name clear of the chevron.
+const select = (t, l, r, name, vl, ph, ic, h, bg) => [
+  rect(t, l, t + 48, r, { bg, border: C.s100, bw: 2, radius: 12 }, h),
+  ...(ic ? [icon(t + 17, l + 18, 14, ic, C.s400, "", h)] : []),
+  icon(t + 18, r - 30, 12, "chevron-down", C.s500, "", h),
+  field(t + 15, l + (ic ? 44 : 18), t + 33, r - 18, name, inputStyle({ display: 2, vl, placeholder: ph, phColor: C.s700, border: null, bw: 0, radius: 0, bg: null, inset: [0, 18, 0, 0] }), h),
 ];
 const unitToggle = (t, r, h) => {
   // <div class="flex bg-slate-100 rounded-xl p-1 text-[11px] font-bold"><button class="px-3 py-1.5 rounded-lg [selected-card]">
@@ -210,7 +214,7 @@ o.push(eyebrow(236, 24, 696, "Category"));
 o.push(eyebrow(380, 24, 237, "Origin Port"), eyebrow(380, 253, 466, "Destination Country"), eyebrow(380, 482, 696, "Destination Port"));
 o.push(...select(404, 24, 237, `${Q}OriginPort`, "Origin Ports", "Select origin", "map-pin"));
 o.push(...select(404, 253, 466, `${Q}DestinationCountryCode`, "Destination Countries", "Select country", "globe"));
-o.push(...select(404, 482, 696, `${Q}DestinationPortID`, "Destination Ports", "Select port", "anchor"));
+o.push(...select(404, 482, 696, `${Q}DestinationPort`, "Destination Ports", "Select port", "anchor"));
 
 // ---- Step 2: Cargo Details ----
 o.push(...sectionHead(S2, 2, "Cargo Details", "Provide the details we need to unlock accurate pricing."));
@@ -245,7 +249,7 @@ o.push(...alertBox(836, 45, 675, "This is not a passenger vehicle. Please enter 
 // machinery-details (High and Heavy)
 const notMach = notState("mach", "machDesc", "machAlert");
 o.push(eyebrow(576, 24, 696, "Cargo Type", C.s500).replace("</Object>", hide(notMach) + "</Object>"));
-o.push(field(600, 24, 648, 696, `${Q}CargoType`, inputStyle({ bg: C.white, display: 2, vl: "Cargo Types", placeholder: "Select cargo type", phColor: C.s700 }), notMach));
+o.push(...select(600, 24, 696, `${Q}CargoType`, "Cargo Types", "Select cargo type", null, notMach, C.white));
 o.push(eyebrow(664, 24, 696, "Cargo Description", C.s500).replace("</Object>", hide(notState("machDesc")) + "</Object>"));
 o.push(input(688, 24, 696, `${Q}CargoDescription`, "Describe the cargo", {}, notState("machDesc")));
 Object.entries(machY1).forEach(([s, y1]) => {
