@@ -36,6 +36,55 @@
         background-color: #fff7ed;
         box-shadow: 0 10px 25px -5px rgba(255, 107, 53, 0.12);
       }
+      #machinery-type optgroup {
+        color: #ff6b35;
+        font-weight: 700;
+        font-style: normal;
+      }
+      #machinery-type option {
+        color: #334155;
+        font-weight: 600;
+      }
+      /* Browsers with customizable selects draw the open list themselves, so the
+         group headers can be orange; others show the bold uppercase headers. */
+      @supports (appearance: base-select) {
+        #machinery-type,
+        #machinery-type::picker(select) {
+          appearance: base-select;
+        }
+        #machinery-type::picker-icon {
+          content: "";
+          width: 14px;
+          height: 14px;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+            center / contain no-repeat;
+        }
+        #machinery-type::picker(select) {
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          padding: 4px 0;
+          box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+        }
+        #machinery-type optgroup {
+          font-size: 11px;
+          letter-spacing: 0.05em;
+          padding: 8px 0 0 12px;
+        }
+        #machinery-type optgroup + optgroup,
+        #machinery-type optgroup + option {
+          border-top: 1px solid #f1f5f9;
+          margin-top: 4px;
+        }
+        #machinery-type option {
+          font-size: 14px;
+          letter-spacing: normal;
+          padding: 6px 16px;
+        }
+        #machinery-type option:hover,
+        #machinery-type option:focus {
+          background-color: #fff7ed;
+        }
+      }
       input:focus,
       select:focus {
         outline: none;
@@ -111,25 +160,25 @@
                   </button>
                   <button
                     type="button"
-                    data-category="truck_van"
+                    data-category="motorcycle"
+                    class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
+                  >
+                    <iconify-icon
+                      icon="lucide:motorbike"
+                      class="text-[#FF6B35]"
+                    ></iconify-icon>
+                    Motorcycle
+                  </button>
+                  <button
+                    type="button"
+                    data-category="truck_bus"
                     class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
                   >
                     <iconify-icon
                       icon="lucide:truck"
                       class="text-[#FF6B35]"
                     ></iconify-icon>
-                    Truck / Van
-                  </button>
-                  <button
-                    type="button"
-                    data-category="bus_coach"
-                    class="category-card border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 flex items-center gap-2"
-                  >
-                    <iconify-icon
-                      icon="lucide:bus"
-                      class="text-[#FF6B35]"
-                    ></iconify-icon>
-                    Bus / Coach
+                    Truck / Van / Bus / Coach
                   </button>
                   <button
                     type="button"
@@ -364,7 +413,7 @@
                   class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 bg-white"
                 >
                   <option value="">Select cargo type</option>
-                  <optgroup label="Commercial & Transport (Hybrid Logic)">
+                  <optgroup label="COMMERCIAL &amp; TRANSPORT (HYBRID LOGIC)">
                     <option value="box_truck_14_26">Box Truck (14ft - 26ft)</option>
                     <option value="step_van">Step Van (Delivery)</option>
                     <option value="cargo_van_sprinter">Cargo Van / Sprinter</option>
@@ -374,7 +423,7 @@
                     <option value="semi_sleeper">Semi-Tractor (Sleeper)</option>
                     <option value="dump_truck">Dump Truck</option>
                   </optgroup>
-                  <optgroup label="Construction Machinery (CBM Logic)">
+                  <optgroup label="CONSTRUCTION MACHINERY (CBM LOGIC)">
                     <option value="excavator_mini">Excavator (Mini/Compact)</option>
                     <option value="excavator_full">Excavator (Full Size/Standard)</option>
                     <option value="bulldozer_crawler">Bulldozer (Crawler)</option>
@@ -386,7 +435,7 @@
                     <option value="telehandler">Telehandler (Reach Forklift)</option>
                     <option value="forklift_standard">Forklift (Standard Industrial)</option>
                   </optgroup>
-                  <optgroup label="Special Equipment (Manual Review)">
+                  <optgroup label="SPECIAL EQUIPMENT (MANUAL REVIEW)">
                     <option value="crane_mobile">Crane (Mobile/All-Terrain)</option>
                     <option value="drilling_rig">Drilling Rig</option>
                     <option value="concrete_pump_truck">Concrete Pump Truck</option>
@@ -408,6 +457,52 @@
                   placeholder="Describe the cargo"
                 />
               </label>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <label class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                    >Year</span
+                  >
+                  <select
+                    id="machinery-year"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 bg-white"
+                  >
+                    <option value="">Select year</option>
+                  </select>
+                </label>
+                <label class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                    >Make</span
+                  >
+                  <input
+                    type="text"
+                    id="machinery-make"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="Enter make"
+                  />
+                </label>
+                <label class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                    >Model</span
+                  >
+                  <input
+                    type="text"
+                    id="machinery-model"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="Enter model"
+                  />
+                </label>
+                <label class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+                    >Serial No.</span
+                  >
+                  <input
+                    type="text"
+                    id="machinery-serial"
+                    class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+                    placeholder="Enter serial no."
+                  />
+                </label>
+              </div>
               <div class="flex items-center justify-between">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Dimensions Unit
@@ -696,17 +791,19 @@
         shippingRates,
         portRateAdjustments,
         routeLookupByOriginPort,
+        motorcycleFlatRate,
       } = window.JMS_DATA;
 
       const categoryDisplayNames = {
         passenger_car: "Passenger Car",
-        truck_van: "Truck / Van",
-        bus_coach: "Bus / Coach",
+        motorcycle: "Motorcycle",
+        truck_bus: "Truck / Van / Bus / Coach",
         high_heavy: "High and Heavy",
       };
 
+      // Passenger Car, Motorcycle and Truck / Van / Bus / Coach all need a decoded VIN.
       const isVehicleCategory = (categoryValue) =>
-        ["passenger_car", "truck_van", "bus_coach"].includes(categoryValue);
+        ["passenger_car", "motorcycle", "truck_bus"].includes(categoryValue);
 
       const isMachineryCategory = (categoryValue) => categoryValue === "high_heavy";
 
@@ -811,6 +908,21 @@
       const machineryManualReviewAlert = document.getElementById(
         "machinery-manual-review"
       );
+      const machineryYearSelect = document.getElementById("machinery-year");
+      const machineryMakeInput = document.getElementById("machinery-make");
+      const machineryModelInput = document.getElementById("machinery-model");
+      const machinerySerialInput = document.getElementById("machinery-serial");
+
+      // High and Heavy year list: next model year down to 1950, newest first.
+      for (
+        let yearValue = new Date().getFullYear() + 1;
+        yearValue >= 1950;
+        yearValue -= 1
+      ) {
+        machineryYearSelect.appendChild(
+          new Option(String(yearValue), String(yearValue))
+        );
+      }
 
       let selectedCategory = "";
       let selectedBodyClass = "";
@@ -822,6 +934,7 @@
       let selectedMachineryType = "";
       let isManualReviewRequired = false;
       let isVehicleDimensionsRequired = false;
+      let isPickupVehicle = false;
       let dimensionUnit = "in";
       let vehicleDimensionUnit = "in";
       let lastQuoteBreakdown = null;
@@ -1004,6 +1117,7 @@
       };
 
       const resetQuoteSummary = () => {
+        detailCategory.textContent = "Category: -";
         updateSummary({
           oceanFreight: 0,
           surcharges: 0,
@@ -1041,8 +1155,17 @@
         if (categoryValue === "passenger_car") {
           return "passenger";
         }
-        if (categoryValue === "bus_coach") {
-          return "bus";
+        if (categoryValue === "truck_bus") {
+          // Buses use the bus age limit; trucks and vans use the passenger one.
+          const vehicleTypeValue = normalizeTextValue(
+            decodedVehicleData && decodedVehicleData.VehicleType
+          );
+          const bodyClassValue = normalizeTextValue(
+            decodedVehicleData && decodedVehicleData.BodyClass
+          );
+          return vehicleTypeValue.includes("bus") || bodyClassValue.includes("bus")
+            ? "bus"
+            : "passenger";
         }
         if (categoryValue === "high_heavy") {
           return "truckHeavy";
@@ -1092,13 +1215,19 @@
           .filter((numberValue) => Number.isFinite(numberValue));
       };
 
+      // NHTSA writes GVWR as "Class 3: 10,001 - 14,000 lb (4,536 - 6,350 kg)".
+      // Read the pound figures before "lb"; convert from kg only when no pounds are given.
       const getApproxWeightLbsFromText = (textValue) => {
-        const numericValues = parseNumericValuesFromText(textValue);
+        const normalizedText = normalizeTextValue(textValue);
+        const poundsEnd = normalizedText.indexOf("lb");
+        const numericValues = parseNumericValuesFromText(
+          poundsEnd >= 0 ? normalizedText.slice(0, poundsEnd) : normalizedText
+        );
         if (!numericValues.length) {
           return null;
         }
         const maxValue = Math.max(...numericValues);
-        if (normalizeTextValue(textValue).includes("kg")) {
+        if (poundsEnd < 0 && normalizedText.includes("kg")) {
           return maxValue * 2.20462;
         }
         return maxValue;
@@ -1154,6 +1283,10 @@
           cargoDescriptionField.classList.add("hidden");
           cargoDescriptionInput.value = "";
           machineryManualReviewAlert.classList.add("hidden");
+          machineryYearSelect.value = "";
+          machineryMakeInput.value = "";
+          machineryModelInput.value = "";
+          machinerySerialInput.value = "";
           calculateButton.disabled = false;
           calculateButton.classList.remove("opacity-50", "cursor-not-allowed");
           detailMachineryType.textContent = "Cargo Type: -";
@@ -1176,6 +1309,14 @@
               : selectedMachineryLabel
             : "-"
         }`;
+        const machineryMakeModel = [
+          machineryMakeInput.value.trim(),
+          machineryModelInput.value.trim(),
+        ]
+          .filter(Boolean)
+          .join(" ");
+        detailModelYear.textContent = `Model Year: ${machineryYearSelect.value || "-"}`;
+        detailMakeModel.textContent = `Make / Model: ${machineryMakeModel || "-"}`;
         isManualReviewRequired = specialMachineryTypes.has(selectedMachineryType);
         machineryManualReviewAlert.classList.toggle(
           "hidden",
@@ -1281,6 +1422,48 @@
         return null;
       };
 
+      // Truck / Van / Bus / Coach always needs dimensions. A Passenger Car needs them
+      // only when NHTSA says the VIN is a truck, pickup or incomplete vehicle.
+      const updateVehicleDimensionState = (isTruckLikeVin) => {
+        const showDimensionAlert =
+          selectedCategory === "passenger_car" && isTruckLikeVin;
+        isVehicleDimensionsRequired =
+          selectedCategory === "truck_bus" || showDimensionAlert;
+        vehicleDimensionsSection.classList.toggle(
+          "hidden",
+          !isVehicleDimensionsRequired
+        );
+        vehicleDimensionAlert.classList.toggle("hidden", !showDimensionAlert);
+        if (!isVehicleDimensionsRequired) {
+          resetVehicleDimensions();
+        }
+      };
+
+      // NHTSA reports many pickups sold as chassis cabs (for example a GMC Sierra
+      // 3500) as "Incomplete". Up to Class 3 (14,000 lb GVWR) they are treated as
+      // pickups unless the body is a cutaway, stripped chassis, bus or motor home.
+      const isIncompletePickup = (decodedData) => {
+        const bodyClassValue = normalizeTextValue(decodedData.BodyClass);
+        const vehicleTypeValue = normalizeTextValue(decodedData.VehicleType);
+        const isIncomplete =
+          vehicleTypeValue.includes("incomplete") ||
+          bodyClassValue.startsWith("incomplete");
+        const isOtherChassis = ["cutaway", "stripped", "bus", "motor home"].some(
+          (word) => bodyClassValue.includes(word)
+        );
+        const grossVehicleWeightLbs = getGrossVehicleWeightLbs(decodedData);
+        return (
+          isIncomplete &&
+          !isOtherChassis &&
+          Number.isFinite(grossVehicleWeightLbs) &&
+          grossVehicleWeightLbs <= 14000
+        );
+      };
+
+      const isPickupLike = (decodedData) =>
+        normalizeTextValue(decodedData.BodyClass).includes("pickup") ||
+        isIncompletePickup(decodedData);
+
       const resetVinDetailsSummary = () => {
         detailBodyClass.textContent = "Body Class: -";
         detailRate.textContent = "Rate Tier: -";
@@ -1295,10 +1478,8 @@
         detailScheduleBCode.textContent = "Schedule B Code: -";
         scheduleBCodeValue = "";
         isAgeRestricted = false;
-        isVehicleDimensionsRequired = false;
-        vehicleDimensionAlert.classList.add("hidden");
-        vehicleDimensionsSection.classList.add("hidden");
-        resetVehicleDimensions();
+        isPickupVehicle = false;
+        updateVehicleDimensionState(false);
         updateTitleFieldsVisibility("");
       };
 
@@ -1324,6 +1505,11 @@
             !isMachineryCategory(selectedCategory)
           );
           if (!isVehicleCategory(selectedCategory)) {
+            resetVinDetailsSummary();
+          } else if (decodedVehicleData) {
+            updateVinFields(decodedVehicleData);
+            applyVinLogic(decodedVehicleData);
+          } else {
             resetVinDetailsSummary();
           }
           if (!isMachineryCategory(selectedCategory)) {
@@ -1406,6 +1592,11 @@
         updateMachinerySelectionState();
         updateStep3Access();
       });
+
+      machineryYearSelect.addEventListener("change", updateMachinerySelectionState);
+      [machineryMakeInput, machineryModelInput].forEach((inputElement) =>
+        inputElement.addEventListener("input", updateMachinerySelectionState)
+      );
 
       populatePortSelects();
       populateDestinationPorts();
@@ -1531,27 +1722,27 @@
         const isIncompleteVehicleType = vehicleTypeValue.includes("incomplete");
         const isTruckBodyClass =
           bodyClassValue.includes("truck") || bodyClassValue.includes("pickup");
-        isVehicleDimensionsRequired =
-          isTruckVehicleType || isIncompleteVehicleType || isTruckBodyClass;
-        vehicleDimensionsSection.classList.toggle(
-          "hidden",
-          !isVehicleDimensionsRequired
+        updateVehicleDimensionState(
+          isTruckVehicleType || isIncompleteVehicleType || isTruckBodyClass
         );
-        vehicleDimensionAlert.classList.toggle(
-          "hidden",
-          !isVehicleDimensionsRequired
-        );
-        if (!isVehicleDimensionsRequired) {
-          resetVehicleDimensions();
+        isPickupVehicle = isPickupLike(decodedData);
+        if (isIncompletePickup(decodedData)) {
+          detailBodyClass.textContent = `Body Class: Pickup (NHTSA: ${decodedData.BodyClass})`;
         }
+        // Pickups are priced at the SUV rate.
         selectedRateTier =
+          isPickupVehicle ||
           bodyClassValue.includes("sport utility") ||
           bodyClassValue.includes("suv") ||
           vehicleTypeValue.includes("multipurpose passenger vehicle") ||
           vehicleTypeValue.includes("mpv")
             ? "suv"
             : "sedan";
-        detailRate.textContent = `Rate Tier: ${selectedRateTier.toUpperCase()}`;
+        detailRate.textContent = `Rate Tier: ${
+          selectedCategory === "truck_bus" && !isPickupVehicle
+            ? "CBM"
+            : selectedRateTier.toUpperCase()
+        }`;
 
         const scheduleBResult = determineScheduleBCode(decodedData);
         scheduleBCodeValue = scheduleBResult ? scheduleBResult.code : "";
@@ -1596,9 +1787,8 @@
         scheduleBCodeValue = "";
         detailScheduleBCode.textContent = "Schedule B Code: -";
         updateTitleFieldsVisibility("");
-        vehicleDimensionAlert.classList.add("hidden");
-        vehicleDimensionsSection.classList.add("hidden");
-        isVehicleDimensionsRequired = false;
+        isPickupVehicle = false;
+        updateVehicleDimensionState(false);
         if (vinValue.length === 17) {
           fetchVinData(vinValue);
         } else {
@@ -1686,6 +1876,12 @@
         };
       };
 
+      const calculateMotorcyclePricing = () => ({
+        oceanFreight: Number(motorcycleFlatRate) || 0,
+        surcharges: 0,
+        rateTier: "FLAT",
+      });
+
       const calculateDimensionalVehiclePricing = (rateConfig) => {
         const cubicMeterValue =
           Number(vehicleCubicFeetOutputValue.textContent) || 0;
@@ -1742,7 +1938,7 @@
 
       function calculateQuote() {
         if (isMachineryCategory(selectedCategory) && isManualReviewRequired) {
-          updateSummary({ oceanFreight: 0, surcharges: 0, insurance: 0, total: 0 });
+          resetQuoteSummary();
           return;
         }
         const rateConfig = getRateConfig();
@@ -1780,11 +1976,28 @@
               info: "No surcharges apply to passenger cars.",
             },
           ];
-        } else if (selectedCategory === "truck_van" || selectedCategory === "bus_coach") {
-          pricingResult = isVehicleDimensionsRequired
-            ? calculateDimensionalVehiclePricing(rateConfig)
-            : calculateVehiclePricing(rateConfig);
-          if (isVehicleDimensionsRequired) {
+        } else if (selectedCategory === "motorcycle") {
+          pricingResult = calculateMotorcyclePricing();
+          oceanDetailLines = [
+            {
+              label: "Flat rate",
+              value: formatCurrency(pricingResult.oceanFreight),
+              info: "All-in ocean freight for motorcycles on every route.",
+            },
+          ];
+          surchargeDetailLines = [
+            {
+              label: "None",
+              value: formatCurrency(0),
+              info: "No surcharges apply to motorcycles.",
+            },
+          ];
+        } else if (selectedCategory === "truck_bus") {
+          // Pickups use the SUV rate; every other truck, van or bus is priced per cubic meter.
+          pricingResult = isPickupVehicle
+            ? calculateVehiclePricing(rateConfig)
+            : calculateDimensionalVehiclePricing(rateConfig);
+          if (!isPickupVehicle) {
             const cubicMeters = Number(vehicleCubicFeetOutputValue.textContent) || 0;
             oceanDetailLines = [
               {
@@ -2014,7 +2227,7 @@
       destinationSelect.addEventListener("change", () => {
         updateStepAccess();
         updateDetailRoute();
-        if (decodedVehicleData) {
+        if (decodedVehicleData && isVehicleCategory(selectedCategory)) {
           applyVinLogic(decodedVehicleData);
         }
         recalculateQuoteForRouteChange();
@@ -2025,7 +2238,7 @@
         populateDestinationPorts();
         updateStepAccess();
         updateDetailRoute();
-        if (decodedVehicleData) {
+        if (decodedVehicleData && isVehicleCategory(selectedCategory)) {
           applyVinLogic(decodedVehicleData);
         }
         recalculateQuoteForRouteChange();
@@ -2036,7 +2249,7 @@
         populateDestinationPorts();
         updateStepAccess();
         updateDetailRoute();
-        if (decodedVehicleData) {
+        if (decodedVehicleData && isVehicleCategory(selectedCategory)) {
           applyVinLogic(decodedVehicleData);
         }
         recalculateQuoteForRouteChange();

@@ -1,0 +1,1 @@
+List ( "Select year" ; While ( [ y = Year ( Get ( CurrentDate ) ) + 1 ; out = "" ] ; y ≥ 1950 ; [ out = List ( out ; y ) ; y = y - 1 ] ; out ) )

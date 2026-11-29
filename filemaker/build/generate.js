@@ -65,7 +65,8 @@ const ports = [
   })),
 ];
 
-const ruleCols = { passenger_car: "passenger", bus_coach: "bus", truck_van: "passenger", high_heavy: "truckHeavy" }; // same columns as the web getComplianceCategoryKey()
+// Same columns as the web getComplianceCategoryKey(). "bus_coach" is the age category of a bus entered under Truck / Van / Bus / Coach.
+const ruleCols = { passenger_car: "passenger", motorcycle: "passenger", truck_bus: "passenger", bus_coach: "bus", high_heavy: "truckHeavy" };
 const countryRules = [];
 const ruleBase = { ContractID: CONTRACT_ID, StartDate: START, EndDate: END, LastVerifiedOn: "", VerifiedBy: "" };
 Object.entries(D.complianceTable).forEach(([k, limits]) => {
@@ -115,13 +116,13 @@ D.originPorts.forEach((o) => {
     lanes.push({ o: o.id, p: p.id, r });
 
     addRate(o.id, p.id, "passenger_car", "ANY", "Flat per Unit", r.passenger_car_flat);
-    ["truck_van", "bus_coach"].forEach((cat) => ["sedan", "suv"].forEach((tier) => {
-      const t = r[tier];
-      const id = addRate(o.id, p.id, cat, tier === "sedan" ? "Sedan" : "SUV", "Flat per Unit", t.base);
-      addSur(id, "BAF", "Bunker Adjustment Factor", "Flat per Unit", t.baf, 10);
-      addSur(id, "LSF", "Low Sulphur Fuel", "Flat per Unit", t.lsf, 20);
-    }));
-    [["truck_van", "Per CBM"], ["bus_coach", "Per CBM"], ["high_heavy", "Per CBM"]].forEach(([cat, basis]) => {
+    // Motorcycles: one fixed all-in amount on every route (web motorcycleFlatRate).
+    addRate(o.id, p.id, "motorcycle", "ANY", "Flat per Unit", D.motorcycleFlatRate);
+    // Pickups under Truck / Van / Bus / Coach use the SUV rate: base + BAF + LSF.
+    const suv = addRate(o.id, p.id, "truck_bus", "SUV", "Flat per Unit", r.suv.base);
+    addSur(suv, "BAF", "Bunker Adjustment Factor", "Flat per Unit", r.suv.baf, 10);
+    addSur(suv, "LSF", "Low Sulphur Fuel", "Flat per Unit", r.suv.lsf, 20);
+    [["truck_bus", "Per CBM"], ["high_heavy", "Per CBM"]].forEach(([cat, basis]) => {
       const id = addRate(o.id, p.id, cat, "ANY", basis, r.dimensions_base_cubic_meter_rate);
       addSur(id, "BAF", "Bunker Adjustment Factor", "Per CBM", r.dimensions_baf_cubic_meter_rate, 10);
       addSur(id, "SRC", "Security Related Charges", "Per CBM", r.dimensions_src_cubic_meter_rate, 30);
@@ -171,11 +172,12 @@ const quotes = T("QUOTES", [
   f("QuoteDate", "Date", { autoCalc: "Get ( CurrentDate )", comment: "Date the quote was created." }),
   f("CustomerName", "Text"),
   // ---- Step 1 ----
-  f("Category", "Text", { comment: "Passenger Car / Truck / Van / Bus / Coach / High and Heavy (same labels as the web calculator)." }),
-  f("OriginPort", "Text", { comment: "Origin port as picked on the layout (web order: the custom Origin Ports list). OriginPortID follows it." }),
+  f("Category", "Text", { comment: "Passenger Car / Motorcycle / Truck / Van / Bus / Coach / High and Heavy (same labels as the web calculator)." }),
+  f("OriginPort", "Text", { autoCalc: 'If ( Self = "Select origin" ; "" ; Self )', overwrite: true, comment: "Origin port as picked on the layout (web order: the custom Origin Ports list). Picking \"Select origin\" empties it, as on the web. OriginPortID follows it." }),
   f("OriginPortID", "Text", { autoCalc: `If ( IsEmpty ( OriginPort ) ; "" ; Let ( r = ExecuteSQL ( ${sql("SELECT PortID FROM PORTS WHERE PortName = ? AND PortRole = 'US Origin'")} ; "" ; "" ; OriginPort ) ; If ( r = "?" ; "" ; r ) ) )`, overwrite: true, comment: "Filled in from OriginPort." }),
-  f("DestinationCountryCode", "Text", { comment: "Chosen first, as on the web; it filters the destination ports." }),
-  f("DestinationPort", "Text", { comment: "Destination port as picked on the layout (web order, Pacific ports first). DestinationPortID follows it." }),
+  f("DestinationCountry", "Text", { autoCalc: 'If ( Self = "Select country" ; "" ; Self )', overwrite: true, comment: "Destination country name as picked on the layout. Picking \"Select country\" empties it." }),
+  f("DestinationCountryCode", "Text", { autoCalc: `If ( IsEmpty ( DestinationCountry ) ; "" ; Let ( r = ExecuteSQL ( ${sql("SELECT CountryCode FROM COUNTRIES WHERE CountryName = ?")} ; "" ; "" ; DestinationCountry ) ; If ( r = "?" ; "" ; GetValue ( r ; 1 ) ) ) )`, overwrite: true, comment: "Filled in from DestinationCountry; it filters the destination ports." }),
+  f("DestinationPort", "Text", { autoCalc: 'If ( Self = "Select port" ; "" ; Self )', overwrite: true, comment: "Destination port as picked on the layout (web order, Pacific ports first). Picking \"Select port\" empties it. DestinationPortID follows it." }),
   f("DestinationPortID", "Text", { autoCalc: `If ( IsEmpty ( DestinationPort ) ; "" ; Let ( r = ExecuteSQL ( ${sql("SELECT PortID FROM PORTS WHERE PortName = ? AND CountryCode = ? AND PortRole = 'Foreign Destination'")} ; "" ; "" ; DestinationPort ; DestinationCountryCode ) ; If ( r = "?" ; "" ; GetValue ( r ; 1 ) ) ) )`, overwrite: true, comment: "Filled in from DestinationPort." }),
   f("ServiceContractID", "Text", { comment: "Optional. Leave empty to use the Active service contract in force on the sailing date." }),
   f("SailingDate", "Date", { comment: "Estimated sailing. Rates are chosen for this date; if empty, the quote date is used." }),
@@ -184,8 +186,12 @@ const quotes = T("QUOTES", [
   f("DimensionsUnit", "Text", { constant: "Inches" }),
   f("DimLength", "Number"), f("DimWidth", "Number"), f("DimHeight", "Number"),
   f("WeightLbs", "Number"),
-  f("CargoType", "Text"),
+  f("CargoType", "Text", { autoCalc: `If ( Self = "Select cargo type" or Exact ( Self ; Upper ( Self ) ) ; "" ; Self )`, overwrite: true, comment: "Picking \"Select cargo type\" or a group header (the all-capital lines) empties it, as on the web." }),
   f("CargoDescription", "Text"),
+  f("MachYear", "Text", { autoCalc: 'If ( Self = "Select year" ; "" ; Self )', overwrite: true, comment: "High and Heavy model year (optional)." }),
+  f("MachMake", "Text", { comment: "High and Heavy make, typed in (optional)." }),
+  f("MachModel", "Text", { comment: "High and Heavy model, typed in (optional)." }),
+  f("MachSerial", "Text", { comment: "High and Heavy serial number, typed in (optional)." }),
   // ---- Step 3 ----
   f("IsRunning", "Text", { comment: "Empty until Yes or No is chosen, as on the web." }),
   f("DeclaredValue", "Number"),
@@ -206,8 +212,8 @@ const quotes = T("QUOTES", [
     ["v_GVWR", "GVWR", "Text"], ["v_GVWRClass", "GVWRClass", "Text"], ["v_PlantCountry", "PlantCountry", "Text"]]
     .map(([n, k, t]) => scalc(n, t, `If ( IsEmpty ( NHTSAResponse ) ; "" ; JSONGetElement ( NHTSAResponse ; "Results[0].${k}" ) )`)),
   // ---- category ----
-  calc("cCategoryKey", "Text", 'Case ( Category = "Passenger Car" ; "passenger_car" ; Category = "Truck / Van" ; "truck_van" ; Category = "Bus / Coach" ; "bus_coach" ; Category = "High and Heavy" ; "high_heavy" ; "" )'),
-  calc("cIsVehicle", "Number", 'cCategoryKey = "passenger_car" or cCategoryKey = "truck_van" or cCategoryKey = "bus_coach"'),
+  calc("cCategoryKey", "Text", 'Case ( Category = "Passenger Car" ; "passenger_car" ; Category = "Motorcycle" ; "motorcycle" ; Category = "Truck / Van / Bus / Coach" ; "truck_bus" ; Category = "High and Heavy" ; "high_heavy" ; "" )'),
+  calc("cIsVehicle", "Number", 'cCategoryKey = "passenger_car" or cCategoryKey = "motorcycle" or cCategoryKey = "truck_bus"', { comment: "Categories that need a decoded VIN." }),
   // ---- VIN checks ----
   calc("cVIN", "Text", "Upper ( Trim ( VIN ) )"),
   calc("cVINFormatOK", "Number", 'Length ( cVIN ) = 17 and Length ( Filter ( cVIN ; "ABCDEFGHJKLMNPRSTUVWXYZ0123456789" ) ) = 17'),
@@ -221,11 +227,16 @@ const quotes = T("QUOTES", [
   calc("cIsTruckLike", "Number", 'PatternCount ( v_VehicleType ; "truck" ) or PatternCount ( v_VehicleType ; "incomplete" ) or PatternCount ( v_BodyClass ; "truck" ) or PatternCount ( v_BodyClass ; "pickup" )'),
   calc("cIsBus", "Number", 'PatternCount ( v_VehicleType ; "bus" ) or PatternCount ( v_BodyClass ; "bus" )'),
   calc("cIsSUV", "Number", 'PatternCount ( v_BodyClass ; "sport utility" ) or PatternCount ( v_BodyClass ; "SUV" ) or PatternCount ( v_VehicleType ; "multipurpose passenger" ) or PatternCount ( v_VehicleType ; "MPV" )'),
+  calc("cGVWRLbs", "Number", `Let ( [ g1 = While ( [ t = Let ( p = Position ( v_GVWR ; "lb" ; 1 ; 1 ) ; If ( p > 0 ; Left ( v_GVWR ; p - 1 ) ; v_GVWR ) ) ; i = 1 ; n = Length ( t ) ; cur = "" ; mx = 0 ] ; i ≤ n + 1 ; [ ch = Middle ( t ; i ; 1 ) ; d = i ≤ n and Position ( "0123456789,." ; ch ; 1 ; 1 ) > 0 ; mx = If ( not d and cur ≠ "" ; Max ( mx ; GetAsNumber ( Substitute ( cur ; "," ; "" ) ) ) ; mx ) ; cur = If ( d ; cur & ch ; "" ) ; i = i + 1 ] ; If ( Position ( v_GVWR ; "lb" ; 1 ; 1 ) = 0 and PatternCount ( v_GVWR ; "kg" ) ; mx * 2.20462 ; mx ) ) ; g2 = While ( [ t = Let ( p = Position ( v_GVWRClass ; "lb" ; 1 ; 1 ) ; If ( p > 0 ; Left ( v_GVWRClass ; p - 1 ) ; v_GVWRClass ) ) ; i = 1 ; n = Length ( t ) ; cur = "" ; mx = 0 ] ; i ≤ n + 1 ; [ ch = Middle ( t ; i ; 1 ) ; d = i ≤ n and Position ( "0123456789,." ; ch ; 1 ; 1 ) > 0 ; mx = If ( not d and cur ≠ "" ; Max ( mx ; GetAsNumber ( Substitute ( cur ; "," ; "" ) ) ) ; mx ) ; cur = If ( d ; cur & ch ; "" ) ; i = i + 1 ] ; If ( Position ( v_GVWRClass ; "lb" ; 1 ; 1 ) = 0 and PatternCount ( v_GVWRClass ; "kg" ) ; mx * 2.20462 ; mx ) ) ] ; If ( g1 > 0 ; g1 ; g2 ) )`, { comment: "Web getGrossVehicleWeightLbs(): the pound figures before \"lb\" (\"Class 3: 10,001 - 14,000 lb (4,536 - 6,350 kg)\" is 14,000); kg only when no pounds are given." }),
+  calc("cIsIncompletePickup", "Number", '( PatternCount ( v_VehicleType ; "incomplete" ) or Left ( v_BodyClass ; 10 ) = "Incomplete" ) and not ( PatternCount ( v_BodyClass ; "cutaway" ) or PatternCount ( v_BodyClass ; "stripped" ) or PatternCount ( v_BodyClass ; "bus" ) or PatternCount ( v_BodyClass ; "motor home" ) ) and cGVWRLbs > 0 and cGVWRLbs ≤ 14000', { comment: "Web isIncompletePickup(): NHTSA lists many chassis-cab pickups (GMC Sierra 3500) as Incomplete. Up to Class 3 they count as pickups." }),
+  calc("cIsPickup", "Number", 'PatternCount ( v_BodyClass ; "pickup" ) or cIsIncompletePickup', { comment: "Pickups are priced at the SUV rate." }),
+  calc("cVinTier", "Text", 'If ( cIsPickup or cIsSUV ; "SUV" ; "SEDAN" )'),
+  calc("cAgeCategory", "Text", 'If ( cCategoryKey = "truck_bus" and cIsBus ; "bus_coach" ; cCategoryKey )', { comment: "Web getComplianceCategoryKey(): a bus uses the bus age limit." }),
   calc("cPricingCategory", "Text", "cCategoryKey", { comment: "Same as the web: the category chosen is the category priced." }),
   calc("cCategoryNote", "Text", 'If ( cPricingCategory ≠ cCategoryKey and not IsEmpty ( cCategoryKey ) ; "Priced as " & If ( cPricingCategory = "bus_coach" ; "Bus / Coach" ; "Truck / Van" ) & " because NHTSA lists the body as " & v_BodyClass & "." ; "" )'),
-  calc("cDimsRequired", "Number", 'cCategoryKey = "high_heavy" or ( cIsVehicle and cIsTruckLike )', { comment: "Web: dimensions are needed for High and Heavy, and for any vehicle NHTSA lists as a truck, incomplete vehicle or pickup." }),
-  calc("cVehicleTier", "Text", 'If ( ( cCategoryKey = "truck_van" or cCategoryKey = "bus_coach" ) and not cDimsRequired ; If ( cIsSUV ; "SUV" ; "Sedan" ) ; "Any" )'),
-  calc("cRateTierLabel", "Text", 'Case ( cRateBasis = "W/M" ; "W/M" ; cRateBasis = "Per CBM" ; "CBM" ; cPricingCategory = "passenger_car" ; "FLAT" ; Upper ( cVehicleTier ) )'),
+  calc("cDimsRequired", "Number", 'cCategoryKey = "high_heavy" or cCategoryKey = "truck_bus" or ( cCategoryKey = "passenger_car" and cIsTruckLike )', { comment: "Web: High and Heavy and Truck / Van / Bus / Coach always need dimensions; a Passenger Car only when NHTSA lists it as a truck, incomplete vehicle or pickup." }),
+  calc("cVehicleTier", "Text", 'If ( cCategoryKey = "truck_bus" and cIsPickup ; "SUV" ; "Any" )', { comment: "Pickups use the SUV rate; other trucks and buses the per-CBM rate." }),
+  calc("cRateTierLabel", "Text", 'Case ( cRateBasis = "W/M" ; "W/M" ; cRateBasis = "Per CBM" ; "CBM" ; cPricingCategory = "passenger_car" or cPricingCategory = "motorcycle" ; "FLAT" ; Upper ( cVehicleTier ) )'),
   // ---- dimensions ----
   calc("cDimsOK", "Number", "not cDimsRequired or ( DimLength > 0 and DimWidth > 0 and DimHeight > 0 )"),
   calc("cUnitToMeters", "Number", 'If ( DimensionsUnit = "Feet" ; 0.3048 ; 0.0254 )'),
@@ -239,7 +250,7 @@ const quotes = T("QUOTES", [
   calc("cPortInCountry", "Number", `IsEmpty ( DestinationPortID ) or ExecuteSQL ( ${sql("SELECT COUNT(*) FROM PORTS WHERE PortID = ? AND CountryCode = ?")} ; "" ; "" ; DestinationPortID ; DestinationCountryCode ) = "1"`),
   // ---- age rule ----
   calc("cModelAge", "Number", "If ( IsEmpty ( v_ModelYear ) ; \"\" ; Year ( cRefDate ) - v_ModelYear )"),
-  calc("cAgeRule", "Text", `If ( IsEmpty ( cContractID ) ; "" ; Let ( r = ExecuteSQL ( ${sql("SELECT COUNT(*), MAX(MaxAgeYears) FROM CONTRACT_RULES WHERE ContractID = ? AND RuleType = 'Vehicle Age' AND CountryCode = ? AND Category = ? AND StartDate <= ? AND EndDate >= ?")} ; "|" ; "" ; cContractID ; DestinationCountryCode ; cPricingCategory ; cRefDate ; cRefDate ) ; If ( r = "?" ; "" ; r ) ) )`),
+  calc("cAgeRule", "Text", `If ( IsEmpty ( cContractID ) ; "" ; Let ( r = ExecuteSQL ( ${sql("SELECT COUNT(*), MAX(MaxAgeYears) FROM CONTRACT_RULES WHERE ContractID = ? AND RuleType = 'Vehicle Age' AND CountryCode = ? AND Category = ? AND StartDate <= ? AND EndDate >= ?")} ; "|" ; "" ; cContractID ; DestinationCountryCode ; cAgeCategory ; cRefDate ; cRefDate ) ; If ( r = "?" ; "" ; r ) ) )`),
   calc("cAgeRuleFound", "Number", 'GetAsNumber ( Left ( cAgeRule ; Position ( cAgeRule ; "|" ; 1 ; 1 ) - 1 ) ) > 0'),
   calc("cAgeLimit", "Number", 'Middle ( cAgeRule ; Position ( cAgeRule ; "|" ; 1 ; 1 ) + 1 ; 10 )'),
   calc("cAgeBlocked", "Number", "cIsVehicle and cAgeRuleFound and not IsEmpty ( cAgeLimit ) and not IsEmpty ( cModelAge ) and cModelAge > cAgeLimit"),
@@ -293,7 +304,7 @@ const quotes = T("QUOTES", [
   calc("cTotalShown", "Number", 'If ( cIsQuotable ; cTotal ; "" )'),
   // ---- Schedule B ----
   calc("cScheduleB", "Text",
-    'Let ( [ body = v_BodyClass ; vt = v_VehicleType ; fuel = v_FuelType ; cc = If ( v_DisplacementCC > 0 ; v_DisplacementCC ; v_DisplacementL * 1000 ) ; mx1 = While ( [ t = v_GVWR ; i = 1 ; n = Length ( t ) ; cur = "" ; mx = 0 ] ; i ≤ n + 1 ; [ ch = Middle ( t ; i ; 1 ) ; d = i ≤ n and Position ( "0123456789,." ; ch ; 1 ; 1 ) > 0 ; mx = If ( not d and cur ≠ "" ; Max ( mx ; GetAsNumber ( Substitute ( cur ; "," ; "" ) ) ) ; mx ) ; cur = If ( d ; cur & ch ; "" ) ; i = i + 1 ] ; If ( PatternCount ( t ; "kg" ) ; mx * 2.20462 ; mx ) ) ; mx2 = While ( [ t = v_GVWRClass ; i = 1 ; n = Length ( t ) ; cur = "" ; mx = 0 ] ; i ≤ n + 1 ; [ ch = Middle ( t ; i ; 1 ) ; d = i ≤ n and Position ( "0123456789,." ; ch ; 1 ; 1 ) > 0 ; mx = If ( not d and cur ≠ "" ; Max ( mx ; GetAsNumber ( Substitute ( cur ; "," ; "" ) ) ) ; mx ) ; cur = If ( d ; cur & ch ; "" ) ; i = i + 1 ] ; If ( PatternCount ( t ; "kg" ) ; mx * 2.20462 ; mx ) ) ; gvwr = If ( mx1 > 0 ; mx1 ; mx2 ) ; pickup = PatternCount ( body ; "pickup" ) ; truck = PatternCount ( vt ; "truck" ) ; semi = PatternCount ( body ; "tractor" ) ; phev = PatternCount ( fuel ; "plug-in" ) or PatternCount ( fuel ; "phev" ) ; hybrid = PatternCount ( fuel ; "hybrid" ) ; ev = PatternCount ( fuel ; "electric" ) ; diesel = PatternCount ( fuel ; "diesel" ) ; gas = PatternCount ( fuel ; "gasoline" ) ; light = gvwr > 0 and gvwr < 11023 ] ; Case ( IsEmpty ( v_Make ) ; "" ; ev and ( pickup or truck or PatternCount ( body ; "truck" ) ) ; "8704.60.0000 Used Electric Truck" ; ev ; "8703.80.0000 Electric Only (EV)" ; semi ; "8701.21.0080 Used Semi-Tractor" ; ( pickup or truck ) and diesel ; "8704.21.0100 Used Diesel Pickup" ; ( pickup or truck ) and gas and light ; "8704.31.0100 Used Gas Pickup (Light)" ; phev ; "8703.60.0000 Used Plug-in Hybrid" ; hybrid ; "8703.40.0000 Used Gas-Hybrid" ; diesel and cc ≥ 1500 and cc ≤ 2500 ; "8703.32.0050 Used Diesel Car (1.5L-2.5L)" ; gas and cc > 3000 ; "8703.24.0090 Used Gas Car (> 3.0L)" ; gas and cc ≥ 1500 and cc ≤ 3000 ; "8703.23.0090 Used Gas Car (1.5L-3.0L)" ; "Unknown. Confirm with the Census Bureau Schedule B search." ) )'),
+    'Let ( [ body = v_BodyClass ; vt = v_VehicleType ; fuel = v_FuelType ; cc = If ( v_DisplacementCC > 0 ; v_DisplacementCC ; v_DisplacementL * 1000 ) ; gvwr = cGVWRLbs ; pickup = PatternCount ( body ; "pickup" ) ; truck = PatternCount ( vt ; "truck" ) ; semi = PatternCount ( body ; "tractor" ) ; phev = PatternCount ( fuel ; "plug-in" ) or PatternCount ( fuel ; "phev" ) ; hybrid = PatternCount ( fuel ; "hybrid" ) ; ev = PatternCount ( fuel ; "electric" ) ; diesel = PatternCount ( fuel ; "diesel" ) ; gas = PatternCount ( fuel ; "gasoline" ) ; light = gvwr > 0 and gvwr < 11023 ] ; Case ( IsEmpty ( v_Make ) ; "" ; ev and ( pickup or truck or PatternCount ( body ; "truck" ) ) ; "8704.60.0000 Used Electric Truck" ; ev ; "8703.80.0000 Electric Only (EV)" ; semi ; "8701.21.0080 Used Semi-Tractor" ; ( pickup or truck ) and diesel ; "8704.21.0100 Used Diesel Pickup" ; ( pickup or truck ) and gas and light ; "8704.31.0100 Used Gas Pickup (Light)" ; phev ; "8703.60.0000 Used Plug-in Hybrid" ; hybrid ; "8703.40.0000 Used Gas-Hybrid" ; diesel and cc ≥ 1500 and cc ≤ 2500 ; "8703.32.0050 Used Diesel Car (1.5L-2.5L)" ; gas and cc > 3000 ; "8703.24.0090 Used Gas Car (> 3.0L)" ; gas and cc ≥ 1500 and cc ≤ 3000 ; "8703.23.0090 Used Gas Car (1.5L-3.0L)" ; "Unknown. Confirm with the Census Bureau Schedule B search." ) )'),
   // ---- summary panel ----
   calc("cSummaryJSON", "Text",
     'JSONSetElement ( "{}" ; [ "quoteNumber" ; QuoteNumber ; JSONString ] ; [ "quoteDate" ; GetAsText ( QuoteDate ) ; JSONString ] ; [ "route" ; If ( IsEmpty ( OriginPortID ) or IsEmpty ( DestinationPortID ) ; "" ; cOriginName & " → " & cDestinationName & ", " & cCountryName ) ; JSONString ] ; [ "ready" ; cIsQuotable ; JSONBoolean ] ; [ "status" ; cQuoteStatus ; JSONString ] ; [ "kind" ; cStatusKind ; JSONString ] ; [ "notes" ; List ( cCategoryNote ; If ( cStatusKind = "warn" ; cVINStatus ) ; If ( cIsVehicle and cVINDecoded ; cAgeStatus ) ) ; JSONString ] ; [ "rateBasis" ; cRateBasis ; JSONString ] ; [ "rateTier" ; cRateTierLabel ; JSONString ] ; [ "baseRate" ; cBaseRate + 0 ; JSONNumber ] ; [ "units" ; cChargeableUnits + 0 ; JSONNumber ] ; [ "cbm" ; cCBM + 0 ; JSONNumber ] ; [ "tonnes" ; cWeightTonnes + 0 ; JSONNumber ] ; [ "minimumCharge" ; cMinimumCharge + 0 ; JSONNumber ] ; [ "oceanFreight" ; cOceanFreight + 0 ; JSONNumber ] ; [ "surchargeRows" ; cSurchargeRows ; JSONString ] ; [ "surcharges" ; cSurchargesTotal + 0 ; JSONNumber ] ; [ "insurance" ; cInsurance + 0 ; JSONNumber ] ; [ "insuranceRate" ; cInsuranceRate + 0 ; JSONNumber ] ; [ "declaredValue" ; DeclaredValue + 0 ; JSONNumber ] ; [ "total" ; cTotal + 0 ; JSONNumber ] ; [ "validUntil" ; GetAsText ( cValidUntil ) ; JSONString ] ; [ "contract" ; cContractNumber ; JSONString ] ; [ "contractName" ; cContractName ; JSONString ] ; [ "contractPeriod" ; If ( IsEmpty ( cContractStart ) ; "" ; GetAsText ( cContractStart ) & " to " & GetAsText ( cContractEnd ) ) ; JSONString ] ; [ "isVehicle" ; cIsVehicle ; JSONBoolean ] ; [ "showCargo" ; cDimsRequired and cCBM > 0 ; JSONBoolean ] ; [ "cargoType" ; If ( CargoType = "Other (Describe)" ; CargoDescription ; CargoType ) ; JSONString ] ; [ "vin" ; cVIN ; JSONString ] ; [ "vehicle.year" ; v_ModelYear ; JSONString ] ; [ "vehicle.make" ; v_Make ; JSONString ] ; [ "vehicle.model" ; v_Model ; JSONString ] ; [ "vehicle.body" ; v_BodyClass ; JSONString ] ; [ "vehicle.type" ; v_VehicleType ; JSONString ] ; [ "vehicle.fuel" ; v_FuelType ; JSONString ] ; [ "vehicle.displacement" ; If ( v_DisplacementL > 0 ; Round ( v_DisplacementL ; 1 ) & " L" ; "" ) ; JSONString ] ; [ "vehicle.gvwr" ; v_GVWRClass ; JSONString ] ; [ "vehicle.plant" ; v_PlantCountry ; JSONString ] ; [ "vehicle.schedB" ; cScheduleB ; JSONString ] ; [ "vehicle.nhtsa" ; cVINStatus ; JSONString ] )'),
@@ -524,22 +535,25 @@ fs.writeFileSync(path.join(OUT_XML, "scripts.xml"), snippet(loadTable + loadAll 
 console.log("scripts written");
 
 // ---------- value lists (clipboard class XMVL) ----------
-// Same options and order as the web's machinery-type select; "-" dividers stand in for its three <optgroup>s.
-const CARGO = ["Box Truck (14ft - 26ft)", "Step Van (Delivery)", "Cargo Van / Sprinter", "School Bus (Short)", "School Bus (Full Size)", "Semi-Tractor (Day Cab)", "Semi-Tractor (Sleeper)", "Dump Truck", "-",
-  "Excavator (Mini/Compact)", "Excavator (Full Size/Standard)", "Bulldozer (Crawler)", "Wheel Loader", "Backhoe Loader", "Skid Steer (Bobcat style)", "Motor Grader", "Road Roller / Compactor", "Telehandler (Reach Forklift)", "Forklift (Standard Industrial)", "-",
-  "Crane (Mobile/All-Terrain)", "Drilling Rig", "Concrete Pump Truck", "Agriculture Tractor (With Attachments)", "Other (Describe)"];
+// Same options and order as the web's machinery-type select. Its <optgroup> headers are the all-capital lines
+// (picking one empties the field), with "-" dividers between groups.
+const CARGO = ["Select cargo type", "COMMERCIAL & TRANSPORT (HYBRID LOGIC)", "Box Truck (14ft - 26ft)", "Step Van (Delivery)", "Cargo Van / Sprinter", "School Bus (Short)", "School Bus (Full Size)", "Semi-Tractor (Day Cab)", "Semi-Tractor (Sleeper)", "Dump Truck", "-",
+  "CONSTRUCTION MACHINERY (CBM LOGIC)", "Excavator (Mini/Compact)", "Excavator (Full Size/Standard)", "Bulldozer (Crawler)", "Wheel Loader", "Backhoe Loader", "Skid Steer (Bobcat style)", "Motor Grader", "Road Roller / Compactor", "Telehandler (Reach Forklift)", "Forklift (Standard Industrial)", "-",
+  "SPECIAL EQUIPMENT (MANUAL REVIEW)", "Crane (Mobile/All-Terrain)", "Drilling Rig", "Concrete Pump Truck", "Agriculture Tractor (With Attachments)", "-", "Other (Describe)"];
 const vlCustom = (name, values) => `<ValueList id="0" name="${x(name)}"><Source value="Custom"/><CustomValues><Text>${x(values.join("\r"))}</Text></CustomValues></ValueList>`;
 const vlField = (name, tbl, f1, f2, showOnlySecond = true) => `<ValueList id="0" name="${x(name)}"><Source value="Field"/><PrimaryField show="${f2 && showOnlySecond ? "False" : "True"}" sort="${f2 ? "False" : "True"}"><Field table="${tbl}" id="0" name="${f1}"/></PrimaryField>` +
   (f2 ? `<SecondaryField show="True" sort="True"><Field table="${tbl}" id="0" name="${f2}"/></SecondaryField>` : "") + `<ShowRelated value="False"/></ValueList>`;
 fs.writeFileSync(path.join(OUT_XML, "valuelists.xml"), snippet([
-  vlCustom("Categories", ["Passenger Car", "Truck / Van", "Bus / Coach", "High and Heavy"]),
+  vlCustom("Categories", ["Passenger Car", "Motorcycle", "Truck / Van / Bus / Coach", "High and Heavy"]),
   vlCustom("Units", ["Inches", "Feet"]),
   vlCustom("YesNo", ["Yes", "No"]),
   vlCustom("Cargo Types", CARGO),
   vlCustom("Contract Status", ["Draft", "Active", "Expired", "Superseded"]),
   vlCustom("Rule Types", ["Vehicle Age", "Manual Quote Cargo"]),
   // Custom list so the order matches the web select (field-based lists can only sort A-Z).
-  vlCustom("Origin Ports", D.originPorts.map((p) => p.label)),
+  vlCustom("Origin Ports", ["Select origin", ...D.originPorts.map((p) => p.label)]),
+  // Same order as the web: country names A-Z after "Select country".
+  vlCustom("Destination Countries", ["Select country", ...[...new Set(D.destinationPorts.map((p) => D.countries[p.countryKey]))].sort((a, b) => a.localeCompare(b))]),
   vlField("Destination Ports", "PORTS", "vlDestinationID", "vlDestinationLabel"),
   vlField("Service Contracts", "SERVICE_CONTRACTS", "ContractID", "cHeadline"),
 ].join("")), "utf8");
@@ -554,8 +568,8 @@ const sample = (label, fields, decode) => [
 const samples = script("Admin · Create Sample Quotes", [
   S.comment("Creates the two reference quotes. Expected totals from the web calculator: $1,252.00 and $3,900.99."),
   S.gotoLayout("QUOTES"),
-  ...sample("car", { CustomerName: "Sample · Passenger Car", Category: "Passenger Car", OriginPort: "Newark, NJ", DestinationCountryCode: "DO", DestinationPort: "Rio Haina", VIN: "1HGCM82633A004352", DeclaredValue: 10000 }, true),
-  ...sample("excavator", { CustomerName: "Sample · Excavator", Category: "High and Heavy", OriginPort: "Newark, NJ", DestinationCountryCode: "DO", DestinationPort: "Rio Haina", CargoType: "Excavator (Full Size/Standard)", DimensionsUnit: "Inches", DimLength: 240, DimWidth: 96, DimHeight: 120, WeightLbs: 20000, DeclaredValue: 50000 }, false),
+  ...sample("car", { CustomerName: "Sample · Passenger Car", Category: "Passenger Car", OriginPort: "Newark, NJ", DestinationCountry: "Dominican Republic", DestinationPort: "Rio Haina", VIN: "1HGCM82633A004352", DeclaredValue: 10000 }, true),
+  ...sample("excavator", { CustomerName: "Sample · Excavator", Category: "High and Heavy", OriginPort: "Newark, NJ", DestinationCountry: "Dominican Republic", DestinationPort: "Rio Haina", CargoType: "Excavator (Full Size/Standard)", DimensionsUnit: "Inches", DimLength: 240, DimWidth: 96, DimHeight: 120, WeightLbs: 20000, DeclaredValue: 50000 }, false),
 ]);
 fs.writeFileSync(path.join(OUT_XML, "script-samples.xml"), snippet(samples), "utf8");
 
@@ -563,16 +577,17 @@ fs.writeFileSync(path.join(OUT_XML, "script-samples.xml"), snippet(samples), "ut
 // The web calculator prices High and Heavy by cubic meters only (its weight input is not used), so high_heavy rates use "Per CBM" above.
 const webFields = [
   calc("wStep1OK", "Number", "not IsEmpty ( cCategoryKey ) and not IsEmpty ( OriginPortID ) and not IsEmpty ( DestinationCountryCode ) and not IsEmpty ( DestinationPortID )", { comment: "Web: Step 2 is dimmed until origin, destination country, destination port and category are chosen." }),
-  calc("wVehicleDims", "Number", "cIsVehicle and cVINDecoded and cDimsRequired", { comment: "Web: the vehicle dimensions panel shows once the decoded VIN is not a passenger vehicle." }),
+  calc("wVehicleDims", "Number", 'cIsVehicle and cDimsRequired and ( cCategoryKey = "truck_bus" or cVINDecoded )', { comment: "Web: Truck / Van / Bus / Coach always shows the vehicle dimensions; a Passenger Car once the decoded VIN is not a passenger vehicle." }),
+  calc("wDimAlert", "Number", 'cCategoryKey = "passenger_car" and cVINDecoded and cIsTruckLike', { comment: "Web: \"This is not a passenger vehicle\" shows only for a Passenger Car." }),
   calc("wAgeAlert", "Number", "cIsVehicle and cVINDecoded and cAgeBlocked"),
   calc("wStep2OK", "Number", 'wStep1OK and ( ( cIsVehicle and Length ( cVIN ) = 17 and cVINDecoded and not cAgeBlocked and ( not wVehicleDims or ( DimLength > 0 and DimWidth > 0 and DimHeight > 0 ) ) ) or ( cCategoryKey = "high_heavy" and not IsEmpty ( CargoType ) and DimLength > 0 and DimWidth > 0 and DimHeight > 0 ) )', { comment: "Web isQuoteReady(): Step 3 is dimmed until this is true." }),
-  calc("wState", "Text", 'Case ( cIsVehicle ; "veh" & If ( wAgeAlert ; 1 ; 0 ) & If ( wVehicleDims ; 1 ; 0 ) ; cCategoryKey = "high_heavy" ; Case ( CargoType = "Other (Describe)" ; "machDesc" ; cSpecialEquipment ; "machAlert" ; "mach" ) ; "none" )', { comment: "Which Step 2 arrangement the layout shows (objects hide by this value)." }),
+  calc("wState", "Text", 'Case ( cIsVehicle ; "veh" & If ( wAgeAlert ; 1 ; 0 ) & If ( wDimAlert ; 1 ; 0 ) & If ( wVehicleDims ; 1 ; 0 ) ; cCategoryKey = "high_heavy" ; Case ( CargoType = "Other (Describe)" ; "machDesc" ; cSpecialEquipment ; "machAlert" ; "mach" ) ; "none" )', { comment: "Which Step 2 arrangement the layout shows (objects hide by this value)." }),
   calc("wVINStatus", "Text", 'Case ( Length ( cVIN ) ≠ 17 ; "Enter a full VIN to auto-fill details." ; cVINDecoded ; "VIN decoded successfully." ; not IsEmpty ( VINLookupError ) and VINDecodedFor = cVIN ; "Could not decode VIN. Check and try again." ; "Looking up VIN details..." )'),
   calc("wAgeAlertText", "Text", 'If ( IsEmpty ( cCountryName ) ; "This destination" ; cCountryName ) & " prohibits vehicles older than " & cAgeLimit & " years."'),
   calc("wCBM", "Text", 'Let ( [ n = cCBM ; t = If ( IsEmpty ( DimLength ) and IsEmpty ( DimWidth ) and IsEmpty ( DimHeight ) ; "0.00" ; Int ( n ) & "." & Right ( "000" & Round ( Mod ( n ; 1 ) * 1000 ; 0 ) ; 3 ) ) ] ; TextStyleAdd ( t ; Bold ) & TextColor ( TextSize ( " m³" ; 14 ) ; RGB ( 100 ; 116 ; 139 ) ) )'),
   calc("wRoute", "Text", `Let ( [ o = ExecuteSQL ( ${sql("SELECT PortName, CBPPortCode FROM PORTS WHERE PortID = ?")} ; "|" ; "" ; OriginPortID ) ; d = ExecuteSQL ( ${sql("SELECT PortName, ScheduleKCode FROM PORTS WHERE PortID = ?")} ; "|" ; "" ; DestinationPortID ) ; ok = not ( IsEmpty ( o ) or o = "?" ) ; dk = not ( IsEmpty ( d ) or d = "?" ) ; on = If ( ok ; GetValue ( Substitute ( o ; "|" ; ¶ ) ; 1 ) ; "-" ) ; oc = If ( ok ; GetValue ( Substitute ( o ; "|" ; ¶ ) ; 2 ) ; "-" ) ; dn = If ( dk ; GetValue ( Substitute ( d ; "|" ; ¶ ) ; 1 ) ; "-" ) ; sk = If ( dk ; Filter ( GetValue ( Substitute ( d ; "|" ; ¶ ) ; 2 ) ; "0123456789" ) ; "" ) ; dl = If ( IsEmpty ( cCountryName ) ; dn ; If ( dk ; dn & ", " & cCountryName ; cCountryName ) ) ] ; on & " (Port " & oc & ") → " & dl & " (Port " & If ( Length ( sk ) = 5 ; sk ; "-" ) & ")" )`),
   calc("wCargoLine", "Text", 'If ( cCategoryKey ≠ "high_heavy" or IsEmpty ( CargoType ) ; "-" ; If ( CargoType = "Other (Describe)" ; "Other - " & If ( IsEmpty ( CargoDescription ) ; "Description required" ; CargoDescription ) ; CargoType ) )'),
-  calc("wAsideJSON", "Text", 'JSONSetElement ( "{}" ; [ "ready" ; cIsQuotable and wStep2OK and not cSpecialEquipment ; JSONBoolean ] ; [ "cat" ; cPricingCategory ; JSONString ] ; [ "catLabel" ; Category ; JSONString ] ; [ "rateBasis" ; cRateBasis ; JSONString ] ; [ "tier" ; cVehicleTier ; JSONString ] ; [ "vinTier" ; If ( cIsSUV ; "SUV" ; "SEDAN" ) ; JSONString ] ; [ "baseRate" ; cBaseRate + 0 ; JSONNumber ] ; [ "cbm" ; cCBM + 0 ; JSONNumber ] ; [ "surchargeRows" ; cSurchargeRows ; JSONString ] ; [ "declaredValue" ; DeclaredValue + 0 ; JSONNumber ] ; [ "route" ; wRoute ; JSONString ] ; [ "cargoType" ; wCargoLine ; JSONString ] ; [ "decoded" ; cIsVehicle and cVINDecoded ; JSONBoolean ] ; [ "vehicle.year" ; v_ModelYear ; JSONString ] ; [ "vehicle.make" ; v_Make ; JSONString ] ; [ "vehicle.model" ; v_Model ; JSONString ] ; [ "vehicle.body" ; v_BodyClass ; JSONString ] ; [ "vehicle.type" ; v_VehicleType ; JSONString ] ; [ "vehicle.fuel" ; v_FuelType ; JSONString ] ; [ "vehicle.cc" ; v_DisplacementCC ; JSONString ] ; [ "vehicle.liters" ; v_DisplacementL ; JSONString ] ; [ "vehicle.gvwr" ; v_GVWR ; JSONString ] ; [ "vehicle.gvwrClass" ; v_GVWRClass ; JSONString ] ; [ "vehicle.plant" ; v_PlantCountry ; JSONString ] ; [ "vehicle.schedB" ; cScheduleB ; JSONString ] )'),
+  calc("wAsideJSON", "Text", 'JSONSetElement ( "{}" ; [ "ready" ; cIsQuotable and wStep2OK and not cSpecialEquipment ; JSONBoolean ] ; [ "cat" ; cPricingCategory ; JSONString ] ; [ "catLabel" ; Category ; JSONString ] ; [ "rateBasis" ; cRateBasis ; JSONString ] ; [ "tier" ; cVehicleTier ; JSONString ] ; [ "vinTier" ; If ( cCategoryKey = "truck_bus" and not cIsPickup ; "CBM" ; cVinTier ) ; JSONString ] ; [ "incompletePickup" ; cIsIncompletePickup ; JSONBoolean ] ; [ "mach.year" ; MachYear ; JSONString ] ; [ "mach.makeModel" ; Trim ( MachMake & " " & MachModel ) ; JSONString ] ; [ "baseRate" ; cBaseRate + 0 ; JSONNumber ] ; [ "cbm" ; cCBM + 0 ; JSONNumber ] ; [ "surchargeRows" ; cSurchargeRows ; JSONString ] ; [ "declaredValue" ; DeclaredValue + 0 ; JSONNumber ] ; [ "route" ; wRoute ; JSONString ] ; [ "cargoType" ; wCargoLine ; JSONString ] ; [ "decoded" ; cIsVehicle and cVINDecoded ; JSONBoolean ] ; [ "vehicle.year" ; v_ModelYear ; JSONString ] ; [ "vehicle.make" ; v_Make ; JSONString ] ; [ "vehicle.model" ; v_Model ; JSONString ] ; [ "vehicle.body" ; v_BodyClass ; JSONString ] ; [ "vehicle.type" ; v_VehicleType ; JSONString ] ; [ "vehicle.fuel" ; v_FuelType ; JSONString ] ; [ "vehicle.cc" ; v_DisplacementCC ; JSONString ] ; [ "vehicle.liters" ; v_DisplacementL ; JSONString ] ; [ "vehicle.gvwr" ; v_GVWR ; JSONString ] ; [ "vehicle.gvwrClass" ; v_GVWRClass ; JSONString ] ; [ "vehicle.plant" ; v_PlantCountry ; JSONString ] ; [ "vehicle.schedB" ; cScheduleB ; JSONString ] )'),
   calc("wAsideViewer", "Text", `"data:text/html;charset=utf-8," & Substitute ( ${fmString(template)} ; "__DATA__" ; wAsideJSON )`),
 ];
 fs.writeFileSync(path.join(OUT_XML, "fields-web.xml"), snippet(webFields.map((fl, i) => fieldXml("QUOTES", fl, 900 + i)).join("")), "utf8");
@@ -601,9 +616,13 @@ const categoryPick = script("Category · Choose", [
   S.comment("Web updateMachinerySelectionState(): leaving High and Heavy clears the cargo type and description."),
   S.setField("QUOTES", "CargoType", '""'),
   S.setField("QUOTES", "CargoDescription", '""'),
+  S.setField("QUOTES", "MachYear", '""'),
+  S.setField("QUOTES", "MachMake", '""'),
+  S.setField("QUOTES", "MachModel", '""'),
+  S.setField("QUOTES", "MachSerial", '""'),
   S.endIf(),
-  S.if('$wasMachinery ≠ ( QUOTES::cCategoryKey = "high_heavy" )'),
-  S.comment("The web keeps separate vehicle and machinery dimensions; here they share fields, so they start empty after a switch."),
+  S.if('$wasMachinery ≠ ( QUOTES::cCategoryKey = "high_heavy" ) or not QUOTES::cDimsRequired'),
+  S.comment("The web keeps separate vehicle and machinery dimensions and clears them when the category no longer needs them; here they share fields."),
   S.setField("QUOTES", "DimLength", '""'),
   S.setField("QUOTES", "DimWidth", '""'),
   S.setField("QUOTES", "DimHeight", '""'),
@@ -620,7 +639,9 @@ const calcBtn = script("Calculate Quote", [
 fs.writeFileSync(path.join(OUT_XML, "scripts-web.xml"), snippet(vinModify + countryChange + categoryPick + calcBtn), "utf8");
 // "Destination Ports" is a calculated value list (FileMaker: Use calculated value list). Same order as the web:
 // Pacific ports, a divider, Atlantic ports; countries without coast sides keep the data order.
-const DEST_PORTS_VL = `Let ( [ c = QUOTES::DestinationCountryCode ; q = "SELECT PortName FROM PORTS WHERE PortRole = 'Foreign Destination' AND IsActive = 1 AND CountryCode = ? AND " ; f = Case ( IsEmpty ( c ) ; "" ; 1 ) ; p = ExecuteSQL ( q & "CoastSide = 'Pacific'" ; "" ; "" ; c ) ; a = ExecuteSQL ( q & "CoastSide = 'Atlantic'" ; "" ; "" ; c ) ; n = ExecuteSQL ( q & "CoastSide IS NULL" ; "" ; "" ; c ) ; p = If ( p = "?" ; "" ; p ) ; a = If ( a = "?" ; "" ; a ) ; n = If ( n = "?" ; "" ; n ) ] ; If ( f ; List ( p ; If ( not IsEmpty ( p ) and not IsEmpty ( a ) ; "-" ) ; a ; n ) ) )`;
+const DEST_PORTS_VL = `Let ( [ c = QUOTES::DestinationCountryCode ; q = "SELECT PortName FROM PORTS WHERE PortRole = 'Foreign Destination' AND IsActive = 1 AND CountryCode = ? AND " ; f = Case ( IsEmpty ( c ) ; "" ; 1 ) ; p = ExecuteSQL ( q & "CoastSide = 'Pacific'" ; "" ; "" ; c ) ; a = ExecuteSQL ( q & "CoastSide = 'Atlantic'" ; "" ; "" ; c ) ; n = ExecuteSQL ( q & "CoastSide IS NULL" ; "" ; "" ; c ) ; p = If ( p = "?" ; "" ; p ) ; a = If ( a = "?" ; "" ; a ) ; n = If ( n = "?" ; "" ; n ) ] ; List ( "Select port" ; If ( f ; List ( p ; If ( not IsEmpty ( p ) and not IsEmpty ( a ) ; "-" ) ; a ; n ) ) ) )`;
 fs.writeFileSync(path.join(OUT_XML, "valuelist-destination-ports.txt"), DEST_PORTS_VL + "\n", "utf8");
-fs.writeFileSync(path.join(OUT_XML, "valuelists-web.xml"), snippet(vlField("Destination Countries", "COUNTRIES", "CountryCode", "CountryName")), "utf8");
+// "Years" is a calculated value list too: "Select year", then next model year down to 1950 (web machinery-year).
+const YEARS_VL = `List ( "Select year" ; While ( [ y = Year ( Get ( CurrentDate ) ) + 1 ; out = "" ] ; y ≥ 1950 ; [ out = List ( out ; y ) ; y = y - 1 ] ; out ) )`;
+fs.writeFileSync(path.join(OUT_XML, "valuelist-years.txt"), YEARS_VL + "\n", "utf8");
 console.log("web support written", webFields.length);

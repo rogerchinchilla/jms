@@ -197,6 +197,8 @@ const JMS_DATA = {
       side: "Atlantic",
     },
   ],
+  // Motorcycles: one all-in ocean freight amount on every route (no surcharges).
+  motorcycleFlatRate: 850,
   countries: {
     DR: "Dominican Republic",
     CR: "Costa Rica",

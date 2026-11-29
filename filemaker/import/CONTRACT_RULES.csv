@@ -1,23 +1,28 @@
 RuleID,ContractID,StartDate,EndDate,LastVerifiedOn,VerifiedBy,RuleType,CountryCode,Category,CargoType,MaxAgeYears,AgeBasis,Requirements,LegalSource
 AGE-DO-passenger_car,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,DO,passenger_car,,5,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-DO-motorcycle,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,DO,motorcycle,,5,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-DO-truck_bus,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,DO,truck_bus,,5,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-DO-bus_coach,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,DO,bus_coach,,5,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
-AGE-DO-truck_van,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,DO,truck_van,,5,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-DO-high_heavy,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,DO,high_heavy,,15,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-HN-passenger_car,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,HN,passenger_car,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-HN-motorcycle,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,HN,motorcycle,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-HN-truck_bus,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,HN,truck_bus,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-HN-bus_coach,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,HN,bus_coach,,13,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
-AGE-HN-truck_van,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,HN,truck_van,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-HN-high_heavy,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,HN,high_heavy,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-SV-passenger_car,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,SV,passenger_car,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-SV-motorcycle,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,SV,motorcycle,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-SV-truck_bus,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,SV,truck_bus,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-SV-bus_coach,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,SV,bus_coach,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
-AGE-SV-truck_van,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,SV,truck_van,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-SV-high_heavy,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,SV,high_heavy,,15,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-GT-passenger_car,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,GT,passenger_car,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-GT-motorcycle,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,GT,motorcycle,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-GT-truck_bus,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,GT,truck_bus,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-GT-bus_coach,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,GT,bus_coach,,,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
-AGE-GT-truck_van,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,GT,truck_van,,8,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-GT-high_heavy,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,GT,high_heavy,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-PA-passenger_car,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,PA,passenger_car,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-PA-motorcycle,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,PA,motorcycle,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
+AGE-PA-truck_bus,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,PA,truck_bus,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-PA-bus_coach,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,PA,bus_coach,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
-AGE-PA-truck_van,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,PA,truck_van,,10,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 AGE-PA-high_heavy,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Vehicle Age,PA,high_heavy,,,Model Year,,Not verified. Copied from the web calculator's complianceTable; confirm with a customs broker.
 MANUAL-1,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Manual Quote Cargo,,high_heavy,Crane (Mobile/All-Terrain),,,Needs flat rack or breakbulk handling. Quote manually.,Web calculator rule
 MANUAL-2,JMS-RATECARD-2026,01/01/2026,12/31/2027,,,Manual Quote Cargo,,high_heavy,Drilling Rig,,,Needs flat rack or breakbulk handling. Quote manually.,Web calculator rule

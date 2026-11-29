@@ -47,6 +47,10 @@ if(d.ready){
     ocean=base;sur=0;tier="FLAT";
     oceanLines=[{label:"Flat rate",value:money(ocean),info:"All-in ocean freight for passenger cars on this route."}];
     surLines=[{label:"None",value:money(0),info:"No surcharges apply to passenger cars."}];
+  }else if(d.cat==="motorcycle"){
+    ocean=base;sur=0;tier="FLAT";
+    oceanLines=[{label:"Flat rate",value:money(ocean),info:"All-in ocean freight for motorcycles on every route."}];
+    surLines=[{label:"None",value:money(0),info:"No surcharges apply to motorcycles."}];
   }else if(d.rateBasis==="Per CBM"){
     ocean=cbm*base;tier=d.cat==="high_heavy"?"W/M":"CBM";
     oceanLines=[{label:"Cubic meters",value:cbm.toFixed(3)+" m³",info:"Volume calculated from length x width x height."},
@@ -68,7 +72,7 @@ if(d.ready){
   ins=Number(d.declaredValue||0)*0.02;total=ocean+sur+ins;
 }
 function items(a){if(!a.length)return "-";return a.map(function(i){return '<div class="line"><div class="l"><span>'+e(i.label)+'</span><span class="tip">'+INFO+'<span class="t">'+e(i.info)+'</span></span></div><span class="v">'+e(i.value)+'</span></div>';}).join("");}
-var v=d.vehicle||{},dec=d.decoded;
+var v=d.vehicle||{},dec=d.decoded,m=d.mach||{},hh=d.cat==="high_heavy";
 function u(x){return x?x:"Unknown";}
 var disp="-";if(dec){var cc=Number(v.cc||0)||Number(v.liters||0)*1000;disp=cc?Math.round(cc).toLocaleString()+" cc ("+(cc/1000).toFixed(1)+" L)":"-";}
 var h='';
@@ -83,10 +87,10 @@ h+='<div class="card"><h3>Details</h3><div class="details">';
 h+='<p>Route: '+e(d.route||"-")+'</p>';
 h+='<p>Category: '+e(d.ready?d.catLabel:"-")+'</p>';
 h+='<p>Cargo Type: '+e(d.cargoType||"-")+'</p>';
-h+='<p>Body Class: '+e(dec?u(v.body):"-")+'</p>';
+h+='<p>Body Class: '+e(dec?(d.incompletePickup?"Pickup (NHTSA: "+v.body+")":u(v.body)):"-")+'</p>';
 h+='<p>Rate Tier: '+e(d.ready?tier:(dec?d.vinTier:"-"))+'</p>';
-h+='<p>Model Year: '+e(dec?u(v.year):"-")+'</p>';
-h+='<p>Make / Model: '+e(dec?(u(v.make)+" "+(v.model||"")).trim():"-")+'</p>';
+h+='<p>Model Year: '+e(dec?u(v.year):(hh?(m.year||"-"):"-"))+'</p>';
+h+='<p>Make / Model: '+e(dec?(u(v.make)+" "+(v.model||"")).trim():(hh?(m.makeModel||"-"):"-"))+'</p>';
 h+='<p>Vehicle Type: '+e(dec?u(v.type):"-")+'</p>';
 h+='<p>Fuel Type: '+e(dec?u(v.fuel):"-")+'</p>';
 h+='<p>Displacement: '+e(disp)+'</p>';
