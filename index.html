@@ -935,6 +935,8 @@
       let isManualReviewRequired = false;
       let isVehicleDimensionsRequired = false;
       let isPickupVehicle = false;
+      // Pickups and SUVs: priced at the SUV rate, no dimensions needed.
+      let isSuvPricedVehicle = false;
       let dimensionUnit = "in";
       let vehicleDimensionUnit = "in";
       let lastQuoteBreakdown = null;
@@ -1422,13 +1424,19 @@
         return null;
       };
 
-      // Truck / Van / Bus / Coach always needs dimensions. A Passenger Car needs them
-      // only when NHTSA says the VIN is a truck, pickup or incomplete vehicle.
-      const updateVehicleDimensionState = (isTruckLikeVin) => {
+      // Pickups and SUVs never need dimensions. Any other decoded Truck / Van / Bus /
+      // Coach does. A Passenger Car needs them only when NHTSA says the VIN is a truck
+      // or incomplete vehicle that isn't a pickup.
+      const updateVehicleDimensionState = (
+        isTruckLikeVin,
+        isSuvPriced = false,
+        isDecoded = false
+      ) => {
         const showDimensionAlert =
-          selectedCategory === "passenger_car" && isTruckLikeVin;
+          selectedCategory === "passenger_car" && isTruckLikeVin && !isSuvPriced;
         isVehicleDimensionsRequired =
-          selectedCategory === "truck_bus" || showDimensionAlert;
+          (selectedCategory === "truck_bus" && isDecoded && !isSuvPriced) ||
+          showDimensionAlert;
         vehicleDimensionsSection.classList.toggle(
           "hidden",
           !isVehicleDimensionsRequired
@@ -1464,6 +1472,11 @@
         normalizeTextValue(decodedData.BodyClass).includes("pickup") ||
         isIncompletePickup(decodedData);
 
+      const isSuvBody = (decodedData) => {
+        const bodyClassValue = normalizeTextValue(decodedData.BodyClass);
+        return bodyClassValue.includes("sport utility") || bodyClassValue.includes("suv");
+      };
+
       const resetVinDetailsSummary = () => {
         detailBodyClass.textContent = "Body Class: -";
         detailRate.textContent = "Rate Tier: -";
@@ -1479,6 +1492,7 @@
         scheduleBCodeValue = "";
         isAgeRestricted = false;
         isPickupVehicle = false;
+        isSuvPricedVehicle = false;
         updateVehicleDimensionState(false);
         updateTitleFieldsVisibility("");
       };
@@ -1722,10 +1736,13 @@
         const isIncompleteVehicleType = vehicleTypeValue.includes("incomplete");
         const isTruckBodyClass =
           bodyClassValue.includes("truck") || bodyClassValue.includes("pickup");
-        updateVehicleDimensionState(
-          isTruckVehicleType || isIncompleteVehicleType || isTruckBodyClass
-        );
         isPickupVehicle = isPickupLike(decodedData);
+        isSuvPricedVehicle = isPickupVehicle || isSuvBody(decodedData);
+        updateVehicleDimensionState(
+          isTruckVehicleType || isIncompleteVehicleType || isTruckBodyClass,
+          isSuvPricedVehicle,
+          true
+        );
         if (isIncompletePickup(decodedData)) {
           detailBodyClass.textContent = `Body Class: Pickup (NHTSA: ${decodedData.BodyClass})`;
         }
@@ -1739,7 +1756,7 @@
             ? "suv"
             : "sedan";
         detailRate.textContent = `Rate Tier: ${
-          selectedCategory === "truck_bus" && !isPickupVehicle
+          selectedCategory === "truck_bus" && !isSuvPricedVehicle
             ? "CBM"
             : selectedRateTier.toUpperCase()
         }`;
@@ -1788,6 +1805,7 @@
         detailScheduleBCode.textContent = "Schedule B Code: -";
         updateTitleFieldsVisibility("");
         isPickupVehicle = false;
+        isSuvPricedVehicle = false;
         updateVehicleDimensionState(false);
         if (vinValue.length === 17) {
           fetchVinData(vinValue);
@@ -1993,11 +2011,11 @@
             },
           ];
         } else if (selectedCategory === "truck_bus") {
-          // Pickups use the SUV rate; every other truck, van or bus is priced per cubic meter.
-          pricingResult = isPickupVehicle
+          // Pickups and SUVs use the SUV rate; every other truck, van or bus is priced per cubic meter.
+          pricingResult = isSuvPricedVehicle
             ? calculateVehiclePricing(rateConfig)
             : calculateDimensionalVehiclePricing(rateConfig);
-          if (!isPickupVehicle) {
+          if (!isSuvPricedVehicle) {
             const cubicMeters = Number(vehicleCubicFeetOutputValue.textContent) || 0;
             oceanDetailLines = [
               {

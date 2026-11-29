@@ -206,7 +206,7 @@ a { color: var(--accent); }
 <tbody>
 <tr><td><span class="ui">Passenger Car</span></td><td>Auto de pasajeros</td><td><code>passenger_car</code></td><td>VIN</td></tr>
 <tr><td><span class="ui">Motorcycle</span></td><td>Motocicleta</td><td><code>motorcycle</code></td><td>VIN (sin dimensiones)</td></tr>
-<tr><td><span class="ui">Truck / Van / Bus / Coach</span></td><td>Camión / Furgoneta / Autobús / Autocar</td><td><code>truck_bus</code></td><td>VIN y dimensiones (siempre)</td></tr>
+<tr><td><span class="ui">Truck / Van / Bus / Coach</span></td><td>Camión / Furgoneta / Autobús / Autocar</td><td><code>truck_bus</code></td><td>VIN; dimensiones salvo pickups y SUV</td></tr>
 <tr><td><span class="ui">High and Heavy</span></td><td>Maquinaria pesada y de gran tamaño</td><td><code>high_heavy</code></td><td><span class="ui">Cargo Type</span> y dimensiones; <span class="ui">Year</span>, <span class="ui">Make</span>, <span class="ui">Model</span> y <span class="ui">Serial No.</span> opcionales</td></tr>
 </tbody></table></div>
 
@@ -217,7 +217,7 @@ flowchart TD
   C --> D["Consulta a NHTSA vPIC"]
   D --> E{"¿Edad dentro del límite del país?"}
   E -->|No| X["Bloqueado: 'prohibits vehicles older than N years'"]
-  E -->|Sí| F{"¿Truck / Van / Bus / Coach, o Passenger Car que NHTSA dice truck, pickup o incomplete?"}
+  E -->|Sí| F{"¿Truck / Van / Bus / Coach que no es pickup ni SUV, o Passenger Car que NHTSA dice truck o incomplete y no es pickup ni SUV?"}
   F -->|Sí| G["Pedir Length, Width, Height"]
   F -->|No| H["Listo para cotizar"]
   G -->|las tres mayores a 0| H
@@ -281,9 +281,9 @@ flowchart TD
 <div class="callout warn"><p>Estos límites están escritos a mano en el código y no indican su fuente legal ni la fecha en que se verificaron. Deben confirmarse con un agente aduanal de cada país antes de usarse como regla oficial.</p></div>
 
 <h4>Dimensiones</h4>
-<p><span class="ui">Truck / Van / Bus / Coach</span> siempre pide largo, ancho y alto. <span class="ui">Motorcycle</span> nunca las pide. En <span class="ui">Passenger Car</span>, si NHTSA indica en <code>VehicleType</code> o <code>BodyClass</code> las palabras "truck", "pickup" o "incomplete", la página muestra <span class="msg">"This is not a passenger vehicle. Please enter dimensions to continue."</span> <span class="tr">(Este no es un vehículo de pasajeros; ingrese las dimensiones para continuar)</span> y exige las medidas, aunque el precio sigue siendo la tarifa plana (ver sección 6).</p>
-<h4>Pickups y chasis incompletos</h4>
-<p>Dentro de <span class="ui">Truck / Van / Bus / Coach</span>, una pickup se cobra con la tarifa SUV y no por metro cúbico. Cuenta como pickup si <code>BodyClass</code> dice "pickup", o si NHTSA la marca como incompleta (<code>VehicleType</code> "Incomplete Vehicle" o <code>BodyClass</code> que empieza con "Incomplete"), su carrocería no dice cutaway, stripped, bus ni motor home, y su GVWR es de 14,000 lb o menos (hasta Clase 3).</p>
+<p><span class="ui">Truck / Van / Bus / Coach</span> pide largo, ancho y alto una vez decodificado el VIN, salvo para pickups y SUV (ver abajo). <span class="ui">Motorcycle</span> nunca las pide. En <span class="ui">Passenger Car</span>, si NHTSA indica en <code>VehicleType</code> o <code>BodyClass</code> las palabras "truck", "pickup" o "incomplete" y el vehículo no es pickup ni SUV (por ejemplo una furgoneta de carga), la página muestra <span class="msg">"This is not a passenger vehicle. Please enter dimensions to continue."</span> <span class="tr">(Este no es un vehículo de pasajeros; ingrese las dimensiones para continuar)</span> y exige las medidas, aunque el precio sigue siendo la tarifa plana (ver sección 6).</p>
+<h4>Pickups, SUV y chasis incompletos</h4>
+<p>Las pickups y las SUV no piden dimensiones. Dentro de <span class="ui">Truck / Van / Bus / Coach</span> se cobran con la tarifa SUV y no por metro cúbico; en <span class="ui">Passenger Car</span> se cobran con la tarifa plana, sin la alerta de dimensiones. Cuenta como SUV si <code>BodyClass</code> contiene "sport utility" o "SUV" (una minivan, aunque NHTSA la marque MPV, se cobra por metro cúbico). Cuenta como pickup si <code>BodyClass</code> dice "pickup", o si NHTSA la marca como incompleta (<code>VehicleType</code> "Incomplete Vehicle" o <code>BodyClass</code> que empieza con "Incomplete"), su carrocería no dice cutaway, stripped, bus ni motor home, y su GVWR es de 14,000 lb o menos (hasta Clase 3).</p>
 <p>Por qué NHTSA dice "Incomplete": el fabricante vende algunas pickups de trabajo como chasis-cabina para que otra empresa agregue la caja o plataforma. NHTSA registra lo que declaró el fabricante para ese VIN, por eso devuelve <code>BodyClass</code> "Incomplete - Chassis Cab". Otros sitios, como faxvin.com, muestran el estilo comercial ("Crew Cab Pickup 4-DR"). Ejemplo: <code>1GD4HPE7XSF140772</code> (GMC Sierra 3500HD, Clase 3) aparece en <span class="ui">Body Class</span> como <span class="ui">Pickup (NHTSA: Incomplete)</span> y en <span class="ui">Rate Tier</span> como SUV.</p>
 
 <h4>Equipo que requiere revisión manual</h4>
@@ -312,7 +312,7 @@ flowchart TD
 <tbody>
 <tr><td>Passenger Car</td><td>Tarifa plana <code>passenger_car_flat</code></td><td>$0</td><td>FLAT</td></tr>
 <tr><td>Motorcycle</td><td>Tarifa plana <code>motorcycleFlatRate</code>: $850 en todas las rutas, sin ajuste por puerto</td><td>$0</td><td>FLAT</td></tr>
-<tr><td>Truck / Van / Bus / Coach, pickup</td><td><code>base + baf + lsf</code> de la tarifa <code>suv</code></td><td>$0</td><td>SUV</td></tr>
+<tr><td>Truck / Van / Bus / Coach, pickup o SUV</td><td><code>base + baf + lsf</code> de la tarifa <code>suv</code></td><td>$0</td><td>SUV</td></tr>
 <tr><td>Truck / Van / Bus / Coach, todo lo demás</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>m³ × BAF por m³ + m³ × SRC por m³ + THC fijo + FedEx fijo</td><td>CBM</td></tr>
 <tr><td>High and Heavy</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>Igual que la fila anterior</td><td>W/M</td></tr>
 </tbody></table></div>
@@ -444,7 +444,7 @@ flowchart TD
 <tbody>
 <tr><td><span class="pill high">Alta</span></td><td>No se revisa <code>ErrorCode</code> de NHTSA.</td><td>VIN inválidos o mal escritos generan cotizaciones.</td></tr>
 <tr><td><span class="pill high">Alta</span></td><td><code>ModelYear</code> vacío salta la regla de edad.</td><td>Se puede cotizar un vehículo que el país prohíbe.</td></tr>
-<tr><td><span class="pill high">Alta</span></td><td><span class="ui">Passenger Car</span> siempre usa la tarifa plana, aunque NHTSA diga pickup y se pidan dimensiones.</td><td>Las dimensiones se piden pero no afectan el precio.</td></tr>
+<tr><td><span class="pill high">Alta</span></td><td><span class="ui">Passenger Car</span> siempre usa la tarifa plana, aunque NHTSA diga truck o furgoneta y se pidan dimensiones.</td><td>Las dimensiones se piden pero no afectan el precio.</td></tr>
 <tr><td><span class="pill high">Alta</span></td><td>Las tarifas no tienen fecha de inicio ni de fin.</td><td>No hay forma de saber si una tarifa sigue vigente ni hasta cuándo vale una cotización.</td></tr>
 <tr><td><span class="pill med">Media</span></td><td>En <span class="ui">Truck / Van / Bus / Coach</span>, lo que no es autobús usa el límite de edad de autos (Passenger).</td><td>En RD un camión de 8 años se rechaza (límite 5) aunque el límite para camiones es 15.</td></tr>
 <tr><td><span class="pill med">Media</span></td><td>Costa Rica no tiene reglas de edad.</td><td>Se acepta cualquier antigüedad.</td></tr>
@@ -787,7 +787,7 @@ WHERE r.OriginPortID      = 'NEWARK_NJ'
 <tbody>
 <tr><td><span class="ui">Passenger Car</span></td><td><code>passenger_car</code></td><td>VIN</td></tr>
 <tr><td><span class="ui">Motorcycle</span></td><td><code>motorcycle</code></td><td>VIN (no dimensions)</td></tr>
-<tr><td><span class="ui">Truck / Van / Bus / Coach</span></td><td><code>truck_bus</code></td><td>VIN and dimensions (always)</td></tr>
+<tr><td><span class="ui">Truck / Van / Bus / Coach</span></td><td><code>truck_bus</code></td><td>VIN; dimensions except for pickups and SUVs</td></tr>
 <tr><td><span class="ui">High and Heavy</span></td><td><code>high_heavy</code></td><td><span class="ui">Cargo Type</span> and dimensions; <span class="ui">Year</span>, <span class="ui">Make</span>, <span class="ui">Model</span> and <span class="ui">Serial No.</span> optional</td></tr>
 </tbody></table></div>
 
@@ -798,7 +798,7 @@ flowchart TD
   C --> D["NHTSA vPIC lookup"]
   D --> E{"Age within the country limit?"}
   E -->|No| X["Blocked: 'prohibits vehicles older than N years'"]
-  E -->|Yes| F{"Truck / Van / Bus / Coach, or a Passenger Car NHTSA calls truck, pickup or incomplete?"}
+  E -->|Yes| F{"Truck / Van / Bus / Coach that is not a pickup or SUV, or a Passenger Car NHTSA calls truck or incomplete that is not a pickup or SUV?"}
   F -->|Yes| G["Ask for Length, Width, Height"]
   F -->|No| H["Ready to quote"]
   G -->|all three above 0| H
@@ -862,9 +862,9 @@ flowchart TD
 <div class="callout warn"><p>These limits are hard-coded and carry no legal source or verification date. They should be confirmed with a customs broker in each country before being used as official rules.</p></div>
 
 <h4>Dimensions</h4>
-<p><span class="ui">Truck / Van / Bus / Coach</span> always asks for length, width and height. <span class="ui">Motorcycle</span> never does. For a <span class="ui">Passenger Car</span>, if NHTSA's <code>VehicleType</code> or <code>BodyClass</code> contains "truck", "pickup" or "incomplete", the page shows <span class="msg">"This is not a passenger vehicle. Please enter dimensions to continue."</span> and requires them, although the price stays at the flat rate (see section 6).</p>
-<h4>Pickups and incomplete chassis</h4>
-<p>Within <span class="ui">Truck / Van / Bus / Coach</span>, a pickup is priced at the SUV rate instead of per cubic meter. It counts as a pickup if <code>BodyClass</code> says "pickup", or if NHTSA marks it incomplete (<code>VehicleType</code> "Incomplete Vehicle" or a <code>BodyClass</code> starting with "Incomplete"), its body doesn't say cutaway, stripped, bus or motor home, and its GVWR is 14,000 lb or less (up to Class 3).</p>
+<p><span class="ui">Truck / Van / Bus / Coach</span> asks for length, width and height once the VIN is decoded, except for pickups and SUVs (see below). <span class="ui">Motorcycle</span> never does. For a <span class="ui">Passenger Car</span>, if NHTSA's <code>VehicleType</code> or <code>BodyClass</code> contains "truck", "pickup" or "incomplete" and the vehicle is not a pickup or SUV (a cargo van, for example), the page shows <span class="msg">"This is not a passenger vehicle. Please enter dimensions to continue."</span> and requires them, although the price stays at the flat rate (see section 6).</p>
+<h4>Pickups, SUVs and incomplete chassis</h4>
+<p>Pickups and SUVs need no dimensions. Within <span class="ui">Truck / Van / Bus / Coach</span> they are priced at the SUV rate instead of per cubic meter; in <span class="ui">Passenger Car</span> they get the flat rate without the dimensions alert. It counts as an SUV if <code>BodyClass</code> contains "sport utility" or "SUV" (a minivan stays per cubic meter even when NHTSA calls it MPV). It counts as a pickup if <code>BodyClass</code> says "pickup", or if NHTSA marks it incomplete (<code>VehicleType</code> "Incomplete Vehicle" or a <code>BodyClass</code> starting with "Incomplete"), its body doesn't say cutaway, stripped, bus or motor home, and its GVWR is 14,000 lb or less (up to Class 3).</p>
 <p>Why NHTSA says "Incomplete": manufacturers sell some work pickups as chassis cabs so another company can add the bed or flatbed. NHTSA records what the manufacturer declared for that VIN, so it returns <code>BodyClass</code> "Incomplete - Chassis Cab". Other sites, such as faxvin.com, show the trade style ("Crew Cab Pickup 4-DR"). Example: <code>1GD4HPE7XSF140772</code> (GMC Sierra 3500HD, Class 3) shows <span class="ui">Body Class</span> as <span class="ui">Pickup (NHTSA: Incomplete)</span> and <span class="ui">Rate Tier</span> as SUV.</p>
 
 <h4>Equipment that requires manual review</h4>
@@ -893,7 +893,7 @@ flowchart TD
 <tbody>
 <tr><td>Passenger Car</td><td>Flat rate <code>passenger_car_flat</code></td><td>$0</td><td>FLAT</td></tr>
 <tr><td>Motorcycle</td><td>Flat rate <code>motorcycleFlatRate</code>: $850 on every route, no port adjustment</td><td>$0</td><td>FLAT</td></tr>
-<tr><td>Truck / Van / Bus / Coach, pickup</td><td><code>base + baf + lsf</code> from the <code>suv</code> rate</td><td>$0</td><td>SUV</td></tr>
+<tr><td>Truck / Van / Bus / Coach, pickup or SUV</td><td><code>base + baf + lsf</code> from the <code>suv</code> rate</td><td>$0</td><td>SUV</td></tr>
 <tr><td>Truck / Van / Bus / Coach, everything else</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>m³ × BAF per m³ + m³ × SRC per m³ + flat THC + flat FedEx</td><td>CBM</td></tr>
 <tr><td>High and Heavy</td><td>m³ × <code>dimensions_base_cubic_meter_rate</code></td><td>Same as the row above</td><td>W/M</td></tr>
 </tbody></table></div>
@@ -1025,7 +1025,7 @@ flowchart TD
 <tbody>
 <tr><td><span class="pill high">High</span></td><td>NHTSA's <code>ErrorCode</code> isn't checked.</td><td>Invalid or mistyped VINs produce quotes.</td></tr>
 <tr><td><span class="pill high">High</span></td><td>An empty <code>ModelYear</code> skips the age rule.</td><td>A vehicle the country prohibits can be quoted.</td></tr>
-<tr><td><span class="pill high">High</span></td><td><span class="ui">Passenger Car</span> always uses the flat rate, even when NHTSA says pickup and dimensions are requested.</td><td>Dimensions are asked for but don't affect the price.</td></tr>
+<tr><td><span class="pill high">High</span></td><td><span class="ui">Passenger Car</span> always uses the flat rate, even when NHTSA says truck or van and dimensions are requested.</td><td>Dimensions are asked for but don't affect the price.</td></tr>
 <tr><td><span class="pill high">High</span></td><td>Rates have no start or end date.</td><td>No way to tell whether a rate is still valid or how long a quote holds.</td></tr>
 <tr><td><span class="pill med">Medium</span></td><td>In <span class="ui">Truck / Van / Bus / Coach</span>, anything that isn't a bus uses the Passenger age limit.</td><td>In the DR an 8-year-old truck is rejected (limit 5) even though the truck limit is 15.</td></tr>
 <tr><td><span class="pill med">Medium</span></td><td>Costa Rica has no age rules.</td><td>Any age is accepted.</td></tr>
